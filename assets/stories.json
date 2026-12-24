@@ -1,0 +1,75 @@
+{
+  "note": "Příběhy ostatních. Nové příběhy přidávej na začátek seznamu stories. Na stránce se ukáže nejnovějších 6, starší se samy přesunou do rozbalovacího Archivu příběhů. Z archivu se nikdy nic nemaže. Pole likes je počet srdíček; příběhy se řadí od nejvíc likovaných.",
+  "stories": [
+    {
+      "addedAt": "2026-12-24",
+      "id": "veronika",
+      "likes": 0,
+      "name": "Veronika",
+      "sourceName": "MPSV",
+      "sourceUrl": "https://socialnibydleni.mpsv.cz/socialni-bydleni/pribehy",
+      "summary": "Po psychickém traumatu a hospitalizaci na psychiatrii skončila na ulici, kde zažívala násilí a propadla návykovým látkám. Díky bydlení v programu Housing First je v bezpečí, soustředí se na uzdravení a obnovuje vztah s dcerou a babičkou.",
+      "tag": "Česko · Housing First"
+    },
+    {
+      "addedAt": "2026-12-24",
+      "id": "andrea",
+      "likes": 0,
+      "name": "Andrea",
+      "sourceName": "MPSV",
+      "sourceUrl": "https://socialnibydleni.mpsv.cz/socialni-bydleni/pribehy",
+      "summary": "Několik let žila na ulici a zároveň řešila závislost i psychické onemocnění. Stabilní bydlení jí dalo bezpečí, léčí se, dává si život do pořádku a znovu našla cestu ke své rodině.",
+      "tag": "Česko · sociální bydlení"
+    },
+    {
+      "addedAt": "2026-12-24",
+      "id": "jessica",
+      "likes": 0,
+      "name": "Jessica",
+      "sourceName": "Prevent Overdose RI",
+      "sourceUrl": "https://preventoverdoseri.org/peer-outreach-stories/",
+      "summary": "Po operaci ve třiadvaceti dostala opioidy na bolest a postupně se dostala až k heroinu, životu bez domova a zatýkání. Od léčby v roce 2014 se drží v zotavení, obnovila vztahy s rodinou a ve svém rodném městě dnes pomáhá ostatním jako peer pracovnice.",
+      "tag": "USA · peer práce"
+    },
+    {
+      "addedAt": "2026-12-24",
+      "id": "peter-lane",
+      "likes": 0,
+      "name": "Peter Lane",
+      "sourceName": "Armáda spásy",
+      "sourceUrl": "https://www.salvosonline.org.au/post/peter-s-journey-homelessness-and-addiction-to-supporting-others",
+      "summary": "Před zhruba dvaceti lety bydlel v zařízení Armády spásy v Adelaide, protože neměl domov a bojoval se závislostí. Vystudoval sociální práci, šest let abstinuje a dnes v tomtéž místě pracuje jako pracovník podpory. Po skoro třiceti letech se také usmířil se sestrou.",
+      "tag": "Austrálie · peer práce"
+    },
+    {
+      "addedAt": "2026-12-24",
+      "id": "will",
+      "likes": 0,
+      "name": "Will",
+      "sourceName": "Nehemiah Project",
+      "sourceUrl": "https://www.tnp.org.uk/our-residents-stories",
+      "summary": "Trauma z mládí dlouho zvládal alkoholem a drogami a navenek působil v pohodě, i když byl uvnitř sám. V chráněném bydlení našel klid na to, aby minulost začal řešit — dnes abstinuje a chystá se na novou práci mimo pohostinství.",
+      "tag": "Londýn · chráněné bydlení"
+    },
+    {
+      "addedAt": "2026-12-24",
+      "id": "pete",
+      "likes": 0,
+      "name": "Pete",
+      "sourceName": "Nehemiah Project",
+      "sourceUrl": "https://www.tnp.org.uk/our-residents-stories",
+      "summary": "Závislost ho připravila o práci, domov i vztah s dcerou. Poradenství a skupinová práce mu pomohly znovu získat sebedůvěru: posunul se do bydlení druhé fáze, dobrovolničí u pouličního fotbalu, vrátil se k rodině a zahrál si za Anglii na mistrovství světa lidí bez domova.",
+      "tag": "Londýn · chráněné bydlení"
+    },
+    {
+      "addedAt": "2026-12-24",
+      "id": "olly",
+      "likes": 0,
+      "name": "Olly",
+      "sourceName": "Nehemiah Project",
+      "sourceUrl": "https://www.tnp.org.uk/our-residents-stories",
+      "summary": "Roky se vracel do vězení, než v programu pro muže v zotavení začal hledat příčiny své závislosti. Znovu se spojil s tátou i oběma syny a Vánoce s bratry strávil poprvé po více než deseti letech. Chce pomáhat dalším lidem.",
+      "tag": "Londýn · chráněné bydlení"
+    }
+  ]
+}
