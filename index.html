@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Zbyněk Lojda — osobní profil: dětství, města, zájmy, práce v Javě a nový začátek v Kolíně.">
+<meta name="description" content="Zbyněk Lojda — osobní profil a nový začátek v Kolíně. Příběhy ostatních, deník pokroku, pomoc a kontakty pro lidi v podobné situaci.">
 <link rel="icon" href="data:,">
 <title>Zbyněk Lojda — osobní profil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -218,7 +218,51 @@
   .like-btn.liked svg{fill:#fff;stroke:#fff}
   #stories-archive{margin-top:34px}
   #stories-archive .grid{margin-bottom:20px}
-  .stories-note{color:var(--muted);font-size:.95rem;margin:18px 0 0}
+
+  /* help & contacts */
+  .help-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:18px}
+  .help-card{background:var(--sky-soft);border-radius:28px;padding:28px 26px;
+    display:flex;flex-direction:column;gap:10px}
+  .help-card h3{font-size:1.5rem}
+  .help-card p{margin:0;color:var(--muted)}
+  .help-card p b{color:var(--ink)}
+  .help-phone{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    margin-top:auto;min-height:56px;padding:12px 20px;border-radius:999px;
+    background:var(--pink);color:#fff;text-decoration:none;
+    font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.55rem;letter-spacing:.02em;
+    box-shadow:0 10px 22px rgba(230,0,111,.28);transition:transform .15s ease}
+  .help-phone:hover{transform:translateY(-2px)}
+  .help-link{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:6px;
+    font-weight:800;color:var(--blue2);text-decoration:none}
+  .help-link::after{content:"↗";color:var(--pink)}
+  .help-link:hover{color:var(--pink);text-decoration:underline}
+  .help-emergency{margin-top:18px;background:var(--surface);border:2px solid var(--pink);
+    border-radius:24px;padding:20px 24px;color:var(--muted)}
+  .help-emergency b{color:var(--ink)}
+  .help-emergency a{font-weight:800;color:var(--pink);text-decoration:none;white-space:nowrap}
+  .help-emergency a:hover{text-decoration:underline}
+
+  /* progress diary */
+  .diary{list-style:none;margin:0;padding:0;max-width:760px;position:relative}
+  .diary::before{content:"";position:absolute;left:9px;top:14px;bottom:14px;width:3px;
+    border-radius:3px;background:var(--line)}
+  .diary li{position:relative;padding:0 0 30px 46px}
+  .diary li:last-child{padding-bottom:6px}
+  .diary li::before{content:"";position:absolute;left:0;top:6px;width:21px;height:21px;
+    border-radius:50%;background:var(--sun);border:4px solid var(--bg);
+    box-shadow:0 0 0 2px var(--line)}
+  .diary time{display:block;font-size:.88rem;font-weight:800;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--pink);margin-bottom:2px}
+  .diary h3{font-size:1.42rem;margin-bottom:4px}
+  .diary p{margin:0;color:var(--muted);max-width:60ch}
+  .diary p b{color:var(--ink)}
+
+  /* Q&A for people in a similar situation */
+  .faq{display:grid;gap:14px;max-width:820px}
+  .faq details p{margin:0 0 20px;color:var(--muted);max-width:64ch}
+  .faq details p b{color:var(--ink)}
+  .faq details a{font-weight:800;color:var(--blue2)}
+  .faq details a:hover{color:var(--pink)}
 
   /* Q&A */
   details{background:var(--surface);border:2px solid var(--line);border-radius:26px;padding:8px 28px}
@@ -283,8 +327,9 @@
     nav.toc a{padding:8px 7px;font-size:.93rem}
   }
   @media (max-width:680px){
-    nav.toc a:nth-child(2),nav.toc a:nth-child(4),nav.toc a:nth-child(5),
-    nav.toc a:nth-child(7),nav.toc a:nth-child(8),nav.toc a:nth-child(10){display:none}
+    nav.toc a:nth-child(1),nav.toc a:nth-child(2),nav.toc a:nth-child(4),
+    nav.toc a:nth-child(5),nav.toc a:nth-child(7),nav.toc a:nth-child(8),
+    nav.toc a:nth-child(12),nav.toc a:nth-child(13){display:none}
   }
   @media (max-width:520px){
     .wrap{padding:0 18px}
@@ -306,9 +351,10 @@
       <div>
         <p class="eyebrow">Osobní profil · Kolín</p>
         <h1>Zbyněk Lojda. Nový začátek, jasný směr.</h1>
-        <p class="lead">Jmenuji se Zbyněk a právě začínám novou kapitolu v Kolíně. Učím se programovat v Javě, hledám práci, ve které obstojím, a krok za krokem si buduji život podle svých představ. Tady je můj příběh — stručně a upřímně.</p>
+        <p class="lead">Jmenuji se Zbyněk a právě začínám novou kapitolu v Kolíně. Učím se programovat v Javě, hledám práci, ve které obstojím, a krok za krokem si buduji život podle svých představ. Tady je můj příběh — stručně a upřímně. A pokud jsi v podobné situaci jako já, najdeš tu i příběhy ostatních, kontakty na pomoc a odpovědi na časté otázky.</p>
         <div class="hero-cta">
           <a class="btn btn-solid" href="#prace">Moje práce a nápad</a>
+          <a class="btn btn-ghost" href="#pomoc">Pomoc a kontakty</a>
           <a class="btn btn-ghost" href="#pack">Otázky a odpovědi</a>
         </div>
       </div>
@@ -353,8 +399,11 @@
     <a href="#ted">Současnost</a>
     <a href="#zarok">Vize</a>
     <a href="#pribehy">Příběhy ostatních</a>
+    <a href="#pomoc">Pomoc a kontakty</a>
+    <a href="#denik">Deník pokroku</a>
     <a href="#prispevky">Příspěvky</a>
     <a href="#facebook">Facebook</a>
+    <a href="#podobna-situace">Podobná situace</a>
     <a href="#pack">Otázky a odpovědi</a>
   </div>
 </nav>
@@ -573,26 +622,124 @@
       <summary id="stories-archive-title">Archiv příběhů</summary>
       <div class="grid" id="stories-archive-list"></div>
     </details>
-    <p class="stories-note">Srdíčka zatím fungují jen v tomto prohlížeči — po obnovení stránky se tvůj hlas vynuluje a ostatní návštěvníci ho neuvidí.</p>
+  </section>
+
+  <section id="pomoc">
+    <div class="sec-head"><span class="sec-num">10</span><h2>Pomoc a kontakty</h2></div>
+    <p class="intro">Tahle stránka není jen o mně. Pokud řešíš závislost, psychické potíže nebo nemáš kde bydlet, tady jsou kontakty, které můžou pomoct i tobě. <b>Nejsem odborník</b> — jen člověk, který si tím prochází a ví, že říct si o pomoc není slabost.</p>
+    <div class="help-grid">
+      <div class="help-card">
+        <span class="tag">Krize právě teď</span>
+        <h3>Linka první psychické pomoci</h3>
+        <p>Pro dospělé v psychické tísni. <b>Nonstop, zdarma a anonymně</b> — nemusíš říkat svoje jméno. Když nevíš, kam patříš, zavolej sem a nasměrují tě dál.</p>
+        <a class="help-phone" href="tel:+420116123">116 123</a>
+      </div>
+      <div class="help-card">
+        <span class="tag">Závislost a chuť</span>
+        <h3>Národní linka pro odvykání</h3>
+        <p>Pomoc s alkoholem, drogami, kouřením i hraním — pro tebe i pro tvoje blízké. <b>Zdarma, v pracovní dny od 10 do 18 hodin.</b> Poradí i s tím, kde najít léčbu blízko tebe.</p>
+        <a class="help-phone" href="tel:+420800350000">800 350 000</a>
+      </div>
+      <div class="help-card">
+        <span class="tag">Kde hledat léčbu</span>
+        <h3>Mapa pomoci</h3>
+        <p>Kontakty na služby pro lidi se závislostí v celé České republice. Hledat můžeš <b>podle kraje a typu služby</b> — poradenství, ambulantní i pobytová léčba, doléčování.</p>
+        <a class="help-link" href="https://mapapomoci.drogy-info.cz/" target="_blank" rel="noopener">Otevřít Mapu pomoci</a>
+      </div>
+      <div class="help-card">
+        <span class="tag">Kde hledat bydlení</span>
+        <h3>Registr sociálních služeb</h3>
+        <p>Oficiální registr ministerstva práce a sociálních věcí. Zadej město a druh služby — třeba <b>chráněné bydlení, azylový dům nebo noclehárna</b>. Mně samotnému pomohlo právě chráněné bydlení: vlastní pokoj a lidé, kteří mi pomáhají s návratem do běžného života.</p>
+        <a class="help-link" href="https://mpsv.gov.cz/registr-poskytovatelu-sluzeb" target="_blank" rel="noopener">Hledat v registru MPSV</a>
+      </div>
+    </div>
+    <p class="help-emergency"><b>Hrozí ti bezprostřední nebezpečí, nebo někomu jinému?</b> Volej <a href="tel:112">112</a>. Při ohrožení života volej záchranku na <a href="tel:155">155</a>. Krizová linka <a href="tel:+420116123">116 123</a> funguje i v noci a o svátcích.</p>
+  </section>
+
+  <section id="denik">
+    <div class="sec-head"><span class="sec-num">11</span><h2>Deník pokroku</h2></div>
+    <p class="intro">Malé kroky, které se daří. Ne proto, že by všechno šlo hladce — ale aby bylo vidět, že se věci hýbou, i když pomalu.</p>
+    <ol class="diary">
+      <li>
+        <time datetime="2026-12">Prosinec 2026</time>
+        <h3>Vlastní pokoj v Kolíně</h3>
+        <p>Nastěhoval jsem se do <b>chráněného bydlení v Kolíně</b>. Po dlouhé době mám vlastní pokoj, klid a místo, kam se vracím. To je základ všeho ostatního.</p>
+      </li>
+      <li>
+        <time datetime="2026-12">Prosinec 2026</time>
+        <h3>Vařím pro spolubydlící</h3>
+        <p>Uvařil jsem pro sedm lidí <b>sekanou s kaší</b> a pak i bramborový salát. Dopadlo to výborně — a je dobrý pocit být užitečný, ne jen ten, komu se pomáhá.</p>
+      </li>
+      <li>
+        <time datetime="2026-12">Prosinec 2026</time>
+        <h3>Výzva 21 dní</h3>
+        <p>Začal jsem vlastní <b>21denní výzvu na ranní režim</b>: vstát, voda, léky, hygiena, snídaně. Den, který nevyjde, neznamená začátek od nuly — pokračuje se další den.</p>
+      </li>
+      <li>
+        <time datetime="2026-12">Prosinec 2026</time>
+        <h3>Java mi běží</h3>
+        <p>Učím se programovat v Javě. Zvládám <b>proměnné a podmínky if/else</b> a program, který jsem napsal, mi běžel. Pomalu, ale jistě — cíl jsou Minecraft pluginy a vlastní projekt.</p>
+      </li>
+      <li>
+        <time datetime="2026-12-24">24. 12. 2026</time>
+        <h3>Vánoce ve vlastním pokoji</h3>
+        <p>Loni jsem Vánoce trávil ve stanu, letos mám vlastní pokoj. <b>Držím abstinenci</b> a když přijde chuť, počkám a řeším ji jinak, než že bych ji zapil. Hezký Vánoce všem — držím se.</p>
+      </li>
+    </ol>
   </section>
 
   <section id="prispevky">
-    <div class="sec-head"><span class="sec-num">10</span><h2>Příspěvky</h2></div>
+    <div class="sec-head"><span class="sec-num">12</span><h2>Příspěvky</h2></div>
     <p class="intro">Novinky a krátké zprávy, jak se věci hýbou.</p>
     <div class="posts" id="posts-list"></div>
     <p class="posts-empty" id="posts-empty" hidden>Zatím tu žádný příspěvek není.</p>
   </section>
 
   <section id="facebook">
-    <div class="sec-head"><span class="sec-num">11</span><h2>Příspěvky z Facebooku</h2></div>
+    <div class="sec-head"><span class="sec-num">13</span><h2>Příspěvky z Facebooku</h2></div>
     <p class="intro">Všechny moje facebookové příspěvky na jednom místě. Na stránku se nahrávají automaticky, takže tu najdeš i ty nejnovější.</p>
     <p class="fb-meta" id="fb-synced" hidden></p>
     <div class="fb-grid" id="fb-list"></div>
     <p class="posts-empty" id="fb-empty">Příspěvky z Facebooku se sem právě načítají. Pokud tu zatím nic není, synchronizace ještě neproběhla.</p>
   </section>
 
+  <section id="podobna-situace">
+    <div class="sec-head"><span class="sec-num">14</span><h2>Pro lidi v podobné situaci</h2></div>
+    <p class="intro">Otázky, které jsem si sám kladl — a co mi na ně zatím funguje. Nejsou to návody od odborníka, jen zkušenost člověka, který je na cestě zpátky.</p>
+    <div class="faq">
+      <details>
+        <summary>Nevím, kde začít. Co je první krok?</summary>
+        <p>Nemusíš vyřešit všechno najednou. Vyber <b>jednu věc na dnešek</b>: zavolat na linku, dojít na sociální odbor, objednat se k lékaři. Mně pomohlo rozdělit velké cíle na malé kroky a neřešit celý život v jeden den. Když si nejsi jistý, kam jít, zavolej na <a href="tel:+420116123">116 123</a> — je to zdarma a anonymní.</p>
+      </details>
+      <details>
+        <summary>Nemám kde bydlet. Kam jít?</summary>
+        <p>Pro dnešní noc hledej <b>noclehárnu nebo azylový dům</b> ve svém městě — najdeš je v <a href="https://mpsv.gov.cz/registr-poskytovatelu-sluzeb" target="_blank" rel="noopener">registru sociálních služeb MPSV</a>. Pomůže i sociální odbor městského úřadu nebo nízkoprahové denní centrum. Na delší dobu může být cesta <b>chráněné bydlení</b>, zvlášť pokud řešíš i duševní zdraví — mně dalo vlastní pokoj a podporu lidí, kteří rozumí návratu do běžného života.</p>
+      </details>
+      <details>
+        <summary>Mám chuť se napít nebo zhulit. Co teď?</summary>
+        <p>Chuť většinou po chvíli poleví. Mně funguje <b>počkat 15 minut</b>, odejít z místa, kde chuť přišla, dát si vodu a jídlo a někomu napsat nebo zavolat. V pracovní dny od 10 do 18 hodin můžeš volat zdarma na Národní linku pro odvykání <a href="tel:+420800350000">800 350 000</a>, v noci a o svátcích na <a href="tel:+420116123">116 123</a>. A pozor na náhražky — třeba nealkoholické pivo může chuť naopak probudit.</p>
+      </details>
+      <details>
+        <summary>Stydím se říct si o pomoc.</summary>
+        <p>To znám. Pomohlo mi, že první krok může být <b>anonymní</b> — na krizové lince nemusíš říkat jméno a nikdo tě tam neodsuzuje. Lidé na těchto linkách slyší podobné příběhy každý den. Říct si o pomoc není selhání; selhání by bylo vzdát to úplně.</p>
+      </details>
+      <details>
+        <summary>Nemám peníze na léčbu ani bydlení.</summary>
+        <p>Začni tím, co je <b>zdarma</b>: krizové linky, adiktologické poradny a sociální poradenství. S dávkami a náklady na bydlení poradí Úřad práce a sociální pracovníci — konkrétní nárok vždy posoudí úřad podle tvojí situace, takže se vyplatí zeptat se přímo tam. Místa léčby ve svém kraji najdeš v <a href="https://mapapomoci.drogy-info.cz/" target="_blank" rel="noopener">Mapě pomoci</a>.</p>
+      </details>
+      <details>
+        <summary>Rodina mi už nevěří. Dá se to napravit?</summary>
+        <p>Důvěra se nevrací sliby, ale <b>činy a časem</b>. Mně pomáhá netlačit, respektovat hranice druhých a ukazovat změnu na malých konkrétních věcech — dodržet, co řeknu, ozvat se, poděkovat. Někdy to trvá dlouho. Ale každý měsíc stability mluví sám za sebe.</p>
+      </details>
+      <details>
+        <summary>Uklouzl jsem. Je to konec?</summary>
+        <p>Není. Jedno uklouznutí nesmaže všechno, co jsi do té doby zvládl. Důležité je <b>nezůstat v tom</b>: říct to někomu, komu věříš, zapsat si, co chuť spustilo, a další den pokračovat. Když se to opakuje nebo se bojíš, že to sám nezastavíš, zavolej na <a href="tel:+420800350000">800 350 000</a> nebo <a href="tel:+420116123">116 123</a> a domluv si odbornou pomoc.</p>
+      </details>
+    </div>
+  </section>
+
   <section id="pack">
-    <div class="sec-head"><span class="sec-num">12</span><h2>Otázky a odpovědi</h2></div>
+    <div class="sec-head"><span class="sec-num">15</span><h2>Otázky a odpovědi</h2></div>
     <p class="intro">Celý rozhovor pohromadě — všechny otázky a moje odpovědi na jednom místě.</p>
     <details>
       <summary>Zobrazit všechny otázky a odpovědi</summary>
@@ -638,12 +785,17 @@
       <a href="#ted">Současnost</a>
       <a href="#zarok">Vize</a>
       <a href="#pribehy">Příběhy ostatních</a>
+      <a href="#pomoc">Pomoc a kontakty</a>
+      <a href="#denik">Deník pokroku</a>
+      <a href="#podobna-situace">Podobná situace</a>
       <a href="#facebook">Facebook</a>
     </div>
   </div>
   <div>
     <p class="side-title">Nejdůležitější</p>
     <div class="side-links">
+      <a href="#pomoc">Pomoc a kontakty — 116 123</a>
+      <a href="#denik">Deník pokroku</a>
       <a href="#prace">Práce, kterou bych bral hned</a>
       <a href="#zarok">Kde se vidím za rok</a>
       <a href="#prispevky">Nejnovější příspěvky</a>
