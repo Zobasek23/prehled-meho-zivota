@@ -172,6 +172,92 @@
     .qa tr{display:block;border-top:1px solid var(--line);padding:12px 0}
   }
 
+  /* posts */
+  .posts{display:grid;gap:16px;max-width:880px}
+  .post{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:26px;box-shadow:var(--shadow)}
+  .post-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px;
+    font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted)}
+  .post-meta .pin{background:var(--sun);color:#241a00;font-weight:700;
+    border-radius:999px;padding:3px 10px;letter-spacing:.06em;text-transform:uppercase;font-size:.7rem}
+  .post h3{font-size:1.35rem;font-weight:800;margin-bottom:8px;overflow-wrap:anywhere}
+  .post p{margin:0;color:var(--muted);white-space:pre-line;overflow-wrap:anywhere}
+  .posts-empty{color:var(--muted);max-width:880px}
+  .fb-meta{color:var(--muted);font-size:.92rem;margin:-14px 0 22px}
+  .fb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .fb-post{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+  .fb-post img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+  .fb-post .post-meta{margin:0}
+  .fb-post p{margin:0;color:var(--muted);white-space:pre-line;overflow-wrap:anywhere}
+  .fb-post .fb-link{margin-top:auto;font-weight:700;color:var(--accent-ink);text-decoration:none}
+  .fb-post .fb-link:hover{text-decoration:underline}
+
+  /* hidden admin (#sprava) */
+  #sprava[hidden]{display:none}
+  .admin{max-width:880px;display:grid;gap:16px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:26px;box-shadow:var(--shadow)}
+  .panel h3{font-size:1.25rem;font-weight:800;margin-bottom:10px}
+  .panel p{color:var(--muted);margin:0 0 14px}
+  .panel p b,.panel li b{color:var(--ink)}
+  .panel ol{color:var(--muted);margin:0 0 16px;padding-left:22px}
+  .panel li{margin:6px 0}
+  .field{display:block;margin:0 0 16px}
+  .field span{display:block;font-weight:700;margin-bottom:7px}
+  .field small{display:block;color:var(--muted);margin-top:6px;font-size:.9rem}
+  .field input,.field textarea,.field select{width:100%;font:inherit;color:var(--ink);
+    background:var(--bg);border:1px solid var(--line);border-radius:12px;
+    padding:13px 14px;min-height:50px}
+  .field textarea{min-height:130px;resize:vertical;line-height:1.55}
+  .field input:focus,.field textarea:focus,.field select:focus{
+    outline:3px solid var(--sun);outline-offset:1px;border-color:var(--blue2)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .abtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font:inherit;font-weight:700;text-decoration:none;cursor:pointer;
+    padding:12px 20px;border-radius:999px;min-height:50px;border:1px solid transparent}
+  .abtn-solid{background:var(--blue);color:#fff}
+  .abtn-solid:hover{background:var(--blue2)}
+  .abtn-ghost{background:transparent;color:var(--accent-ink);border-color:var(--line)}
+  .abtn-ghost:hover{background:var(--chip)}
+  .abtn-danger{background:transparent;color:#b3261e;border-color:var(--line)}
+  @media (prefers-color-scheme: dark){ .abtn-danger{color:#ffb4ab} }
+  .abtn[disabled]{opacity:.55;cursor:wait}
+  .status{border:1px solid var(--line);background:var(--chip);color:var(--ink);
+    border-radius:14px;padding:14px 16px;margin:0}
+  .status.err{border-color:#b3261e}
+  .admin-post{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+    border-top:1px solid var(--line);padding:14px 0}
+  .admin-post:first-of-type{border-top:none}
+  .admin-post .t{font-weight:700;overflow-wrap:anywhere}
+  .admin-post .d{display:block;color:var(--muted);font-size:.88rem;font-weight:400}
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:0 0 16px}
+  .stat{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .stat .k{display:block;font-family:"IBM Plex Mono",monospace;font-size:.72rem;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .stat .v{font-family:"Archivo";font-weight:900;font-size:1.9rem;line-height:1;color:var(--accent-ink)}
+  .hidden-link{color:inherit;text-decoration:none;cursor:pointer}
+  .hidden-link:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:4px}
+
+  /* inline editing in admin mode */
+  body.admin-mode{padding-bottom:170px}
+  body.admin-mode [data-edit]{cursor:text;border-radius:4px;
+    outline:1px dashed color-mix(in srgb, var(--blue2) 55%, transparent);outline-offset:3px}
+  body.admin-mode [data-edit]:hover{outline:2px solid var(--blue2)}
+  body.admin-mode [data-edit]:focus{outline:3px solid var(--sun);outline-offset:2px}
+  body.admin-mode [data-edit].dirty{background:color-mix(in srgb, var(--sun) 26%, transparent);
+    outline:2px solid var(--sun)}
+  #admin-toolbar{position:fixed;left:12px;right:12px;z-index:70;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-width:1120px;margin:0 auto;background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px rgba(5,15,46,.35);
+    padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  #admin-toolbar[hidden]{display:none}
+  #admin-toolbar .tb-text{display:grid;gap:2px;min-width:min(320px,100%)}
+  #admin-toolbar .tb-text b{font-family:"Archivo";font-size:1.02rem}
+  #admin-toolbar .tb-text span{color:var(--muted);font-size:.92rem}
+  #admin-toolbar .abtn{min-height:46px;padding:10px 16px}
+
   footer{padding:64px 0 48px}
   footer .wrap{border-top:1px solid var(--line);padding-top:26px;
     display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:baseline;color:var(--muted)}
@@ -182,7 +268,7 @@
     .hero-grid{grid-template-columns:1fr;gap:32px}
     .facts{grid-template-columns:repeat(3,1fr);gap:18px 0}
     .facts li:nth-child(4){border-left:none;padding-left:0}
-    section{padding-top:48px}
+    section{padding-top:48px;scroll-margin-top:122px}
     .vision{padding:28px 22px}
     .quote{padding:28px 22px}
   }
@@ -191,6 +277,7 @@
     .facts li:nth-child(odd){border-left:none;padding-left:0}
     .facts li:nth-child(4){border-left:1px solid rgba(255,255,255,.16);padding-left:16px}
     nav.toc a{padding:9px 11px;font-size:.87rem}
+    section{scroll-margin-top:172px}
   }
 </style>
 </head>
@@ -236,6 +323,8 @@
     <a href="#prace">Práce a nápad</a>
     <a href="#ted">Současnost</a>
     <a href="#zarok">Vize</a>
+    <a href="#prispevky">Příspěvky</a>
+    <a href="#facebook">Facebook</a>
     <a href="#pack">Otázky a odpovědi</a>
   </div>
 </nav>
@@ -443,8 +532,23 @@
     </div>
   </section>
 
+  <section id="prispevky">
+    <div class="sec-head"><span class="sec-num">09</span><h2>Příspěvky</h2></div>
+    <p class="intro">Novinky a krátké zprávy. Píšu je sem sám, jak se věci hýbou.</p>
+    <div class="posts" id="posts-list"></div>
+    <p class="posts-empty" id="posts-empty" hidden>Zatím tu žádný příspěvek není.</p>
+  </section>
+
+  <section id="facebook">
+    <div class="sec-head"><span class="sec-num">10</span><h2>Příspěvky z Facebooku</h2></div>
+    <p class="intro">Všechny moje facebookové příspěvky na jednom místě. Na stránku se nahrávají automaticky, takže tu najdeš i ty nejnovější.</p>
+    <p class="fb-meta" id="fb-synced" hidden></p>
+    <div class="fb-grid" id="fb-list"></div>
+    <p class="posts-empty" id="fb-empty">Příspěvky z Facebooku se sem právě načítají. Pokud tu zatím nic není, synchronizace ještě neproběhla.</p>
+  </section>
+
   <section id="pack">
-    <div class="sec-head"><span class="sec-num">09</span><h2>Otázky a odpovědi</h2></div>
+    <div class="sec-head"><span class="sec-num">11</span><h2>Otázky a odpovědi</h2></div>
     <p class="intro">Celý rozhovor pohromadě — všechny otázky a moje odpovědi na jednom místě.</p>
     <details>
       <summary>Zobrazit všechny otázky a odpovědi</summary>
@@ -475,17 +579,132 @@
     </details>
   </section>
 
+  <section id="sprava" hidden aria-label="Správa stránky">
+    <div class="sec-head"><span class="sec-num">Správa</span><h2>Příspěvky a statistiky</h2></div>
+    <p class="intro">Tuhle část vidíš jen přes skrytý odkaz. Texty stránky upravíš přímo kliknutím na ně, příspěvky i texty se ukládají do tvého repozitáře na GitHubu a návštěvnost počítá GoatCounter. Všechno je zdarma a běží i na GitHub Pages.</p>
+
+    <div class="admin">
+      <p class="status" id="admin-status" role="status" aria-live="polite">Nejdřív vlož GitHub token. Bez něj nejde nic zveřejnit.</p>
+
+      <div class="panel">
+        <h3>1. GitHub token</h3>
+        <p>Token je jako klíč jen k tomuhle jednomu repozitáři. Stránka ho posílá pouze na GitHub a <b>nikam ho neukládá</b> — po zavření stránky zmizí a příště ho vložíš znovu. Nikomu ho neposílej.</p>
+        <ol>
+          <li>Otevři <a href="https://github.com/settings/personal-access-tokens/new?name=prehled-meho-zivota&amp;description=Sprava+prispevku+na+strance&amp;target_name=Zobasek23&amp;contents=write" target="_blank" rel="noopener"><b>vytvoření tokenu na GitHubu</b></a> (název a oprávnění už jsou předvyplněné).</li>
+          <li>U <b>Expiration</b> zvol třeba 90 dní.</li>
+          <li>U <b>Repository access</b> zvol <b>Only select repositories</b> a vyber <b>prehled-meho-zivota</b>.</li>
+          <li>Zkontroluj, že v <b>Repository permissions</b> je <b>Contents: Read and write</b>.</li>
+          <li>Klikni <b>Generate token</b>, token hned zkopíruj (GitHub ho ukáže jen jednou) a vlož ho sem.</li>
+        </ol>
+        <label class="field">
+          <span>GitHub token</span>
+          <input type="password" id="gh-token" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+          <small>Repozitář: Zobasek23/prehled-meho-zivota · větev main · soubor assets/content.json</small>
+        </label>
+        <div class="row">
+          <button type="button" class="abtn abtn-ghost" id="verify-token">Ověřit token a načíst příspěvky</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>2. Texty stránky</h3>
+        <p>Klikni na <b>libovolný text na stránce</b> — nadpis, odstavec, kartu i otázku — a přepiš ho přímo na místě. Upravené texty se zvýrazní žlutě. <b>Enter</b> úpravu potvrdí, <b>Esc</b> ji vrátí. Teprve tlačítko níže (nebo v liště dole) změny uloží na GitHub, do té doby je vidíš jen ty.</p>
+        <p id="texts-state">Zatím žádné neuložené úpravy textů.</p>
+        <div class="row">
+          <button type="button" class="abtn abtn-solid" id="texts-save">Uložit texty na GitHub</button>
+          <button type="button" class="abtn abtn-ghost" id="texts-revert">Zahodit neuložené úpravy</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>3. Nový příspěvek</h3>
+        <form id="post-form">
+          <label class="field">
+            <span>Nadpis</span>
+            <input type="text" id="post-title" maxlength="160" required placeholder="Např. První týden v práci">
+          </label>
+          <label class="field">
+            <span>Text</span>
+            <textarea id="post-body" maxlength="4000" placeholder="Co je nového? Stačí pár vět, vlastními slovy."></textarea>
+          </label>
+          <label class="field">
+            <span>Připnout nahoru</span>
+            <select id="post-pinned">
+              <option value="ne" selected>Ne, řadit podle data</option>
+              <option value="ano">Ano, držet nahoře</option>
+            </select>
+          </label>
+          <div class="row">
+            <button type="submit" class="abtn abtn-solid" id="post-submit">Přidat a zveřejnit</button>
+            <button type="button" class="abtn abtn-ghost" id="post-cancel" hidden>Zrušit úpravu</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>4. Moje příspěvky</h3>
+        <p>Úprava i smazání se zveřejní hned po kliknutí. Na stránce se změna ukáže obvykle do pár minut, než GitHub Pages stránku znovu sestaví.</p>
+        <div id="admin-posts"></div>
+      </div>
+
+      <div class="panel">
+        <h3>5. Statistiky — GoatCounter</h3>
+        <p>GoatCounter počítá návštěvy bez cookies a <b>boty rovnou filtruje</b>, takže čísla jsou lidé, ne roboti. Kolik lidí je právě online, GoatCounter neukazuje — to žádná statistika zdarma pro statickou stránku spolehlivě neumí.</p>
+        <ol>
+          <li>Založ si účet zdarma na <a href="https://www.goatcounter.com" target="_blank" rel="noopener"><b>goatcounter.com</b></a> a zvol si kód stránky (část adresy před .goatcounter.com).</li>
+          <li>Kód napiš sem a ulož. Od té chvíle stránka návštěvy počítá.</li>
+          <li>V nastavení GoatCounteru zapni <b>Allow adding visitor counts on your website</b>, aby se čísla ukázala i tady. Podrobnosti (odkud lidé chodí, prohlížeč, země) uvidíš v přehledu GoatCounteru.</li>
+        </ol>
+        <label class="field">
+          <span>Kód GoatCounteru</span>
+          <input type="text" id="gc-code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="např. zobasek23">
+          <small>Jen kód, ne celou adresu. Ukládá se do repozitáře spolu s příspěvky, proto je potřeba i token výše.</small>
+        </label>
+        <div class="stats-grid">
+          <div class="stat"><span class="k">Zobrazení celkem</span><span class="v" id="stat-total">—</span></div>
+          <div class="stat"><span class="k">Zobrazení dnes</span><span class="v" id="stat-today">—</span></div>
+        </div>
+        <p id="stat-note">Zatím není nastavený žádný kód, takže se návštěvy ještě nepočítají.</p>
+        <div class="row">
+          <button type="button" class="abtn abtn-solid" id="gc-save">Uložit kód a zapnout počítání</button>
+          <a class="abtn abtn-ghost" id="gc-dashboard" href="#" target="_blank" rel="noopener" hidden>Otevřít přehled GoatCounteru</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>6. Příspěvky z Facebooku</h3>
+        <p>Sekce <b>Příspěvky z Facebooku</b> se načítá ze souboru <b>assets/facebook-posts.json</b> v repozitáři. Synchronizace do něj zapisuje všechny příspěvky (datum, text, odkaz a obrázek) a stránka je při každém otevření ukáže automaticky, seřazené od nejnovějšího. Obrázky se ukládají do repozitáře do složky assets/fb/, aby odkazy z Facebooku časem nevypršely. Tady nemusíš nic nastavovat.</p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
   <div class="wrap">
     <p class="sign">— Zbyněk</p>
-    <p>Kolín · nový začátek · Java, práce a vlastní cesta</p>
+    <p>Kolín · nový začátek · Java a práce. Cesta je teď <a class="hidden-link" href="#sprava" aria-label="Správa stránky">vlastní</a></p>
   </div>
 </footer>
 
+<div id="admin-toolbar" hidden role="region" aria-label="Lišta správy">
+  <div class="tb-text">
+    <b>Režim úprav</b>
+    <span id="tb-status">Klikni na libovolný text na stránce a přepiš ho. Enter potvrdí, Esc vrátí.</span>
+  </div>
+  <div class="row">
+    <button type="button" class="abtn abtn-solid" id="tb-save">Uložit texty</button>
+    <button type="button" class="abtn abtn-ghost" id="tb-revert">Zahodit úpravy</button>
+    <a class="abtn abtn-ghost" href="#sprava">Správa</a>
+    <button type="button" class="abtn abtn-ghost" id="tb-close">Zavřít</button>
+  </div>
+</div>
+
 <script>
 (function(){
+  'use strict';
+
+  /* ---------- reading progress + nav ---------- */
   var bar = document.getElementById('progress');
   var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
   var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
@@ -501,6 +720,687 @@
   }
   document.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  /* ---------- data (GitHub repo is the database) ---------- */
+  var OWNER = 'Zobasek23', REPO = 'prehled-meho-zivota', BRANCH = 'main';
+  var DATA_PATH = 'assets/content.json';
+  var API = 'https://api.github.com/repos/' + OWNER + '/' + REPO;
+  var FALLBACK = {
+    goatcounter: '',
+    texts: {},
+    posts: [{ id: 'hezky-vanoce-2026', title: 'Hezký Vánoce všem, držím se.', body: '', date: '2026-12-24', pinned: false }]
+  };
+  var siteData = JSON.parse(JSON.stringify(FALLBACK));
+  var adminMode = false;
+  var editingId = null;
+  var pendingTexts = {};
+  var trackerInjected = false;
+
+  function $(id){ return document.getElementById(id); }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function todayISO(){
+    var d = new Date();
+    function p(n){ return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function formatDate(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+    if (!m) return iso || '';
+    return parseInt(m[3], 10) + '. ' + parseInt(m[2], 10) + '. ' + m[1];
+  }
+  function validateData(d){
+    if (!d || typeof d !== 'object') return clone(FALLBACK);
+    if (!Array.isArray(d.posts)) d.posts = [];
+    if (!d.texts || typeof d.texts !== 'object' || Array.isArray(d.texts)) d.texts = {};
+    if (typeof d.goatcounter !== 'string') d.goatcounter = '';
+    d.posts = d.posts.filter(function(p){ return p && typeof p.title === 'string'; }).map(function(p){
+      return {
+        id: String(p.id || ('post-' + Math.random().toString(36).slice(2, 9))),
+        title: p.title,
+        body: typeof p.body === 'string' ? p.body : '',
+        date: typeof p.date === 'string' ? p.date : todayISO(),
+        pinned: !!p.pinned
+      };
+    });
+    return d;
+  }
+
+  /* ---------- inline-editable texts ---------- */
+  var editEls = {}, defaultTexts = {};
+  var ALLOWED = { B:1, STRONG:1, EM:1, I:1, BR:1, SPAN:1 };
+  function sanitizeHTML(html){
+    var tpl = document.createElement('template');
+    tpl.innerHTML = html || '';
+    (function walk(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(child){
+        if (child.nodeType === 8) { child.remove(); return; }
+        if (child.nodeType !== 1) return;
+        var tag = child.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'IFRAME' || tag === 'OBJECT' ||
+            tag === 'EMBED' || tag === 'LINK' || tag === 'META' || tag === 'IMG') {
+          child.remove(); return;
+        }
+        walk(child);
+        if (ALLOWED[tag]) {
+          Array.prototype.slice.call(child.attributes).forEach(function(attr){
+            if (!(tag === 'SPAN' && attr.name === 'class' && attr.value === 'sun')) {
+              child.removeAttribute(attr.name);
+            }
+          });
+        } else {
+          var parent = child.parentNode;
+          if ((tag === 'DIV' || tag === 'P') && child.previousSibling) {
+            parent.insertBefore(document.createElement('br'), child);
+          }
+          while (child.firstChild) parent.insertBefore(child.firstChild, child);
+          child.remove();
+        }
+      });
+    })(tpl.content);
+    return tpl.innerHTML.replace(/\u00a0/g, ' ').trim();
+  }
+  function tagEditable(){
+    var selector = [
+      '.hero .eyebrow', '.hero h1', '.hero .lead', '.hero .btn', '.hero-photo figcaption',
+      '.facts .k', '.facts .v',
+      'section h2', 'section .intro',
+      '.card .tag', '.card h3', '.card p', '.card li',
+      '.place .role', '.place h3', '.place p',
+      '.quote blockquote', '.quote p', '.chips li',
+      '.vision h3', '.vision > p', '.steps b', '.steps span',
+      '.qa th', '.qa td',
+      'footer .sign'
+    ].join(',');
+    var counters = {};
+    Array.prototype.slice.call(document.querySelectorAll(selector)).forEach(function(el){
+      if (el.closest('#sprava') || el.closest('#posts-list') || el.closest('#admin-toolbar')) return;
+      var box = el.closest('section,header,footer');
+      var base = box ? (box.id || (box.className || '').split(' ')[0] || box.tagName.toLowerCase()) : 'page';
+      counters[base] = (counters[base] || 0) + 1;
+      var key = base + '-' + counters[base];
+      el.setAttribute('data-edit', key);
+      editEls[key] = el;
+      defaultTexts[key] = sanitizeHTML(el.innerHTML);
+    });
+  }
+  function appliedText(key){
+    var t = siteData.texts[key];
+    return (typeof t === 'string') ? sanitizeHTML(t) : defaultTexts[key];
+  }
+  function applyTexts(){
+    Object.keys(editEls).forEach(function(key){
+      if (Object.prototype.hasOwnProperty.call(pendingTexts, key)) return;
+      editEls[key].innerHTML = appliedText(key);
+    });
+  }
+  function pendingCount(){ return Object.keys(pendingTexts).length; }
+  function updateTextsState(){
+    var n = pendingCount();
+    $('texts-state').textContent = n === 0
+      ? 'Zatím žádné neuložené úpravy textů.'
+      : 'Neuložené úpravy textů: ' + n + '. Ulož je tlačítkem, jinak se po zavření stránky ztratí.';
+    $('tb-status').textContent = n === 0
+      ? 'Klikni na libovolný text na stránce a přepiš ho. Enter potvrdí, Esc vrátí.'
+      : 'Neuložené úpravy: ' + n + '. Klikni na Uložit texty, ať se zapíšou na GitHub.';
+    var close = $('tb-close');
+    if (close.dataset.confirm !== '1') close.textContent = 'Zavřít';
+  }
+  function finishEdit(el){
+    var key = el.getAttribute('data-edit');
+    var clean = sanitizeHTML(el.innerHTML);
+    el.innerHTML = clean;
+    if (clean === appliedText(key)) {
+      delete pendingTexts[key];
+      el.classList.remove('dirty');
+    } else {
+      pendingTexts[key] = clean;
+      el.classList.add('dirty');
+    }
+    updateTextsState();
+  }
+  function revertTexts(){
+    pendingTexts = {};
+    Object.keys(editEls).forEach(function(key){ editEls[key].classList.remove('dirty'); });
+    applyTexts();
+    updateTextsState();
+  }
+
+  /* ---------- status + busy ---------- */
+  function setStatus(msg, isErr){
+    var s = $('admin-status');
+    s.textContent = msg;
+    s.classList.toggle('err', !!isErr);
+    $('tb-status').textContent = msg;
+  }
+  function setBusy(busy){
+    Array.prototype.slice.call(document.querySelectorAll('#admin-toolbar button, .admin button'))
+      .forEach(function(b){ b.disabled = busy; });
+  }
+
+  /* ---------- posts rendering ---------- */
+  function sortedPosts(){
+    return siteData.posts.slice().sort(function(a, b){
+      if (!!b.pinned !== !!a.pinned) return b.pinned ? 1 : -1;
+      return String(b.date).localeCompare(String(a.date));
+    });
+  }
+  function renderPosts(){
+    var list = $('posts-list');
+    list.textContent = '';
+    var posts = sortedPosts();
+    $('posts-empty').hidden = posts.length > 0;
+    posts.forEach(function(p){
+      var art = document.createElement('article');
+      art.className = 'post';
+      var meta = document.createElement('p');
+      meta.className = 'post-meta';
+      var time = document.createElement('time');
+      time.dateTime = p.date;
+      time.textContent = formatDate(p.date);
+      meta.appendChild(time);
+      if (p.pinned) {
+        var pin = document.createElement('span');
+        pin.className = 'pin';
+        pin.textContent = 'Připnuto';
+        meta.appendChild(pin);
+      }
+      var h = document.createElement('h3');
+      h.textContent = p.title;
+      art.appendChild(meta);
+      art.appendChild(h);
+      if (p.body) {
+        var body = document.createElement('p');
+        body.textContent = p.body;
+        art.appendChild(body);
+      }
+      list.appendChild(art);
+    });
+  }
+  function renderAdminPosts(){
+    var box = $('admin-posts');
+    box.textContent = '';
+    var posts = sortedPosts();
+    if (!posts.length) {
+      var empty = document.createElement('p');
+      empty.textContent = 'Zatím tu žádný příspěvek není.';
+      box.appendChild(empty);
+      return;
+    }
+    posts.forEach(function(p){
+      var row = document.createElement('div');
+      row.className = 'admin-post';
+      var left = document.createElement('div');
+      var t = document.createElement('span');
+      t.className = 't';
+      t.textContent = p.title;
+      var d = document.createElement('span');
+      d.className = 'd';
+      d.textContent = formatDate(p.date) + (p.pinned ? ' · připnuto nahoře' : '');
+      left.appendChild(t);
+      left.appendChild(d);
+      var actions = document.createElement('div');
+      actions.className = 'row';
+      var edit = document.createElement('button');
+      edit.type = 'button';
+      edit.className = 'abtn abtn-ghost';
+      edit.textContent = 'Upravit';
+      edit.addEventListener('click', function(){ startEditPost(p); });
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'abtn abtn-danger';
+      del.textContent = 'Smazat';
+      del.addEventListener('click', function(){
+        if (del.dataset.confirm !== '1') {
+          del.dataset.confirm = '1';
+          del.textContent = 'Opravdu smazat?';
+          setTimeout(function(){
+            del.dataset.confirm = '';
+            del.textContent = 'Smazat';
+          }, 4000);
+          return;
+        }
+        saveData(function(data){
+          data.posts = data.posts.filter(function(x){ return x.id !== p.id; });
+        }, 'Smazat příspěvek: ' + p.title, 'Příspěvek je smazaný a změna je na GitHubu.');
+      });
+      actions.appendChild(edit);
+      actions.appendChild(del);
+      row.appendChild(left);
+      row.appendChild(actions);
+      box.appendChild(row);
+    });
+  }
+
+  /* ---------- GoatCounter ---------- */
+  function validGcCode(code){ return /^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/i.test(code || ''); }
+  function updateGcUI(){
+    var code = siteData.goatcounter;
+    if (document.activeElement !== $('gc-code')) $('gc-code').value = code || '';
+    var dash = $('gc-dashboard');
+    if (validGcCode(code)) {
+      dash.href = 'https://' + code + '.goatcounter.com/';
+      dash.hidden = false;
+    } else {
+      dash.hidden = true;
+    }
+  }
+  function injectTracker(){
+    var code = siteData.goatcounter;
+    if (trackerInjected || adminMode || !validGcCode(code)) return;
+    trackerInjected = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://' + code + '.goatcounter.com/count');
+    document.body.appendChild(s);
+  }
+  function refreshStats(){
+    var code = siteData.goatcounter;
+    if (!validGcCode(code)) {
+      $('stat-total').textContent = '—';
+      $('stat-today').textContent = '—';
+      $('stat-note').textContent = 'Zatím není nastavený žádný kód, takže se návštěvy ještě nepočítají.';
+      return;
+    }
+    $('stat-note').textContent = 'Načítám čísla z GoatCounteru…';
+    var base = 'https://' + code + '.goatcounter.com/counter/TOTAL.json';
+    var failed = 0;
+    function grab(url, elId){
+      return fetch(url).then(function(r){
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      }).then(function(d){
+        $(elId).textContent = d && d.count != null ? String(d.count) : '—';
+      }).catch(function(){
+        failed++;
+        $(elId).textContent = '—';
+      });
+    }
+    Promise.all([
+      grab(base, 'stat-total'),
+      grab(base + '?start=' + todayISO(), 'stat-today')
+    ]).then(function(){
+      $('stat-note').textContent = failed
+        ? 'Čísla se sem nepodařilo načíst. V nastavení GoatCounteru zapni „Allow adding visitor counts on your website“, nebo se podívej přímo do přehledu tlačítkem níže.'
+        : 'Čísla jsou zobrazení stránky lidmi, boti jsou odfiltrovaní. Nové návštěvy se v součtu objeví se zpožděním, podrobnosti najdeš v přehledu GoatCounteru.';
+    });
+  }
+
+  function renderAll(){
+    applyTexts();
+    renderPosts();
+    renderAdminPosts();
+    updateGcUI();
+  }
+
+  /* ---------- GitHub API ---------- */
+  function token(){ return $('gh-token').value.trim(); }
+  function requireToken(){
+    if (token()) return true;
+    setStatus('Chybí GitHub token. Vlož ho v kroku 1, bez něj nejde nic uložit.', true);
+    $('sprava').scrollIntoView();
+    setTimeout(function(){ $('gh-token').focus(); }, 350);
+    return false;
+  }
+  function ghHeaders(withToken){
+    var h = {
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+    if (withToken && token()) h['Authorization'] = 'Bearer ' + token();
+    return h;
+  }
+  function ghError(status){
+    if (status === 401) return 'GitHub token neplatí. Zkontroluj, že jsi ho zkopíroval celý, nebo vytvoř nový.';
+    if (status === 403) return 'Token nemá právo zapisovat. Musí mít pro repozitář prehled-meho-zivota oprávnění Contents: Read and write.';
+    if (status === 404) return 'GitHub repozitář nebo soubor nenašel. Zkontroluj, že token patří k repozitáři prehled-meho-zivota.';
+    if (status === 409) return 'Soubor se mezitím změnil. Zkus uložení ještě jednou.';
+    if (status === 422) return 'GitHub změnu odmítl jako neplatnou. Zkus to znovu, případně vytvoř nový token.';
+    return 'GitHub vrátil chybu ' + status + '. Zkus to prosím znovu.';
+  }
+  function b64encode(str){
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(bin);
+  }
+  function b64decode(b64){
+    var bin = atob(String(b64).replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function loadLatest(){
+    return fetch(API + '/contents/' + DATA_PATH + '?ref=' + BRANCH, { headers: ghHeaders(true) })
+      .then(function(r){
+        if (r.status === 404) return { data: clone(siteData), sha: null };
+        if (!r.ok) throw { status: r.status };
+        return r.json().then(function(j){
+          return { data: validateData(JSON.parse(b64decode(j.content))), sha: j.sha };
+        });
+      });
+  }
+  function saveData(mutator, message, successMsg){
+    if (!requireToken()) return Promise.resolve(false);
+    setBusy(true);
+    setStatus('Ukládám na GitHub…');
+    var attempt = 0;
+    function tryOnce(){
+      attempt++;
+      return loadLatest().then(function(latest){
+        var data = latest.data;
+        mutator(data);
+        var body = {
+          message: message,
+          content: b64encode(JSON.stringify(data, null, 2) + '\n'),
+          branch: BRANCH
+        };
+        if (latest.sha) body.sha = latest.sha;
+        return fetch(API + '/contents/' + DATA_PATH, {
+          method: 'PUT',
+          headers: Object.assign({ 'Content-Type': 'application/json' }, ghHeaders(true)),
+          body: JSON.stringify(body)
+        }).then(function(r){
+          if (r.status === 409 && attempt < 2) return tryOnce();
+          if (!r.ok) throw { status: r.status };
+          siteData = validateData(data);
+          renderAll();
+          setBusy(false);
+          setStatus(successMsg + ' Na stránce se změna ukáže obvykle do pár minut.');
+          return true;
+        });
+      });
+    }
+    return tryOnce().catch(function(err){
+      setBusy(false);
+      setStatus(err && err.status ? ghError(err.status)
+        : 'Nepodařilo se spojit s GitHubem. Zkontroluj připojení a zkus to znovu.', true);
+      return false;
+    });
+  }
+
+  $('verify-token').addEventListener('click', function(){
+    if (!requireToken()) return;
+    setBusy(true);
+    setStatus('Ověřuji token a načítám příspěvky z GitHubu…');
+    fetch(API, { headers: ghHeaders(true) }).then(function(r){
+      if (!r.ok) throw { status: r.status };
+      return r.json();
+    }).then(function(repo){
+      return loadLatest().then(function(latest){
+        siteData = latest.data;
+        renderAll();
+        refreshStats();
+        setBusy(false);
+        if (repo.permissions && repo.permissions.push === false) {
+          setStatus('Token funguje, ale nemá právo zapisovat. Vytvoř nový s oprávněním Contents: Read and write.', true);
+        } else if (!latest.sha) {
+          setStatus('Token funguje. Soubor s obsahem v repozitáři zatím není, vytvoří se při prvním uložení.');
+        } else {
+          setStatus('Token funguje a příspěvky jsou načtené z GitHubu. Můžeš upravovat.');
+        }
+      });
+    }).catch(function(err){
+      setBusy(false);
+      setStatus(err && err.status ? ghError(err.status)
+        : 'Nepodařilo se spojit s GitHubem. Zkontroluj připojení a zkus to znovu.', true);
+    });
+  });
+
+  /* ---------- saving texts ---------- */
+  function saveTexts(){
+    if (pendingCount() === 0) {
+      setStatus('Žádné neuložené úpravy textů tu nejsou. Klikni na text na stránce a přepiš ho.');
+      return;
+    }
+    var toSave = clone(pendingTexts);
+    saveData(function(data){
+      Object.keys(toSave).forEach(function(key){
+        if (toSave[key] === defaultTexts[key]) delete data.texts[key];
+        else data.texts[key] = toSave[key];
+      });
+    }, 'Upravit texty stránky', 'Texty jsou uložené na GitHubu.').then(function(ok){
+      if (!ok) return;
+      Object.keys(toSave).forEach(function(key){
+        delete pendingTexts[key];
+        if (editEls[key]) editEls[key].classList.remove('dirty');
+      });
+      applyTexts();
+      updateTextsState();
+      setStatus('Texty jsou uložené na GitHubu. Na stránce se změna ukáže obvykle do pár minut.');
+    });
+  }
+  $('texts-save').addEventListener('click', saveTexts);
+  $('tb-save').addEventListener('click', saveTexts);
+  function revertWithMsg(){
+    if (pendingCount() === 0) { setStatus('Žádné neuložené úpravy tu nejsou.'); return; }
+    revertTexts();
+    setStatus('Neuložené úpravy textů jsou zahozené, stránka je zpátky v uložené podobě.');
+  }
+  $('texts-revert').addEventListener('click', revertWithMsg);
+  $('tb-revert').addEventListener('click', revertWithMsg);
+
+  /* ---------- post form ---------- */
+  function resetPostForm(){
+    editingId = null;
+    $('post-form').reset();
+    $('post-submit').textContent = 'Přidat a zveřejnit';
+    $('post-cancel').hidden = true;
+  }
+  function startEditPost(p){
+    editingId = p.id;
+    $('post-title').value = p.title;
+    $('post-body').value = p.body || '';
+    $('post-pinned').value = p.pinned ? 'ano' : 'ne';
+    $('post-submit').textContent = 'Uložit změny a zveřejnit';
+    $('post-cancel').hidden = false;
+    $('post-title').scrollIntoView({ block: 'center' });
+    setTimeout(function(){ $('post-title').focus(); }, 350);
+  }
+  $('post-cancel').addEventListener('click', resetPostForm);
+  $('post-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var title = $('post-title').value.trim();
+    var body = $('post-body').value.trim();
+    var pinned = $('post-pinned').value === 'ano';
+    if (!title) { setStatus('Příspěvek potřebuje nadpis.', true); return; }
+    var id = editingId;
+    saveData(function(data){
+      if (id) {
+        data.posts = data.posts.map(function(p){
+          return p.id === id
+            ? { id: p.id, title: title, body: body, date: p.date, pinned: pinned }
+            : p;
+        });
+      } else {
+        data.posts.unshift({
+          id: 'post-' + Date.now().toString(36),
+          title: title, body: body, date: todayISO(), pinned: pinned
+        });
+      }
+    }, id ? 'Upravit příspěvek: ' + title : 'Přidat příspěvek: ' + title,
+       id ? 'Příspěvek je upravený a uložený na GitHubu.' : 'Příspěvek je zveřejněný a uložený na GitHubu.')
+    .then(function(ok){ if (ok) resetPostForm(); });
+  });
+
+  /* ---------- GoatCounter save ---------- */
+  $('gc-save').addEventListener('click', function(){
+    var code = $('gc-code').value.trim().toLowerCase();
+    if (code && !validGcCode(code)) {
+      setStatus('Kód GoatCounteru nevypadá správně. Napiš jen kód, například zobasek23, bez adresy a bez teček.', true);
+      return;
+    }
+    saveData(function(data){ data.goatcounter = code; },
+      code ? 'Zapnout GoatCounter: ' + code : 'Vypnout GoatCounter',
+      code ? 'Počítání návštěv je zapnuté.' : 'Počítání návštěv je vypnuté.')
+    .then(function(ok){ if (ok) refreshStats(); });
+  });
+
+  /* ---------- inline editing events ---------- */
+  var editingStart = null;
+  document.addEventListener('click', function(e){
+    if (!adminMode) return;
+    var el = e.target.closest ? e.target.closest('[data-edit]') : null;
+    if (!el || el.closest('#sprava') || el.closest('#admin-toolbar')) return;
+    e.preventDefault();
+    if (el.isContentEditable) return;
+    el.setAttribute('contenteditable', 'true');
+    el.focus();
+    try {
+      var range = null;
+      if (document.caretRangeFromPoint) range = document.caretRangeFromPoint(e.clientX, e.clientY);
+      else if (document.caretPositionFromPoint) {
+        var pos = document.caretPositionFromPoint(e.clientX, e.clientY);
+        if (pos) { range = document.createRange(); range.setStart(pos.offsetNode, pos.offset); }
+      }
+      if (range) {
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    } catch (err) { /* caret placement is a nicety, editing still works */ }
+  }, true);
+  document.addEventListener('focusin', function(e){
+    if (adminMode && e.target.hasAttribute && e.target.hasAttribute('data-edit')) {
+      editingStart = e.target.innerHTML;
+    }
+  });
+  document.addEventListener('focusout', function(e){
+    var el = e.target;
+    if (!adminMode || !el.hasAttribute || !el.hasAttribute('data-edit')) return;
+    el.removeAttribute('contenteditable');
+    finishEdit(el);
+  });
+  document.addEventListener('keydown', function(e){
+    var el = e.target;
+    if (!adminMode || !el.hasAttribute || !el.hasAttribute('data-edit') || !el.isContentEditable) return;
+    if (e.key === 'Enter') { e.preventDefault(); el.blur(); }
+    else if (e.key === 'Escape') {
+      e.preventDefault();
+      if (editingStart != null) el.innerHTML = editingStart;
+      el.blur();
+    }
+  });
+  document.addEventListener('paste', function(e){
+    var el = e.target;
+    if (!adminMode || !el.hasAttribute || !el.hasAttribute('data-edit') || !el.isContentEditable) return;
+    e.preventDefault();
+    var text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text.replace(/\s*\n\s*/g, ' '));
+  });
+  window.addEventListener('beforeunload', function(e){
+    if (pendingCount() > 0) { e.preventDefault(); e.returnValue = ''; }
+  });
+
+  /* ---------- admin mode on/off ---------- */
+  function setAdmin(on, scroll){
+    adminMode = on;
+    document.body.classList.toggle('admin-mode', on);
+    $('admin-toolbar').hidden = !on;
+    $('sprava').hidden = !on;
+    if (on) {
+      updateTextsState();
+      refreshStats();
+      if (scroll) $('sprava').scrollIntoView();
+    } else {
+      Array.prototype.slice.call(document.querySelectorAll('[contenteditable]'))
+        .forEach(function(el){ el.removeAttribute('contenteditable'); });
+      var close = $('tb-close');
+      close.dataset.confirm = '';
+      close.textContent = 'Zavřít';
+    }
+  }
+  function syncHash(){
+    if (location.hash === '#sprava') setAdmin(true, true);
+    /* navigating to a section keeps admin mode on, so texts stay editable */
+  }
+  window.addEventListener('hashchange', syncHash);
+  $('tb-close').addEventListener('click', function(){
+    var close = $('tb-close');
+    if (pendingCount() > 0 && close.dataset.confirm !== '1') {
+      close.dataset.confirm = '1';
+      close.textContent = 'Zavřít a zahodit úpravy?';
+      setStatus('Máš neuložené úpravy textů. Ulož je, nebo klikni na zavření ještě jednou a zahodí se.', true);
+      return;
+    }
+    revertTexts();
+    setAdmin(false, false);
+    try { history.replaceState(null, '', location.pathname + location.search); }
+    catch (err) { location.hash = ''; }
+  });
+
+  /* ---------- Facebook posts (synced into the repo) ---------- */
+  function renderFbPosts(data){
+    var posts = (data && Array.isArray(data.posts) ? data.posts : [])
+      .filter(function(p){ return p && (typeof p.text === 'string' || typeof p.title === 'string'); })
+      .slice()
+      .sort(function(a, b){ return String(b.date || '').localeCompare(String(a.date || '')); });
+    var list = $('fb-list');
+    list.textContent = '';
+    $('fb-empty').hidden = posts.length > 0;
+    if (data && data.syncedAt) {
+      var synced = $('fb-synced');
+      synced.textContent = 'Naposledy synchronizováno: ' + formatDate(String(data.syncedAt).slice(0, 10));
+      synced.hidden = false;
+    }
+    posts.forEach(function(p){
+      var art = document.createElement('article');
+      art.className = 'fb-post';
+      if (p.date) {
+        var meta = document.createElement('p');
+        meta.className = 'post-meta';
+        var time = document.createElement('time');
+        time.dateTime = String(p.date).slice(0, 10);
+        time.textContent = formatDate(String(p.date).slice(0, 10));
+        meta.appendChild(time);
+        art.appendChild(meta);
+      }
+      if (typeof p.image === 'string' && (p.image.indexOf('assets/') === 0 || p.image.indexOf('https://') === 0)) {
+        var img = document.createElement('img');
+        img.src = p.image;
+        img.alt = typeof p.imageAlt === 'string' ? p.imageAlt : '';
+        img.loading = 'lazy';
+        art.appendChild(img);
+      }
+      var text = document.createElement('p');
+      text.textContent = p.text || p.title || '';
+      art.appendChild(text);
+      if (typeof p.url === 'string' && p.url.indexOf('https://www.facebook.com/') === 0) {
+        var a = document.createElement('a');
+        a.className = 'fb-link';
+        a.href = p.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'Zobrazit na Facebooku';
+        art.appendChild(a);
+      }
+      list.appendChild(art);
+    });
+  }
+  function loadFbPosts(){
+    fetch('assets/facebook-posts.json?v=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(renderFbPosts)
+      .catch(function(){ renderFbPosts(null); });
+  }
+
+  /* ---------- init ---------- */
+  tagEditable();
+  renderAll();
+  updateTextsState();
+  syncHash();
+  loadFbPosts();
+  fetch(DATA_PATH + '?v=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+    .then(function(d){
+      siteData = validateData(d);
+      renderAll();
+      injectTracker();
+      if (adminMode) refreshStats();
+    })
+    .catch(function(){ /* fallback content already rendered */ });
 })();
 </script>
 
