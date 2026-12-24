@@ -296,6 +296,32 @@
 
   .posts-empty{color:var(--muted);max-width:760px}
 
+  /* CV + Kolin help map */
+  .cv{background:var(--surface);border:2px solid var(--line);border-radius:32px;padding:38px}
+  .cv-head{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start;
+    border-bottom:2px solid var(--line);padding-bottom:22px;margin-bottom:8px}
+  .cv-head h3{font-size:clamp(1.8rem,4vw,2.5rem)}
+  .cv-role{color:var(--pink);font-weight:800;margin:6px 0 0}
+  .cv-contact{color:var(--muted);margin:0;text-align:right}
+  .cv-contact a{font-weight:800;color:var(--blue2);text-decoration:none}
+  .cv-contact a:hover{color:var(--pink);text-decoration:underline}
+  .cv h4{font-family:"Baloo 2",sans-serif;font-size:1.28rem;margin:26px 0 8px}
+  .cv p{color:var(--muted);margin:0;max-width:68ch}
+  .cv p b,.cv li b{color:var(--ink)}
+  .cv ul{margin:0;padding:0;list-style:none;color:var(--muted)}
+  .cv li{padding:5px 0}
+  .cv li b::before{content:"→ ";color:var(--pink);font-weight:800}
+  .cv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 40px}
+  .cv-note{margin-top:26px;background:var(--sky-soft);border-radius:20px;padding:18px 22px}
+  .place-addr{font-weight:800;color:var(--ink)}
+  .place-actions{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:auto;padding-top:8px}
+  .place-actions a{font-weight:800;color:var(--blue2);text-decoration:none}
+  .place-actions a:hover{color:var(--pink);text-decoration:underline}
+  .verified{color:var(--muted);font-size:.95rem;margin:18px 0 0}
+  @media (max-width:640px){.cv{padding:26px 22px}.cv-contact{text-align:left}}
+  @media print{nav.toc,#home-btn,#progress,aside.side,footer{display:none!important}
+    section{display:none}section#zivotopis{display:block;padding:0}.cv{border:none;padding:0}}
+
   footer{padding:70px 0 50px}
   footer .wrap{border-top:2px solid var(--line);padding-top:28px;
     display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:baseline;color:var(--muted)}
@@ -319,8 +345,9 @@
     nav.toc a{padding:8px 7px;font-size:.93rem}
   }
   @media (max-width:680px){
-    nav.toc a:nth-child(1),nav.toc a:nth-child(2),nav.toc a:nth-child(4),
-    nav.toc a:nth-child(5),nav.toc a:nth-child(7),nav.toc a:nth-child(8){display:none}
+    nav.toc a:nth-child(1),nav.toc a:nth-child(2),nav.toc a:nth-child(3),
+    nav.toc a:nth-child(4),nav.toc a:nth-child(5),nav.toc a:nth-child(8),
+    nav.toc a:nth-child(9),nav.toc a:nth-child(10),nav.toc a:nth-child(14){display:none}
   }
   @media (max-width:520px){
     .wrap{padding:0 18px}
@@ -346,6 +373,7 @@
         <p class="lead">Jmenuji se Zbyněk a právě začínám novou kapitolu v Kolíně. Učím se programovat v Javě, hledám práci, ve které obstojím, a krok za krokem si buduji život podle svých představ. Tady je můj příběh — stručně a upřímně. A pokud jsi v podobné situaci jako já, najdeš tu i příběhy ostatních, kontakty na pomoc a odpovědi na časté otázky.</p>
         <div class="hero-cta">
           <a class="btn btn-solid" href="#prace">Moje práce a nápad</a>
+          <a class="btn btn-ghost" href="#zivotopis">Životopis pro práci</a>
           <a class="btn btn-ghost" href="#pomoc">Pomoc a kontakty</a>
           <a class="btn btn-ghost" href="#pack">Otázky a odpovědi</a>
         </div>
@@ -388,10 +416,12 @@
     <a href="#zvirata">Zvířata</a>
     <a href="#bavi">Zájmy</a>
     <a href="#prace">Práce a nápad</a>
+    <a href="#zivotopis">Životopis</a>
     <a href="#ted">Současnost</a>
     <a href="#zarok">Vize</a>
     <a href="#pribehy">Příběhy ostatních</a>
     <a href="#pomoc">Pomoc a kontakty</a>
+    <a href="#mapa-kolin">Mapa pomoci Kolín</a>
     <a href="#denik">Deník pokroku</a>
     <a href="#podobna-situace">Podobná situace</a>
     <a href="#pack">Otázky a odpovědi</a>
@@ -563,8 +593,55 @@
     </div>
   </section>
 
+  <section id="zivotopis">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Životopis pro práci</h2></div>
+    <p class="intro">Stručný přehled pro zaměstnavatele. Hledám <b>klidnou práci převážně vsedě v Kolíně, přibližně 20–25 hodin týdně, ideálně ranní směny</b> — administrativu, práci s daty, kompletaci nebo IT podporu. Nástup možný po domluvě.</p>
+    <div class="cv">
+      <div class="cv-head">
+        <div>
+          <h3>Zbyněk Lojda</h3>
+          <p class="cv-role">Kolín · práce s počítači a daty · učeň programování v Javě</p>
+        </div>
+        <p class="cv-contact">
+          <a href="mailto:zobasek23@gmail.com">zobasek23@gmail.com</a><br>
+          <a href="https://github.com/Zobasek23" target="_blank" rel="noopener">github.com/Zobasek23</a><br>
+          Telefon pošlu na vyžádání e-mailem
+        </p>
+      </div>
+      <h4>O mně</h4>
+      <p>S počítači pracuji přibližně <b>10 let jako samouk</b>. Mám zkušenost s databázemi a základními tabulkami, spravoval jsem herní servery a online komunitu. Právě se systematicky učím <b>Javu</b> (proměnné, podmínky, první běžící programy), k tomu SQL a Linux. Pracuji ve VS Code s JDK 21. Jsem spolehlivý, upřímný a rád přebírám iniciativu; věci se učím rychle, když dávají smysl.</p>
+      <div class="cv-grid">
+        <div>
+          <h4>Dovednosti</h4>
+          <ul>
+            <li><b>Počítače:</b> každodenní práce, instalace a nastavení programů</li>
+            <li><b>Data:</b> databáze, základní tabulky a přehledy</li>
+            <li><b>Java:</b> základy, učím se dál směrem k pluginům a webovým skriptům</li>
+            <li><b>SQL a Linux:</b> základy, průběžné studium</li>
+            <li><b>Angličtina:</b> nejsilnější školní předmět, domluvím se</li>
+            <li><b>Vaření:</b> zvládnu uvařit i pro větší skupinu lidí</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Zkušenosti</h4>
+          <ul>
+            <li><b>Správa herních serverů a komunity</b> — nastavení, pravidla, komunikace s hráči</li>
+            <li><b>První práce v 16 letech:</b> McDonald's — práce v týmu a v provozu</li>
+            <li><b>Vlastní projekt:</b> nápad webSearchFind, nástroj pro vyhledávání klíčových slov ve vlastních databázích webů</li>
+          </ul>
+          <h4>Vzdělání</h4>
+          <ul>
+            <li><b>Základní vzdělání</b></li>
+            <li><b>Sebevzdělávání v IT</b> přibližně 10 let, nyní pravidelná výuka Javy</li>
+          </ul>
+        </div>
+      </div>
+      <p class="cv-note"><b>Co hledám:</b> klidnou práci v Kolíně na zkrácený úvazek, kde budu užitečný a kde se můžu dál učit. Rád přijdu na osobní pohovor a ukážu, co umím. Tuhle stránku si můžete vytisknout — při tisku se vytiskne jen životopis.</p>
+    </div>
+  </section>
+
   <section id="ted">
-    <div class="sec-head"><span class="sec-num">07</span><h2>Současnost, upřímně</h2></div>
+    <div class="sec-head"><span class="sec-num">08</span><h2>Současnost, upřímně</h2></div>
     <p class="intro">Nechci se přikrášlovat. Tady je, jak věci vidím právě teď.</p>
     <div class="grid">
       <div class="card">
@@ -591,7 +668,7 @@
   </section>
 
   <section id="zarok">
-    <div class="sec-head"><span class="sec-num">08</span><h2>Kde se vidím za rok</h2></div>
+    <div class="sec-head"><span class="sec-num">09</span><h2>Kde se vidím za rok</h2></div>
     <div class="vision">
       <h3>Za rok se vidím za volantem <span class="sun">Lamborghini</span>.</h3>
       <p>Je to velký cíl a vím, že cesta k němu vede přes každodenní práci na sobě. Do roka se chci posunout ve všem podstatném — především v těchto třech věcech:</p>
@@ -604,7 +681,7 @@
   </section>
 
   <section id="pribehy">
-    <div class="sec-head"><span class="sec-num">09</span><h2>Příběhy ostatních</h2></div>
+    <div class="sec-head"><span class="sec-num">10</span><h2>Příběhy ostatních</h2></div>
     <p class="intro">Lidé, kteří prošli ztrátou bydlení, závislostí nebo psychickými potížemi a postupně se vracejí k běžnému životu. Nejsou to návody — jen připomínka, že změna může trvat dlouho, ale jde. U českých příběhů změnilo ministerstvo jména kvůli anonymitě. Příběh, který tě osloví, můžeš podpořit srdíčkem — na každý příběh jedno, dalším kliknutím ho zase odebereš. Nejvíc likované jsou první.</p>
     <div class="grid" id="stories-list"></div>
     <p class="posts-empty" id="stories-empty">Příběhy se právě načítají.</p>
@@ -615,7 +692,7 @@
   </section>
 
   <section id="pomoc">
-    <div class="sec-head"><span class="sec-num">10</span><h2>Pomoc a kontakty</h2></div>
+    <div class="sec-head"><span class="sec-num">11</span><h2>Pomoc a kontakty</h2></div>
     <p class="intro">Tahle stránka není jen o mně. Pokud řešíš závislost, psychické potíže nebo nemáš kde bydlet, tady jsou kontakty, které můžou pomoct i tobě. <b>Nejsem odborník</b> — jen člověk, který si tím prochází a ví, že říct si o pomoc není slabost.</p>
     <div class="help-grid">
       <div class="help-card">
@@ -646,8 +723,106 @@
     <p class="help-emergency"><b>Hrozí ti bezprostřední nebezpečí, nebo někomu jinému?</b> Volej <a href="tel:112">112</a>. Při ohrožení života volej záchranku na <a href="tel:155">155</a>. Krizová linka <a href="tel:+420116123">116 123</a> funguje i v noci a o svátcích.</p>
   </section>
 
+  <section id="mapa-kolin">
+    <div class="sec-head"><span class="sec-num">12</span><h2>Mapa pomoci v Kolíně</h2></div>
+    <p class="intro">Konkrétní místa v Kolíně, kam jít, když je zle — bydlení, závislost, dluhy, práce i krize. U každého je adresa, telefon a odkaz na oficiální web. <b>Kontakty ověřené 25. 12. 2026</b> na webech jednotlivých organizací; o svátcích může být provoz omezený, před cestou raději zavolej.</p>
+    <div class="help-grid">
+      <div class="help-card">
+        <span class="tag">Duševní zdraví a bydlení</span>
+        <h3>FOKUS Kolín — terénní tým</h3>
+        <p>Podpora pro lidi s duševním onemocněním: bydlení, úřady, hledání práce i návrat po hospitalizaci. <b>Provozní doba 8:00–16:00.</b> E-mail: tt.kolin@fokus-mb.cz. Centrum sociální rehabilitace je na Ovčárecké 397 (po–pá 8:00–16:00).</p>
+        <p class="place-addr">Heverova 232, 280 02 Kolín</p>
+        <div class="place-actions"><a href="tel:+420778749043">778 749 043</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=FOKUS+Heverova+232+Kol%C3%ADn" target="_blank" rel="noopener">Otevřít v mapách</a>
+          <a href="https://www.fokus-mb.cz/kolin/" target="_blank" rel="noopener">Web FOKUSu</a>
+        </div>
+      </div>
+      <div class="help-card">
+        <span class="tag">Závislost</span>
+        <h3>Prostor plus — Poradna pro závislosti</h3>
+        <p>Poradenství k alkoholu, drogám i hraní pro tebe i blízké. Terénní program v pracovních dnech 8:30–16:30 na čísle <b>777 650 030</b>. E-mail: poradenstvi.drogy@prostor-plus.cz. Před návštěvou kontaktního centra raději zavolej, provoz může být omezený.</p>
+        <p class="place-addr">Zahradní 17, 280 02 Kolín</p>
+        <div class="place-actions"><a href="tel:+420735757095">735 757 095</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Prostor+plus+Zahradn%C3%AD+17+Kol%C3%ADn" target="_blank" rel="noopener">Otevřít v mapách</a>
+          <a href="https://www.prostor-plus.cz/" target="_blank" rel="noopener">Web Prostor plus</a>
+        </div>
+      </div>
+      <div class="help-card">
+        <span class="tag">Kde přespat</span>
+        <h3>Městská ubytovna Kolín</h3>
+        <p>Přechodné ubytování pro dospělé ve svízelné bytové situaci — dlouhodobě i <b>na jednu noc</b>, celoročně. Umístění řeší sociální kurátorka městského úřadu.</p>
+        <p class="place-addr">Polepská 550, 280 02 Kolín</p>
+        <div class="place-actions"><a href="tel:+420321748207">321 748 207</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Polepsk%C3%A1+550+Kol%C3%ADn" target="_blank" rel="noopener">Otevřít v mapách</a>
+          <a href="https://www.mukolin.cz/mestska-ubytovna/d-15706" target="_blank" rel="noopener">Web města Kolín</a>
+        </div>
+      </div>
+      <div class="help-card">
+        <span class="tag">Sociální poradenství</span>
+        <h3>Odbor sociálních věcí MěÚ Kolín</h3>
+        <p>Když nevíš, kam patříš, začni tady: sociální poradenství, pomoc s bydlením, poukázky na potravinovou a materiální pomoc. Sociální kurátorka: <b>321 748 207</b>.</p>
+        <p class="place-addr">Karlovo náměstí 45, 280 02 Kolín</p>
+        <div class="place-actions"><a href="tel:+420321748259">321 748 259</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Karlovo+n%C3%A1m%C4%9Bst%C3%AD+45+Kol%C3%ADn" target="_blank" rel="noopener">Otevřít v mapách</a>
+          <a href="https://www.mukolin.cz/odbor-socialnich-veci-a-zdravotnictvi/os-1091" target="_blank" rel="noopener">Kontakt na odbor</a>
+        </div>
+      </div>
+      <div class="help-card">
+        <span class="tag">Jídlo, oblečení, sprcha</span>
+        <h3>Centrum Kohoutek — Farní charita</h3>
+        <p>Charitní šatník, potravinová pomoc, sprcha a pračka. Pomoc se vydává <b>na poukázky</b> z odboru sociálních věcí. Výdej: po a st 9–12 a 13–15, út a čt 9–10.</p>
+        <p class="place-addr">Kutnohorská 21, 280 02 Kolín</p>
+        <div class="place-actions"><a href="tel:+420722311081">722 311 081</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Kutnohorsk%C3%A1+21+Kol%C3%ADn" target="_blank" rel="noopener">Otevřít v mapách</a>
+          <a href="https://kolin.charita.cz/centrum-kohoutek/" target="_blank" rel="noopener">Web Charity Kolín</a>
+        </div>
+      </div>
+      <div class="help-card">
+        <span class="tag">Práce a dávky</span>
+        <h3>Úřad práce Kolín</h3>
+        <p>Zaměstnanost: Kutnohorská 39, tel. <b>950 129 086</b>. Sociální dávky: Karlovo náměstí 45, tel. <b>950 129 090</b>. Úřední hodiny si před cestou ověř na webu úřadu.</p>
+        <p class="place-addr">Kutnohorská 39, 280 02 Kolín</p>
+        <div class="place-actions"><a href="tel:+420950129086">950 129 086</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=%C3%9A%C5%99ad+pr%C3%A1ce+Kutnohorsk%C3%A1+39+Kol%C3%ADn" target="_blank" rel="noopener">Otevřít v mapách</a>
+          <a href="https://www.uradprace.cz/kolin" target="_blank" rel="noopener">Web Úřadu práce</a>
+        </div>
+      </div>
+      <div class="help-card">
+        <span class="tag">Dluhy a exekuce</span>
+        <h3>Člověk v tísni — dluhové poradenství</h3>
+        <p>Bezplatné dluhové poradenství, schůzka po předchozí domluvě. Help linka <b>770 600 800</b> v pracovních dnech 9–17, při návštěvě exekutora až do 22 hodin.</p>
+        <p class="place-addr">Legerova 183, 280 02 Kolín</p>
+        <div class="place-actions"><a href="tel:+420770600800">770 600 800</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Legerova+183+Kol%C3%ADn" target="_blank" rel="noopener">Otevřít v mapách</a>
+          <a href="https://www.clovekvtisni.cz/kolin" target="_blank" rel="noopener">Web Člověka v tísni</a>
+        </div>
+      </div>
+      <div class="help-card">
+        <span class="tag">Zdraví</span>
+        <h3>Oblastní nemocnice Kolín</h3>
+        <p>Nemocnice pro Kolín a okolí, telefonní ústředna <b>321 756 111</b>. Při ohrožení života volej <b>155</b>, v tísni <b>112</b> — nečekej na otevírací dobu.</p>
+        <p class="place-addr">Žižkova 146, 280 02 Kolín</p>
+        <div class="place-actions"><a href="tel:+420321756111">321 756 111</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Oblastn%C3%AD+nemocnice+Kol%C3%ADn+%C5%BDi%C5%BEkova+146" target="_blank" rel="noopener">Otevřít v mapách</a>
+          <a href="https://www.nemocnicekolin.cz/" target="_blank" rel="noopener">Web nemocnice</a>
+        </div>
+      </div>
+      <div class="help-card">
+        <span class="tag">Krize po telefonu</span>
+        <h3>Linka důvěry Povídej</h3>
+        <p>Anonymní telefonická krizová pomoc pro Kolínsko a Kutnohorsko, <b>po–pá 8:00–22:00 mimo svátky</b>. Poradna pro lidi v tísni (objednání): 737 506 102. Nonstop alternativa: 116 123.</p>
+        <p class="place-addr">Česká 235, 284 01 Kutná Hora</p>
+        <div class="place-actions"><a href="tel:+420327511111">327 511 111</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=%C4%8Cesk%C3%A1+235+Kutn%C3%A1+Hora" target="_blank" rel="noopener">Otevřít v mapách</a>
+          <a href="https://linkaduverykh.cz/nase-sluzby/linka-duvery/" target="_blank" rel="noopener">Web Linky důvěry</a>
+        </div>
+      </div>
+    </div>
+    <p class="help-emergency"><b>Je to akutní právě teď?</b> Krizová linka <a href="tel:+420116123">116 123</a> funguje nonstop a zdarma. Při ohrožení života volej <a href="tel:155">155</a>, v bezprostředním nebezpečí <a href="tel:112">112</a>.</p>
+  </section>
+
   <section id="denik">
-    <div class="sec-head"><span class="sec-num">11</span><h2>Deník pokroku</h2></div>
+    <div class="sec-head"><span class="sec-num">13</span><h2>Deník pokroku</h2></div>
     <p class="intro">Cesta od období bez stabilního bydlení až po vlastní pokoj v Kolíně. Ne všechno šlo hladce — ale je vidět, že se věci hýbou, i když pomalu.</p>
     <ol class="diary">
       <li>
@@ -724,7 +899,7 @@
   </section>
 
   <section id="podobna-situace">
-    <div class="sec-head"><span class="sec-num">12</span><h2>Pro lidi v podobné situaci</h2></div>
+    <div class="sec-head"><span class="sec-num">14</span><h2>Pro lidi v podobné situaci</h2></div>
     <p class="intro">Otázky, které jsem si sám kladl — a co mi na ně zatím funguje. Nejsou to návody od odborníka, jen zkušenost člověka, který je na cestě zpátky.</p>
     <div class="faq">
       <details>
@@ -759,7 +934,7 @@
   </section>
 
   <section id="pack">
-    <div class="sec-head"><span class="sec-num">13</span><h2>Otázky a odpovědi</h2></div>
+    <div class="sec-head"><span class="sec-num">15</span><h2>Otázky a odpovědi</h2></div>
     <p class="intro">Celý rozhovor pohromadě — všechny otázky a moje odpovědi na jednom místě.</p>
     <details>
       <summary>Zobrazit všechny otázky a odpovědi</summary>
@@ -802,10 +977,12 @@
       <a href="#zvirata">Zvířata</a>
       <a href="#bavi">Zájmy</a>
       <a href="#prace">Java</a>
+      <a href="#zivotopis">Životopis</a>
       <a href="#ted">Současnost</a>
       <a href="#zarok">Vize</a>
       <a href="#pribehy">Příběhy ostatních</a>
       <a href="#pomoc">Pomoc a kontakty</a>
+      <a href="#mapa-kolin">Mapa pomoci Kolín</a>
       <a href="#denik">Deník pokroku</a>
       <a href="#podobna-situace">Podobná situace</a>
     </div>
@@ -813,6 +990,8 @@
   <div>
     <p class="side-title">Nejdůležitější</p>
     <div class="side-links">
+      <a href="#zivotopis">Životopis pro práci</a>
+      <a href="#mapa-kolin">Mapa pomoci v Kolíně</a>
       <a href="#pomoc">Pomoc a kontakty — 116 123</a>
       <a href="#denik">Deník pokroku</a>
       <a href="#prace">Práce, kterou bych bral hned</a>
