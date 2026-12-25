@@ -554,6 +554,21 @@
   .guide .facts li{background:var(--chip);border:none;backdrop-filter:none}
   .guide .facts .k{color:var(--pink)}
   .guide .facts .v{color:var(--ink)}
+
+  /* ---------- mobile star game ---------- */
+  .star-game{max-width:760px}
+  .game-panel{border:2px solid var(--line);border-radius:28px;padding:18px;background:linear-gradient(160deg,#160a3d,#25136a 55%,#0b3b78);color:#fff;box-shadow:var(--shadow);overflow:hidden}
+  .game-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .game-stats{display:flex;flex-wrap:wrap;gap:8px;font-weight:850}
+  .game-stats span{background:rgba(255,255,255,.14);border:1px solid rgba(216,180,254,.45);border-radius:999px;padding:8px 12px}
+  .game-btn{border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:900;cursor:pointer;background:#fff;color:#4c1d95;min-height:48px}
+  .game-btn:hover,.game-btn:focus-visible{outline:3px solid #f0abfc;outline-offset:3px}
+  .game-arena{position:relative;height:min(58vh,420px);min-height:320px;border-radius:22px;background:radial-gradient(circle at 78% 18%,rgba(255,255,255,.22),transparent 18%),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .game-star{position:absolute;width:58px;height:58px;border:0;border-radius:50%;background:transparent;color:#fde68a;font-size:44px;line-height:1;cursor:pointer;transform:translate(-50%,-50%);text-shadow:0 0 18px rgba(253,230,138,.95);padding:0;touch-action:manipulation}
+  .game-star:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .game-message{margin:14px 2px 0;color:#e9d5ff;font-weight:750}
+  @media(max-width:520px){.game-panel{padding:14px;border-radius:24px}.game-arena{min-height:340px;height:56vh}.game-star{width:64px;height:64px;font-size:48px}.game-btn{width:100%}}
+  @media (prefers-reduced-motion: reduce){.game-star{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -608,6 +623,7 @@
     <a href="#zivotopis">Práce</a>
     <a href="#fotky">Fotky</a>
     <a href="#komentare">Komentáře</a>
+    <a href="#hra">Hra</a>
   </div>
 </nav>
 
@@ -644,7 +660,7 @@
         <span class="guide-go">Napsat vzkaz →</span>
       </a>
     </div>
-    <p class="guide-more">Hledáš <a href="#zivotopis">životopis pro práci</a>, <a href="#portfolio">portfolio</a> nebo <a href="#fotky">fotky</a>? Všechno najdeš níž na stránce, stačí rolovat.</p>
+    <p class="guide-more">Hledáš <a href="#zivotopis">životopis pro práci</a>, <a href="#portfolio">portfolio</a>, <a href="#fotky">fotky</a> nebo <a href="#hra">malou hru na mobil</a>? Všechno najdeš níž na stránce, stačí rolovat.</p>
     <p class="guide-more"><b>Minulost si zaslouží uznání, ale budoucnost si zaslouží pozornost.</b></p>
 <ul class="facts">
       <li><span class="k">Barva</span><span class="v">Tmavě modrá</span></li>
@@ -1300,6 +1316,24 @@
         <div class="comments-list" id="comments-list" aria-live="polite"></div>
         <p class="comments-empty" id="comments-empty">Komentáře se právě načítají.</p>
       </div>
+    </div>
+  </section>
+
+
+  <section id="hra" class="star-game">
+    <div class="sec-head"><span class="sec-num">18</span><h2>Chyť hvězdy</h2></div>
+    <p class="intro">Malá hra na chvilku klidu. Ťukej na hvězdy, než zmizí. Máš 30 sekund.</p>
+    <div class="game-panel">
+      <div class="game-top">
+        <div class="game-stats" aria-live="polite">
+          <span>Skóre: <b id="game-score">0</b></span>
+          <span>Čas: <b id="game-time">30</b> s</span>
+          <span>Nejlepší: <b id="game-best">0</b></span>
+        </div>
+        <button class="game-btn" id="game-start" type="button">Start</button>
+      </div>
+      <div class="game-arena" id="game-arena" aria-label="Herní plocha. Hvězdy se objevují uvnitř."></div>
+      <p class="game-message" id="game-message">Stiskni Start a chyť co nejvíc hvězd.</p>
     </div>
   </section>
 
@@ -2010,5 +2044,52 @@
 })();
 </script>
 
+
+<script>
+(function(){
+  var arena=document.getElementById('game-arena');
+  var startBtn=document.getElementById('game-start');
+  var scoreEl=document.getElementById('game-score');
+  var timeEl=document.getElementById('game-time');
+  var bestEl=document.getElementById('game-best');
+  var msg=document.getElementById('game-message');
+  if(!arena||!startBtn) return;
+  var score=0,time=30,playing=false,timer=null,spawnTimer=null;
+  var best=Number(localStorage.getItem('prehled-meho-zivota:star-game-best')||0);
+  bestEl.textContent=best;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function clearStars(){arena.querySelectorAll('.game-star').forEach(function(el){el.remove();});}
+  function spawn(){
+    if(!playing) return;
+    var star=document.createElement('button');
+    star.type='button'; star.className='game-star'; star.textContent='★';
+    star.setAttribute('aria-label','Chytit hvězdu');
+    star.style.left=(10+Math.random()*80)+'%';
+    star.style.top=(12+Math.random()*76)+'%';
+    star.addEventListener('click',function(){
+      if(!playing) return;
+      score++; scoreEl.textContent=score; star.remove(); spawn();
+    },{once:true});
+    arena.appendChild(star);
+    setTimeout(function(){ if(star.isConnected){star.remove(); if(playing) spawn();} }, reduced?2200:1300);
+  }
+  function end(){
+    playing=false; clearInterval(timer); clearTimeout(spawnTimer); clearStars();
+    startBtn.textContent='Znovu';
+    if(score>best){best=score;bestEl.textContent=best;localStorage.setItem('prehled-meho-zivota:star-game-best',String(best));}
+    msg.textContent='Hotovo. Chytil jsi '+score+' hvězd. Můžeš zkusit znovu.';
+  }
+  function start(){
+    score=0; time=30; playing=true;
+    scoreEl.textContent=score; timeEl.textContent=time;
+    startBtn.textContent='Hraje se…';
+    msg.textContent='Ťukej na hvězdy.';
+    clearStars(); spawn(); spawn();
+    clearInterval(timer);
+    timer=setInterval(function(){time--; timeEl.textContent=Math.max(time,0); if(time<=0) end();},1000);
+  }
+  startBtn.addEventListener('click',start);
+})();
+</script>
 </body>
 </html>
