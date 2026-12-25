@@ -14,7 +14,7 @@ button{border:0;border-radius:999px;padding:11px 17px;font:inherit;font-weight:8
 .comment{background:var(--panel2);border:1px solid var(--line);border-radius:17px;padding:17px;margin:13px 0}.comment h3{margin:.35em 0}.meta{color:var(--muted);font-size:.92rem}.message{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
 .badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#6b5410;color:#ffe58a;font-size:.82rem;font-weight:800}.badge.approved{background:#174d29;color:#9bf0ae}
 table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{color:var(--muted)}details{margin-top:16px}summary{cursor:pointer;font-weight:800}.empty{color:var(--muted);padding:20px 0}
-@media(max-width:650px){th:nth-child(3),td:nth-child(3){display:none}}
+#likes,details{overflow-x:auto}table{min-width:560px}@media(max-width:650px){main{width:calc(100% - 20px)}.card{padding:16px}h1{font-size:2rem}}
 </style></head><body><main>
 <a href="./">← Zpět na web</a><h1>Administrace webu</h1>
 <p class="lead">Přehled databáze na jednom místě: komentáře ke schválení, srdíčka, výsledky hry a další údaje.</p>
@@ -84,7 +84,6 @@ function headers(extra){var h={apikey:KEY,Authorization:'Bearer '+(token||KEY)};
 async function api(path,opt,retried){opt=opt||{};var o={};for(var k in opt)o[k]=opt[k];o.headers=headers(opt.headers);o.cache='no-store';var r=await fetch(URL+path,o),txt=await r.text(),data=null;try{data=txt?JSON.parse(txt):null}catch(e){}
  if(r.status===401&&!retried&&session&&session.refresh_token&&path.indexOf('/auth/v1/token')!==0){await refreshSession();return api(path,opt,true)}
  if(!r.ok)throw new Error((data&&(data.message||data.msg||data.error_description||data.error))||('Chyba '+r.status));return data}
-function table(rows,cols){if(!rows.length)return '<div class="empty">Žádná data.</div>';var h='<table><thead><tr>'+cols.map(function(c){return '<th>'+c[0]+'</th>'}).join('')+'</tr></thead><tbody>';rows.forEach(function(r){h+='<tr>'+cols.map(function(c){var v=c[1](r);return '<td></td>'}).join('')+'</tr>'});return h+'</tbody></table>'}
 function fillTable(el,rows,cols){el.textContent='';if(!rows.length){el.innerHTML='<div class="empty">Žádná data.</div>';return}var t=document.createElement('table'),thead=document.createElement('thead'),tr=document.createElement('tr');cols.forEach(function(c){var th=document.createElement('th');th.textContent=c[0];tr.appendChild(th)});thead.appendChild(tr);t.appendChild(thead);var tb=document.createElement('tbody');rows.forEach(function(r){var row=document.createElement('tr');cols.forEach(function(c){var td=document.createElement('td');var v=c[1](r);if(v&&v.nodeType)td.appendChild(v);else td.textContent=esc(v);row.appendChild(td)});tb.appendChild(row)});t.appendChild(tb);el.appendChild(t)}
 function linkEl(href,text){var a=document.createElement('a');a.href=href;a.textContent=text||href;if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener'}return a}
 async function loadAll(){status('Načítám databázi…');var errors=[];
