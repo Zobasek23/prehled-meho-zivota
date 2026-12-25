@@ -205,6 +205,13 @@
   .comment-date{color:var(--muted);font-size:.94rem}
   .comment-message{margin:0;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
   .comments-empty{border-top:2px solid var(--line);padding-top:24px;color:var(--muted)}
+  .comment-heart{margin-top:12px;display:inline-flex;align-items:center;gap:8px;border:2px solid color-mix(in srgb,var(--pink) 45%,var(--line));background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;cursor:pointer;transition:transform .15s ease,background .15s ease,color .15s ease}
+  .comment-heart:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--pink) 12%,transparent)}
+  .comment-heart .heart-icon{color:var(--pink);font-size:1.15rem;line-height:1}
+  .comment-heart[aria-pressed="true"]{background:var(--pink);color:#fff}
+  .comment-heart[aria-pressed="true"] .heart-icon{color:#fff}
+  .comment-heart:disabled{opacity:.6;cursor:wait;transform:none}
+
   @media (max-width:820px){.comments-layout{grid-template-columns:1fr}}
 
   /* places: three coloured hills */
@@ -1729,6 +1736,11 @@
   var empty = document.getElementById('comments-empty');
   var formStartedAt = Date.now();
   var lastSubmitKey = 'prehled-meho-zivota:last-comment-at';
+  var likedCommentsKey = 'prehled-meho-zivota:liked-comments:v1';
+  var lastHeartKey = 'prehled-meho-zivota:last-comment-heart-at';
+  var commentHearts = {};
+  var likedComments = readLikedComments();
+  var savingHearts = {};
 
   function headers(extra){
     var result = {
@@ -1744,6 +1756,85 @@
     if (isNaN(date.getTime())) return '';
     return date.toLocaleDateString('cs-CZ', {
       day: 'numeric', month: 'numeric', year: 'numeric'
+    });
+  }
+
+  function readLikedComments(){
+    try {
+      var ids = JSON.parse(window.localStorage.getItem(likedCommentsKey) || '[]');
+      var liked = {};
+      if (Array.isArray(ids)) ids.forEach(function(id){ if (typeof id === 'string' && id) liked[id] = true; });
+      return liked;
+    } catch (e) { return {}; }
+  }
+  function storeLikedComments(){
+    try { window.localStorage.setItem(likedCommentsKey, JSON.stringify(Object.keys(likedComments))); } catch (e) {}
+  }
+  function heartKey(id){ return 'comment-' + id; }
+  function loadCommentHearts(){
+    return fetch(SUPABASE_URL + '/rest/v1/likes?select=story_id,count&story_id=like.comment-*', {
+      headers: headers(), cache: 'no-store'
+    }).then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function(rows){
+        commentHearts = {};
+        (Array.isArray(rows) ? rows : []).forEach(function(row){
+          if (row && typeof row.story_id === 'string' && row.story_id.indexOf('comment-') === 0 && typeof row.count === 'number') {
+            commentHearts[row.story_id.slice(8)] = Math.max(0, Math.floor(row.count));
+          }
+        });
+      }).catch(function(){ commentHearts = commentHearts || {}; });
+  }
+  function saveCommentHeart(id, delta){
+    var key = heartKey(id);
+    return fetch(SUPABASE_URL + '/rest/v1/likes?select=count&story_id=eq.' + encodeURIComponent(key), {
+      headers: headers(), cache: 'no-store'
+    }).then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function(rows){
+        var serverCount = (Array.isArray(rows) && rows.length && typeof rows[0].count === 'number')
+          ? Math.max(0, Math.floor(rows[0].count)) : Math.max(0, (commentHearts[id] || 0) - delta);
+        var newCount = Math.max(0, serverCount + delta);
+        return fetch(SUPABASE_URL + '/rest/v1/likes?on_conflict=story_id', {
+          method: 'POST',
+          headers: headers({ 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=representation' }),
+          body: JSON.stringify({ story_id: key, count: newCount })
+        }).then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+          .then(function(saved){
+            return (Array.isArray(saved) && saved.length && typeof saved[0].count === 'number')
+              ? Math.max(0, Math.floor(saved[0].count)) : newCount;
+          });
+      });
+  }
+  function toggleCommentHeart(row, button, countEl){
+    var id = row.id;
+    if (!id || savingHearts[id]) return;
+    var now = Date.now();
+    try {
+      var last = Number(window.localStorage.getItem(lastHeartKey) || 0);
+      if (now - last < 1200) return;
+      window.localStorage.setItem(lastHeartKey, String(now));
+    } catch (e) {}
+    var wasLiked = !!likedComments[id];
+    var delta = wasLiked ? -1 : 1;
+    savingHearts[id] = true;
+    button.disabled = true;
+    if (wasLiked) delete likedComments[id]; else likedComments[id] = true;
+    storeLikedComments();
+    commentHearts[id] = Math.max(0, (commentHearts[id] || 0) + delta);
+    button.setAttribute('aria-pressed', String(!wasLiked));
+    countEl.textContent = String(commentHearts[id]);
+    saveCommentHeart(id, delta).then(function(count){
+      commentHearts[id] = count;
+      countEl.textContent = String(count);
+    }).catch(function(){
+      if (wasLiked) likedComments[id] = true; else delete likedComments[id];
+      storeLikedComments();
+      commentHearts[id] = Math.max(0, (commentHearts[id] || 0) - delta);
+      button.setAttribute('aria-pressed', String(wasLiked));
+      countEl.textContent = String(commentHearts[id]);
+      status.textContent = 'Srdíčko se nepodařilo uložit. Zkus to prosím později.';
+    }).finally(function(){
+      delete savingHearts[id];
+      button.disabled = false;
     });
   }
 
@@ -1771,6 +1862,22 @@
       if (date.textContent) meta.appendChild(date);
       article.appendChild(meta);
       article.appendChild(message);
+      if (row.id) {
+        var heartButton = document.createElement('button');
+        heartButton.type = 'button';
+        heartButton.className = 'comment-heart';
+        heartButton.setAttribute('aria-pressed', String(!!likedComments[row.id]));
+        heartButton.setAttribute('aria-label', 'Dát srdíčko komentáři od ' + row.name);
+        var heartIcon = document.createElement('span');
+        heartIcon.className = 'heart-icon';
+        heartIcon.textContent = '♥';
+        var heartCount = document.createElement('span');
+        heartCount.textContent = String(commentHearts[row.id] || 0);
+        heartButton.appendChild(heartIcon);
+        heartButton.appendChild(heartCount);
+        heartButton.addEventListener('click', function(){ toggleCommentHeart(row, heartButton, heartCount); });
+        article.appendChild(heartButton);
+      }
       list.appendChild(article);
     });
     empty.textContent = comments.length
@@ -1780,13 +1887,13 @@
   }
 
   function loadComments(){
-    return fetch(
-      SUPABASE_URL + '/rest/v1/comments?select=name,message,created_at&approved=eq.true&order=created_at.desc&limit=50',
+    return loadCommentHearts().then(function(){ return fetch(
+      SUPABASE_URL + '/rest/v1/comments?select=id,name,message,created_at&approved=eq.true&order=created_at.desc&limit=50',
       { headers: headers(), cache: 'no-store' }
     ).then(function(response){
       if (!response.ok) throw new Error('http ' + response.status);
       return response.json();
-    }).then(renderComments).catch(function(){
+    }); }).then(renderComments).catch(function(){
       list.textContent = '';
       empty.hidden = false;
       empty.textContent = 'Komentáře se teď nepodařilo načíst. Zkus stránku za chvíli obnovit.';
