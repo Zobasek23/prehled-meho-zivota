@@ -2,6 +2,36 @@
   "note": "Příběhy ostatních. Nové příběhy přidávej na začátek seznamu stories. Na stránce se ukáže nejnovějších 6, starší se samy přesunou do rozbalovacího Archivu příběhů. Z archivu se nikdy nic nemaže. Srdíčka se ukládají do databáze Supabase (tabulka likes) a příběhy se řadí od nejvíc likovaných; pole likes tady je jen záloha, když databáze neodpovídá.",
   "stories": [
     {
+      "addedAt": "2026-12-25",
+      "id": "miroslav",
+      "likes": 0,
+      "name": "Miroslav",
+      "sourceName": "MPSV",
+      "sourceUrl": "https://socialnibydleni.mpsv.cz/socialni-bydleni/pribehy/navrat-do-spolecnosti-umoznilo-socialni-bydleni",
+      "summary": "Kvůli závislosti na alkoholu přišel o rodinu i bydlení a deset let žil na ulici, často pod stanem v lese. Terénní sociální pracovníci si postupně získali jeho důvěru, pomohli mu s doklady a dávkami a po roce získal sociální byt. Byt si udržel, pracuje na částečný úvazek, splácí dluh na zdravotním pojištění a přeje si znovu navázat kontakt s dětmi.",
+      "tag": "Česko · sociální bydlení"
+    },
+    {
+      "addedAt": "2026-12-25",
+      "id": "olda-bazant",
+      "likes": 0,
+      "name": "Olda Bažant",
+      "sourceName": "Báječná jízda",
+      "sourceUrl": "https://www.brydova.cz/2026/08/11/olda-bazant-zavislost-zmenil-v-poslani/",
+      "summary": "Sedmnáct let bojoval se závislostí na alkoholu, hazardu a tvrdých drogách, dnes je třináct let střízlivý. V Červeném Dvoře, kde se sám léčil, teď pracuje jako peer konzultant a pomáhá lidem vlastní zkušeností. K závislosti přistupuje s pokorou a těžké chvíle už neřeší alkoholem ani drogami.",
+      "tag": "Česko · peer konzultant"
+    },
+    {
+      "addedAt": "2026-12-25",
+      "id": "simon-roche",
+      "likes": 0,
+      "name": "Simon Roche",
+      "sourceName": "DHI",
+      "sourceUrl": "https://www.dhi-online.org.uk/personal-stories/simons-story-2",
+      "summary": "Pět let byl bez domova, těžce užíval ketamin a v roce 2023 byl během čtyř měsíců jedenáctkrát zatčený. Léčba a stabilní bydlení mu daly šanci začít znovu a peer pracovníci mu ukázali, že práce je možná. Sám se stal peer podporovatelem a dnes pomáhá lidem v trestním řízení zvládat duševní zdraví bez dalšího trestu.",
+      "tag": "Anglie · peer práce"
+    },
+    {
       "addedAt": "2026-12-24",
       "id": "veronika",
       "likes": 0,
