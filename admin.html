@@ -17,7 +17,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 @media(max-width:650px){th:nth-child(3),td:nth-child(3){display:none}}
 </style></head><body><main>
 <a href="./">← Zpět na web</a><h1>Administrace webu</h1>
-<p class="lead">Přehled databáze na jednom místě: komentáře ke schválení, srdíčka a další údaje.</p>
+<p class="lead">Přehled databáze na jednom místě: komentáře ke schválení, srdíčka, výsledky hry a další údaje.</p>
 
 <section id="loginCard" class="card"><h2>Přihlášení</h2>
 <p class="small">Použij účet vytvořený v Supabase Auth pro administraci. Schvalovat může jen zobasek23@gmail.com; databáze to hlídá přes RLS. Přihlášení si tento prohlížeč pamatuje a sám ho obnovuje, takže heslo stačí zadat jednou — dokud se sám neodhlásíš tlačítkem Odhlásit se. Na cizím počítači se proto vždy odhlas.</p>
@@ -34,6 +34,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 <div class="stat"><b id="statApproved">–</b><span>schválených komentářů</span></div>
 <div class="stat"><b id="statHearts">–</b><span>srdíček celkem</span></div>
 <div class="stat"><b id="statStories">–</b><span>příběhů v datech</span></div>
+<div class="stat"><b id="statScores">–</b><span>výsledků hry</span></div>
 </div></div>
 
 <div class="card"><h2>Komentáře</h2>
@@ -42,21 +43,26 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 
 <div class="card"><h2>Srdíčka / lajky</h2><div id="likes"></div></div>
 
+<div class="card"><h2>Výsledky hry Chyť hvězdy</h2>
+<p class="small">Tady můžeš smazat testovací i neplatné výsledky. Mazání funguje jen po přihlášení jako zobasek23@gmail.com.</p>
+<div id="gameScores"></div></div>
+
 <div class="card"><h2>Další údaje</h2>
 <p><a href="https://zobasek.goatcounter.com" target="_blank" rel="noopener">Otevřít statistiky návštěv v GoatCounter</a></p>
-<p class="small">GoatCounter má vlastní přihlášení, proto se návštěvnost neukládá do Supabase. V Supabase jsou komentáře a srdíčka.</p>
+<p class="small">GoatCounter má vlastní přihlášení, proto se návštěvnost neukládá do Supabase. V Supabase jsou komentáře, srdíčka a výsledky hry.</p>
 <p id="gcStatus" class="status"></p>
 <p><button id="gcToggle" class="secondary" type="button"></button></p>
 <p class="small">Po přihlášení do administrace se tento prohlížeč do statistik nepočítá. Na jiném zařízení nebo v jiném prohlížeči (třeba v mobilu) je potřeba to zapnout zvlášť tady v administraci. Ostatních návštěvníků se to netýká, ti se počítají dál.</p>
 <details><summary>Tabulka comments — surová data</summary><div id="rawComments"></div></details>
 <details><summary>Tabulka likes — surová data</summary><div id="rawLikes"></div></details>
+<details><summary>Tabulka game_scores — surová data</summary><div id="rawGameScores"></div></details>
 <details><summary>Příběhy — data webu</summary><div id="stories"></div></details>
 </div>
 </section></main>
 <script>
 (function(){'use strict';
 var URL='https://giijkvltxhytqowgymsw.supabase.co',KEY='sb_publishable_MODxn7ydzGo1SzZom6egxg_ZDgp0hlk',ADMIN='zobasek23@gmail.com';
-var SESSION_KEY='prehled-admin-session',session=null,token='',comments=[],likes=[],stories=[],filter='pending',refreshTimer=null,refreshing=null;
+var SESSION_KEY='prehled-admin-session',session=null,token='',comments=[],likes=[],stories=[],gameScores=[],filter='pending',refreshTimer=null,refreshing=null;
 try{session=JSON.parse(localStorage.getItem(SESSION_KEY)||'null')}catch(e){session=null}
 if(!session||!session.access_token){var legacy=sessionStorage.getItem('prehled-admin-token');if(legacy)session={access_token:legacy,refresh_token:'',expires_at:0}}
 token=session?session.access_token||'':'';
@@ -84,6 +90,7 @@ function linkEl(href,text){var a=document.createElement('a');a.href=href;a.textC
 async function loadAll(){status('Načítám databázi…');var errors=[];
  try{comments=await api('/rest/v1/comments?select=id,name,message,approved,created_at&order=created_at.desc')}catch(e){comments=[];errors.push('komentáře: '+e.message)}
  try{likes=await api('/rest/v1/likes?select=story_id,count&order=count.desc',{headers:{Authorization:'Bearer '+KEY}})}catch(e){likes=[];errors.push('srdíčka: '+e.message)}
+ try{gameScores=await api('/rest/v1/game_scores?select=id,name,score,game,created_at&game=eq.star-game&order=score.desc,created_at.asc')}catch(e){gameScores=[];errors.push('výsledky hry: '+e.message)}
  try{var r=await fetch('assets/stories.json',{cache:'no-store'});var j=await r.json();stories=Array.isArray(j)?j:(j.stories||[])}catch(e){stories=[]}
  renderAll();
  status(errors.length?'Něco se nepodařilo načíst: '+errors.join(' | ')+' Zkontroluj SQL pro administraci v Supabase.':'Všechno je načtené.',''+(errors.length?'error':'ok'));
@@ -93,7 +100,8 @@ function renderAll(){
  $('statApproved').textContent=comments.filter(function(c){return c.approved}).length;
  $('statHearts').textContent=likes.reduce(function(s,x){return s+(+x.count||0)},0);
 $('statStories').textContent=stories.length;
- renderComments();renderLikes();renderRaw();
+ $('statScores').textContent=gameScores.length;
+ renderComments();renderLikes();renderGameScores();renderRaw();
 }
 function renderComments(){document.querySelectorAll('[data-filter]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.filter===filter))});
  var list=comments.filter(function(c){return filter==='all'||(filter==='pending'?!c.approved:c.approved)}),box=$('comments');box.textContent='';
@@ -122,9 +130,24 @@ function renderLikes(){var rows=likes.filter(function(x){return x.story_id!=='__
  if(id.indexOf('comment-')===0){var c=comments.filter(function(y){return y.id===id.slice(8)})[0];return{typ:'Komentář',co:c?((c.name||'Bez jména')+' — '+(c.message||'')):id,count:x.count}}
  var s=stories.filter(function(y){return y.id===id})[0];return{typ:'Příběh',co:s?(s.name||id):id,count:x.count}});
  fillTable($('likes'),rows,[['Typ',function(x){return x.typ}],['Co',function(x){return x.co}],['Srdíček',function(x){return x.count}]])}
+function renderGameScores(){var box=$('gameScores');box.textContent='';
+ if(!gameScores.length){box.innerHTML='<div class="empty">Zatím žádné výsledky hry.</div>';return}
+ gameScores.forEach(function(s,index){var card=document.createElement('article');card.className='comment';
+ var h=document.createElement('h3');h.textContent=(index+1)+'. '+(s.name||'Bez jména')+' — '+s.score+' ★';
+ var meta=document.createElement('div');meta.className='meta';meta.textContent=new Date(s.created_at).toLocaleString('cs-CZ');
+ var row=document.createElement('div');row.className='row';
+ var del=document.createElement('button');del.className='danger';del.textContent='Smazat';del.onclick=function(){removeScore(s,del)};
+ row.append(del);card.append(h,meta,row);box.appendChild(card)});
+}
+async function removeScore(s,btn){if(!confirm('Opravdu smazat výsledek '+(s.name||'Bez jména')+' — '+s.score+' ★?'))return;btn.disabled=true;status('Mažu výsledek hry…');
+ try{var rows=await api('/rest/v1/game_scores?id=eq.'+encodeURIComponent(s.id),{method:'DELETE',headers:{Prefer:'return=representation'}});
+ if(!rows||!rows.length)throw new Error('databáze smazání nepotvrdila — zkontroluj přihlášení jako '+ADMIN);
+ gameScores=gameScores.filter(function(x){return x.id!==s.id});renderAll();status('Výsledek hry je smazaný.','ok')}
+ catch(e){btn.disabled=false;status('Nepodařilo se smazat výsledek: '+e.message,'error')}}
 function renderRaw(){
  fillTable($('rawComments'),comments,[['Jméno',function(x){return x.name}],['Komentář',function(x){return x.message}],['Schválený',function(x){return x.approved?'ano':'ne'}],['Datum',function(x){return new Date(x.created_at).toLocaleString('cs-CZ')}]]);
  fillTable($('rawLikes'),likes,[['story_id',function(x){return x.story_id}],['count',function(x){return x.count}]]);
+ fillTable($('rawGameScores'),gameScores,[['Jméno',function(x){return x.name}],['Skóre',function(x){return x.score}],['Hra',function(x){return x.game}],['Datum',function(x){return new Date(x.created_at).toLocaleString('cs-CZ')}]]);
  fillTable($('stories'),stories,[['ID',function(x){return x.id}],['Jméno',function(x){return x.name}],['Přidáno',function(x){return x.addedAt}],['Zdroj',function(x){return x.sourceUrl?linkEl(x.sourceUrl,x.sourceName||x.sourceUrl):x.sourceName}]]);
 }
 function gcExcluded(){try{return localStorage.getItem('skipgc')==='t'}catch(e){return false}}
