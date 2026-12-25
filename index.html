@@ -454,11 +454,6 @@
   @media (max-width:1280px){
     nav.toc a{padding:8px 7px;font-size:.93rem}
   }
-  @media (max-width:680px){
-    nav.toc a:nth-child(1),nav.toc a:nth-child(2),nav.toc a:nth-child(3),
-    nav.toc a:nth-child(4),nav.toc a:nth-child(5),nav.toc a:nth-child(10),
-    nav.toc a:nth-child(11),nav.toc a:nth-child(12),nav.toc a:nth-child(16){display:none}
-  }
   @media (max-width:520px){
     .wrap{padding:0 18px}
     nav.toc a{padding:7px 8px;font-size:.92rem}
@@ -547,6 +542,27 @@
   @media(max-width:900px){.cr-map-layout{grid-template-columns:1fr}}
   @media(max-width:520px){.cr-map{padding:14px;border-radius:24px}.cr-pin{width:24px;height:24px;border-width:2px}.cr-pin::after{inset:5px}.cr-regions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.cr-regions button{min-height:52px;padding:8px 9px;font-size:.9rem}}
 
+
+  /* ---------- start-here guide for first-time visitors ---------- */
+  .guide{padding-top:44px}
+  .guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media (max-width:640px){ .guide-grid{grid-template-columns:1fr} }
+  .guide-card{display:flex;flex-direction:column;gap:6px;text-decoration:none;
+    background:var(--surface);border:2px solid var(--line);border-radius:24px;
+    padding:22px 22px 18px;box-shadow:var(--shadow);
+    transition:transform .15s ease,border-color .15s ease}
+  .guide-card:hover{transform:translateY(-3px);border-color:#a78bfa}
+  .guide-tag{font-size:.74rem;font-weight:800;letter-spacing:.13em;
+    text-transform:uppercase;color:var(--pink)}
+  .guide-card h3{font-size:1.35rem;color:var(--ink)}
+  .guide-card p{margin:0;color:var(--muted)}
+  .guide-go{margin-top:auto;padding-top:10px;font-weight:800;color:var(--blue2)}
+  .guide-more{margin:22px 0 0;color:var(--muted);font-size:1.05rem}
+  .guide-more a{font-weight:800}
+  .guide .facts{margin-top:26px}
+  .guide .facts li{background:var(--chip);border:none;backdrop-filter:none}
+  .guide .facts .k{color:var(--pink)}
+  .guide .facts .v{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -562,13 +578,11 @@
       <div>
         <p class="eyebrow">Osobní profil · Kolín</p>
         <h1>Zbyněk Lojda. Nový začátek, jasný směr.</h1>
-        <p class="lead">Jmenuji se Zbyněk a právě začínám novou kapitolu v Kolíně. Učím se programovat v Javě, hledám práci, ve které obstojím, a krok za krokem si buduji život podle svých představ. Tady je můj příběh — stručně a upřímně. A pokud jsi v podobné situaci jako já, najdeš tu i příběhy ostatních, kontakty na pomoc a odpovědi na časté otázky.</p>
+        <p class="lead">Jmenuji se Zbyněk a v Kolíně začínám znovu: učím se programovat v Javě a hledám práci. Tady je můj příběh — a pro lidi v podobné situaci i příběhy ostatních a kontakty na pomoc.</p>
         <div class="hero-cta">
-          <a class="btn btn-solid" href="#prace">Moje práce a nápad</a>
+          <a class="btn btn-solid" href="#denik">Můj příběh</a>
+          <a class="btn btn-ghost" href="#pomoc">Hledám pomoc</a>
           <a class="btn btn-ghost" href="#zivotopis">Životopis pro práci</a>
-          <a class="btn btn-ghost" href="#portfolio">Portfolio</a>
-          <a class="btn btn-ghost" href="#pomoc">Pomoc a kontakty</a>
-          <a class="btn btn-ghost" href="#pack">Otázky a odpovědi</a>
         </div>
       </div>
       <figure class="hero-photo">
@@ -586,14 +600,6 @@
         <figcaption><b>Cíl na dohled:</b> jednou takhle v Kolíně doopravdy</figcaption>
       </figure>
     </div>
-    <ul class="facts">
-      <li><span class="k">Barva</span><span class="v">Tmavě modrá</span></li>
-      <li><span class="k">Období</span><span class="v">Léto</span></li>
-      <li><span class="k">Klub</span><span class="v">Sparta Praha</span></li>
-      <li><span class="k">Zvíře</span><span class="v">Lev</span></li>
-      <li><span class="k">Nápoj</span><span class="v">Kofola</span></li>
-      <li><span class="k">Hudba</span><span class="v">Samey</span></li>
-    </ul>
   </div>
   <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
     <path class="hill-back" d="M0,64 C180,10 360,96 560,58 C760,20 900,88 1100,52 C1250,26 1360,54 1440,38 L1440,120 L0,120 Z"/>
@@ -603,23 +609,13 @@
 
 <nav class="toc" aria-label="Obsah stránky">
   <div class="wrap">
-    <a href="#detstvi">Dětství</a>
-    <a href="#skola">Škola a první práce</a>
-    <a href="#mista">Města</a>
-    <a href="#zvirata">Zvířata</a>
-    <a href="#bavi">Zájmy</a>
-    <a href="#prace">Práce a nápad</a>
-    <a href="#zivotopis">Životopis</a>
-    <a href="#portfolio">Portfolio</a>
-    <a href="#fotky">Fotky</a>
-    <a href="#ted">Současnost</a>
-    <a href="#zarok">Vize</a>
+    <a href="#zacatek">Začátek</a>
+    <a href="#denik">Můj příběh</a>
     <a href="#pribehy">Příběhy ostatních</a>
-    <a href="#pomoc">Pomoc a kontakty</a>
-    <a href="#mapa-cr">Mapa pomoci ČR</a>
-    <a href="#denik">Deník pokroku</a>
-    <a href="#podobna-situace">Podobná situace</a>
-    <a href="#pack">Otázky a odpovědi</a>
+    <a href="#pomoc">Pomoc</a>
+    <a href="#mapa-cr">Mapa pomoci</a>
+    <a href="#zivotopis">Práce</a>
+    <a href="#fotky">Fotky</a>
     <a href="#komentare">Komentáře</a>
   </div>
 </nav>
@@ -627,6 +623,47 @@
 <main class="wrap">
 <div class="layout">
 <div class="content-col">
+
+  <section id="zacatek" class="guide">
+    <div class="sec-head"><span class="sec-num">Začátek</span><h2>Jsi tu poprvé? Začni tady.</h2></div>
+    <p class="intro">Stránka je dlouhá, protože můj život taky nebyl krátký. Nemusíš číst všechno — vyber si, co tě sem přivedlo:</p>
+    <div class="guide-grid">
+      <a class="guide-card" href="#denik">
+        <span class="guide-tag">Můj příběh</span>
+        <h3>Deník pokroku</h3>
+        <p>Od stanu a nocleháren po vlastní pokoj v Kolíně. Moje cesta krok za krokem.</p>
+        <span class="guide-go">Číst příběh →</span>
+      </a>
+      <a class="guide-card" href="#pribehy">
+        <span class="guide-tag">Nejsi v tom sám</span>
+        <h3>Příběhy ostatních</h3>
+        <p>Lidé, kteří prošli závislostí, ztrátou bydlení nebo psychickými potížemi a vracejí se zpátky.</p>
+        <span class="guide-go">Pročíst příběhy →</span>
+      </a>
+      <a class="guide-card" href="#pomoc">
+        <span class="guide-tag">Pomoc</span>
+        <h3>Pomoc a kontakty</h3>
+        <p>Krizová linka <b>116 123</b> nonstop a zdarma, mapa pomoci v celé ČR a další ověřené kontakty.</p>
+        <span class="guide-go">Najít pomoc →</span>
+      </a>
+      <a class="guide-card" href="#komentare">
+        <span class="guide-tag">Vzkaz</span>
+        <h3>Napiš mi komentář</h3>
+        <p>Budu rád za slušný vzkaz. Komentáře před zveřejněním schvaluju, aby tu nebyl spam.</p>
+        <span class="guide-go">Napsat vzkaz →</span>
+      </a>
+    </div>
+    <p class="guide-more">Hledáš <a href="#zivotopis">životopis pro práci</a>, <a href="#portfolio">portfolio</a>, <a href="#fotky">fotky</a> nebo <a href="#pack">otázky a odpovědi</a>? Všechno najdeš níž na stránce, stačí rolovat.</p>
+<ul class="facts">
+      <li><span class="k">Barva</span><span class="v">Tmavě modrá</span></li>
+      <li><span class="k">Období</span><span class="v">Léto</span></li>
+      <li><span class="k">Klub</span><span class="v">Sparta Praha</span></li>
+      <li><span class="k">Zvíře</span><span class="v">Lev</span></li>
+      <li><span class="k">Nápoj</span><span class="v">Kofola</span></li>
+      <li><span class="k">Hudba</span><span class="v">Samey</span></li>
+    </ul>
+  </section>
+
 
   <section id="detstvi">
     <div class="sec-head"><span class="sec-num">01</span><h2>Dětství</h2></div>
@@ -1288,39 +1325,13 @@
 
 <aside class="side" aria-label="Rychlý přehled stránky">
   <div>
-    <p class="side-title">Procházet podle témat</p>
-    <div class="side-chips">
-      <a href="#detstvi">Dětství</a>
-      <a href="#skola">Škola</a>
-      <a href="#mista">Města</a>
-      <a href="#zvirata">Zvířata</a>
-      <a href="#bavi">Zájmy</a>
-      <a href="#prace">Java</a>
-      <a href="#zivotopis">Životopis</a>
-      <a href="#portfolio">Portfolio</a>
-      <a href="#fotky">Fotky</a>
-      <a href="#ted">Současnost</a>
-      <a href="#zarok">Vize</a>
-      <a href="#pribehy">Příběhy ostatních</a>
-      <a href="#pomoc">Pomoc a kontakty</a>
-      <a href="#mapa-cr">Mapa pomoci ČR</a>
-      <a href="#denik">Deník pokroku</a>
-      <a href="#podobna-situace">Podobná situace</a>
-      <a href="#komentare">Komentáře</a>
-    </div>
-  </div>
-  <div>
     <p class="side-title">Nejdůležitější</p>
     <div class="side-links">
-      <a href="#zivotopis">Životopis pro práci</a>
-      <a href="#portfolio">Portfolio — co jsem udělal</a>
-      <a href="#fotky">Fotky z mého života</a>
-      <a href="#mapa-cr">Mapa pomoci v celé ČR</a>
-      <a href="#pomoc">Pomoc a kontakty — 116 123</a>
       <a href="#denik">Deník pokroku</a>
-      <a href="#prace">Práce, kterou bych bral hned</a>
-      <a href="#zarok">Kde se vidím za rok</a>
-      <a href="#pack">Všechny otázky a odpovědi</a>
+      <a href="#pribehy">Příběhy ostatních</a>
+      <a href="#pomoc">Pomoc a kontakty — 116 123</a>
+      <a href="#mapa-cr">Mapa pomoci v celé ČR</a>
+      <a href="#zivotopis">Životopis pro práci</a>
       <a href="#komentare">Komentáře</a>
     </div>
   </div>
@@ -1353,9 +1364,11 @@
     var h = document.documentElement;
     var max = h.scrollHeight - h.clientHeight;
     bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
-    var current = -1;
+    var current = -1, bestTop = -Infinity;
     sections.forEach(function(sec, i){
-      if (sec && sec.getBoundingClientRect().top <= 120) current = i;
+      if (!sec) return;
+      var top = sec.getBoundingClientRect().top;
+      if (top <= 120 && top > bestTop) { bestTop = top; current = i; }
     });
     links.forEach(function(a, i){ a.classList.toggle('active', i === current); });
   }
