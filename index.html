@@ -522,6 +522,24 @@
   @media (max-width:680px){.hero-moon{width:76px;height:76px;top:18px;right:5%}.moon-hint{top:98px;right:2%;font-size:.76rem}}
   @media (prefers-reduced-motion: reduce){.hero::after,.hero-moon::before,.hero-moon::after,.moon-spark{animation:none!important}}
 
+
+  .cr-map-layout{display:grid;grid-template-columns:minmax(300px,1.15fr) minmax(280px,.85fr);gap:28px;align-items:start}
+  .cr-map{position:relative;border-radius:30px;padding:22px;background:linear-gradient(155deg,#160a3d,#25136a 48%,#0b3b78);box-shadow:var(--shadow);overflow:hidden}
+  .cr-map svg{position:relative;width:100%;height:auto;display:block}
+  .cr-outline{fill:rgba(216,180,254,.16);stroke:#c4b5fd;stroke-width:3;stroke-linejoin:round}
+  .cr-pin{position:absolute;z-index:2;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.85);background:linear-gradient(135deg,#9333ea,#2563eb);color:#fff;border-radius:999px;padding:6px 10px;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.32);white-space:nowrap}
+  .cr-pin:hover,.cr-pin:focus-visible{transform:translate(-50%,-58%) scale(1.06);outline:3px solid #d8b4fe;outline-offset:2px}
+  .cr-pin[aria-pressed="true"]{background:#fff;color:#4c1d95}
+  .cr-regions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:2}
+  .cr-regions button{border:1px solid rgba(216,180,254,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+  .cr-regions button[aria-pressed="true"]{background:#fff;color:#4c1d95}
+  .cr-detail{border-top:2px solid var(--line);padding-top:22px}.cr-detail h3{font-size:1.7rem;margin-bottom:8px}.cr-detail p{color:var(--muted)}
+  .cr-links{display:grid;gap:10px;margin-top:18px}.cr-links a{display:block;text-decoration:none;font-weight:800;color:var(--blue2);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+  .cr-links a:hover{border-color:var(--pink);color:var(--pink)}
+  .cr-crisis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:28px}
+  .cr-crisis div{border-top:2px solid var(--line);padding-top:16px}.cr-crisis b{font-family:"Baloo 2",sans-serif;font-size:1.5rem;color:var(--blue2)}
+  @media(max-width:900px){.cr-map-layout{grid-template-columns:1fr}.cr-pin{font-size:.72rem;padding:5px 7px}}
+
 </style>
 </head>
 <body>
@@ -591,7 +609,7 @@
     <a href="#zarok">Vize</a>
     <a href="#pribehy">Příběhy ostatních</a>
     <a href="#pomoc">Pomoc a kontakty</a>
-    <a href="#mapa-kolin">Mapa pomoci Kolín</a>
+    <a href="#mapa-cr">Mapa pomoci ČR</a>
     <a href="#denik">Deník pokroku</a>
     <a href="#podobna-situace">Podobná situace</a>
     <a href="#pack">Otázky a odpovědi</a>
@@ -818,7 +836,7 @@
         <span class="n" aria-hidden="true">01</span>
         <div>
           <h3>Přehled mého života — tenhle web</h3>
-          <p>Můj veřejný web od prosince 2026. Není to jen profil: je tu <b>deník pokroku, příběhy lidí v podobné situaci, kontakty na pomoc a mapa pomoci v Kolíně</b>. Chci, aby pomohl i někomu dalšímu, ne jen mně. Obsah průběžně aktualizuju.</p>
+          <p>Můj veřejný web od prosince 2026. Není to jen profil: je tu <b>deník pokroku, příběhy lidí v podobné situaci, kontakty na pomoc a mapa pomoci v celé ČR</b>. Chci, aby pomohl i někomu dalšímu, ne jen mně. Obsah průběžně aktualizuju.</p>
           <div class="work-meta">
             <span class="work-status">Hotové a živé</span>
             <span class="work-tech">HTML · CSS · JavaScript</span>
@@ -1059,105 +1077,31 @@
     <p class="help-emergency"><b>Hrozí ti bezprostřední nebezpečí, nebo někomu jinému?</b> Volej <a href="tel:112">112</a>. Při ohrožení života volej záchranku na <a href="tel:155">155</a>. Krizová linka <a href="tel:+420116123">116 123</a> funguje i v noci a o svátcích.</p>
   </section>
 
-  <section id="mapa-kolin">
-    <div class="sec-head"><span class="sec-num">14</span><h2>Mapa pomoci v Kolíně</h2></div>
-    <p class="intro">Konkrétní místa v Kolíně, kam jít, když je zle — bydlení, závislost, dluhy, práce i krize. U každého je adresa, telefon a odkaz na oficiální web. <b>Kontakty ověřené 25. 12. 2026</b> na webech jednotlivých organizací; o svátcích může být provoz omezený, před cestou raději zavolej.</p>
-    <div class="help-grid">
-      <div class="help-card">
-        <span class="tag">Duševní zdraví a bydlení</span>
-        <h3>FOKUS Kolín — terénní tým</h3>
-        <p>Podpora pro lidi s duševním onemocněním: bydlení, úřady, hledání práce i návrat po hospitalizaci. <b>Provozní doba 8:00–16:00.</b> E-mail: tt.kolin@fokus-mb.cz. Centrum sociální rehabilitace je na Ovčárecké 397 (po–pá 8:00–16:00).</p>
-        <p class="place-addr">Heverova 232, 280 02 Kolín</p>
-        <div class="place-actions"><a href="tel:+420778749043">778 749 043</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=FOKUS+Heverova+232+Kol%C3%ADn" target="_blank" rel="noopener">Otevřít v mapách</a>
-          <a href="https://www.fokus-mb.cz/kolin/" target="_blank" rel="noopener">Web FOKUSu</a>
-        </div>
-      </div>
-      <div class="help-card">
-        <span class="tag">Závislost</span>
-        <h3>Prostor plus — Poradna pro závislosti</h3>
-        <p>Poradenství k alkoholu, drogám i hraní pro tebe i blízké. Terénní program v pracovních dnech 8:30–16:30 na čísle <b>777 650 030</b>. E-mail: poradenstvi.drogy@prostor-plus.cz. Před návštěvou kontaktního centra raději zavolej, provoz může být omezený.</p>
-        <p class="place-addr">Zahradní 17, 280 02 Kolín</p>
-        <div class="place-actions"><a href="tel:+420735757095">735 757 095</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Prostor+plus+Zahradn%C3%AD+17+Kol%C3%ADn" target="_blank" rel="noopener">Otevřít v mapách</a>
-          <a href="https://www.prostor-plus.cz/" target="_blank" rel="noopener">Web Prostor plus</a>
-        </div>
-      </div>
-      <div class="help-card">
-        <span class="tag">Kde přespat</span>
-        <h3>Městská ubytovna Kolín</h3>
-        <p>Přechodné ubytování pro dospělé ve svízelné bytové situaci — dlouhodobě i <b>na jednu noc</b>, celoročně. Umístění řeší sociální kurátorka městského úřadu.</p>
-        <p class="place-addr">Polepská 550, 280 02 Kolín</p>
-        <div class="place-actions"><a href="tel:+420321748207">321 748 207</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Polepsk%C3%A1+550+Kol%C3%ADn" target="_blank" rel="noopener">Otevřít v mapách</a>
-          <a href="https://www.mukolin.cz/mestska-ubytovna/d-15706" target="_blank" rel="noopener">Web města Kolín</a>
-        </div>
-      </div>
-      <div class="help-card">
-        <span class="tag">Sociální poradenství</span>
-        <h3>Odbor sociálních věcí MěÚ Kolín</h3>
-        <p>Když nevíš, kam patříš, začni tady: sociální poradenství, pomoc s bydlením, poukázky na potravinovou a materiální pomoc. Sociální kurátorka: <b>321 748 207</b>.</p>
-        <p class="place-addr">Karlovo náměstí 45, 280 02 Kolín</p>
-        <div class="place-actions"><a href="tel:+420321748259">321 748 259</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Karlovo+n%C3%A1m%C4%9Bst%C3%AD+45+Kol%C3%ADn" target="_blank" rel="noopener">Otevřít v mapách</a>
-          <a href="https://www.mukolin.cz/odbor-socialnich-veci-a-zdravotnictvi/os-1091" target="_blank" rel="noopener">Kontakt na odbor</a>
-        </div>
-      </div>
-      <div class="help-card">
-        <span class="tag">Jídlo, oblečení, sprcha</span>
-        <h3>Centrum Kohoutek — Farní charita</h3>
-        <p>Charitní šatník, potravinová pomoc, sprcha a pračka. Pomoc se vydává <b>na poukázky</b> z odboru sociálních věcí. Výdej: po a st 9–12 a 13–15, út a čt 9–10.</p>
-        <p class="place-addr">Kutnohorská 21, 280 02 Kolín</p>
-        <div class="place-actions"><a href="tel:+420722311081">722 311 081</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Kutnohorsk%C3%A1+21+Kol%C3%ADn" target="_blank" rel="noopener">Otevřít v mapách</a>
-          <a href="https://kolin.charita.cz/centrum-kohoutek/" target="_blank" rel="noopener">Web Charity Kolín</a>
-        </div>
-      </div>
-      <div class="help-card">
-        <span class="tag">Práce a dávky</span>
-        <h3>Úřad práce Kolín</h3>
-        <p>Zaměstnanost: Kutnohorská 39, tel. <b>950 129 086</b>. Sociální dávky: Karlovo náměstí 45, tel. <b>950 129 090</b>. Úřední hodiny si před cestou ověř na webu úřadu.</p>
-        <p class="place-addr">Kutnohorská 39, 280 02 Kolín</p>
-        <div class="place-actions"><a href="tel:+420950129086">950 129 086</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=%C3%9A%C5%99ad+pr%C3%A1ce+Kutnohorsk%C3%A1+39+Kol%C3%ADn" target="_blank" rel="noopener">Otevřít v mapách</a>
-          <a href="https://www.uradprace.cz/kolin" target="_blank" rel="noopener">Web Úřadu práce</a>
-        </div>
-      </div>
-      <div class="help-card">
-        <span class="tag">Dluhy a exekuce</span>
-        <h3>Člověk v tísni — dluhové poradenství</h3>
-        <p>Bezplatné dluhové poradenství, schůzka po předchozí domluvě. Help linka <b>770 600 800</b> v pracovních dnech 9–17, při návštěvě exekutora až do 22 hodin.</p>
-        <p class="place-addr">Legerova 183, 280 02 Kolín</p>
-        <div class="place-actions"><a href="tel:+420770600800">770 600 800</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Legerova+183+Kol%C3%ADn" target="_blank" rel="noopener">Otevřít v mapách</a>
-          <a href="https://www.clovekvtisni.cz/kolin" target="_blank" rel="noopener">Web Člověka v tísni</a>
-        </div>
-      </div>
-      <div class="help-card">
-        <span class="tag">Zdraví</span>
-        <h3>Oblastní nemocnice Kolín</h3>
-        <p>Nemocnice pro Kolín a okolí, telefonní ústředna <b>321 756 111</b>. Při ohrožení života volej <b>155</b>, v tísni <b>112</b> — nečekej na otevírací dobu.</p>
-        <p class="place-addr">Žižkova 146, 280 02 Kolín</p>
-        <div class="place-actions"><a href="tel:+420321756111">321 756 111</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Oblastn%C3%AD+nemocnice+Kol%C3%ADn+%C5%BDi%C5%BEkova+146" target="_blank" rel="noopener">Otevřít v mapách</a>
-          <a href="https://www.nemocnicekolin.cz/" target="_blank" rel="noopener">Web nemocnice</a>
-        </div>
-      </div>
-      <div class="help-card">
-        <span class="tag">Krize po telefonu</span>
-        <h3>Linka důvěry Povídej</h3>
-        <p>Anonymní telefonická krizová pomoc pro Kolínsko a Kutnohorsko, <b>po–pá 8:00–22:00 mimo svátky</b>. Poradna pro lidi v tísni (objednání): 737 506 102. Nonstop alternativa: 116 123.</p>
-        <p class="place-addr">Česká 235, 284 01 Kutná Hora</p>
-        <div class="place-actions"><a href="tel:+420327511111">327 511 111</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=%C4%8Cesk%C3%A1+235+Kutn%C3%A1+Hora" target="_blank" rel="noopener">Otevřít v mapách</a>
-          <a href="https://linkaduverykh.cz/nase-sluzby/linka-duvery/" target="_blank" rel="noopener">Web Linky důvěry</a>
-        </div>
-      </div>
-    </div>
-    <p class="help-emergency"><b>Je to akutní právě teď?</b> Krizová linka <a href="tel:+420116123">116 123</a> funguje nonstop a zdarma. Při ohrožení života volej <a href="tel:155">155</a>, v bezprostředním nebezpečí <a href="tel:112">112</a>.</p>
-  </section>
+  <section id="mapa-cr">
+<div class="sec-head"><span class="sec-num">14</span><h2>Mapa pomoci v celé České republice</h2></div>
+<p class="intro">Klikni na město nebo kraj. Ukáže se, kde hledat pomoc s <b>krizí, závislostí, bydlením, dluhy a duševním zdravím</b> v celé ČR. Nejsem odborník — tohle je rozcestník na ověřené služby.</p>
+<div class="cr-map-layout">
+<div class="cr-map" aria-label="Interaktivní mapa České republiky">
+<svg viewBox="0 0 1000 560" role="img" aria-label="Schematická mapa České republiky"><path class="cr-outline" d="M70 250 L150 150 L285 105 L390 70 L520 85 L650 55 L790 95 L905 150 L950 245 L885 330 L820 430 L690 500 L540 470 L410 520 L275 470 L150 430 L80 340 Z"/></svg>
+<button class="cr-pin" type="button" data-region="praha" style="left:38%;top:42%" aria-pressed="false">Praha</button><button class="cr-pin" type="button" data-region="stredocesky" style="left:44%;top:48%" aria-pressed="false">Kolín</button><button class="cr-pin" type="button" data-region="jihocesky" style="left:38%;top:72%" aria-pressed="false">České Budějovice</button><button class="cr-pin" type="button" data-region="plzensky" style="left:20%;top:58%" aria-pressed="false">Plzeň</button><button class="cr-pin" type="button" data-region="karlovarsky" style="left:12%;top:38%" aria-pressed="false">Karlovy Vary</button><button class="cr-pin" type="button" data-region="ustecky" style="left:30%;top:24%" aria-pressed="false">Ústí nad Labem</button><button class="cr-pin" type="button" data-region="liberecky" style="left:48%;top:20%" aria-pressed="false">Liberec</button><button class="cr-pin" type="button" data-region="kralovehradecky" style="left:58%;top:34%" aria-pressed="false">Hradec Králové</button><button class="cr-pin" type="button" data-region="pardubicky" style="left:60%;top:46%" aria-pressed="false">Pardubice</button><button class="cr-pin" type="button" data-region="vysocina" style="left:52%;top:62%" aria-pressed="false">Jihlava</button><button class="cr-pin" type="button" data-region="jihomoravsky" style="left:64%;top:74%" aria-pressed="false">Brno</button><button class="cr-pin" type="button" data-region="olomoucky" style="left:76%;top:52%" aria-pressed="false">Olomouc</button><button class="cr-pin" type="button" data-region="zlinsky" style="left:80%;top:68%" aria-pressed="false">Zlín</button><button class="cr-pin" type="button" data-region="moravskoslezsky" style="left:88%;top:42%" aria-pressed="false">Ostrava</button><div class="cr-regions"><button type="button" data-region="praha" aria-pressed="false">Praha</button><button type="button" data-region="stredocesky" aria-pressed="false">Středočeský kraj</button><button type="button" data-region="jihocesky" aria-pressed="false">Jihočeský kraj</button><button type="button" data-region="plzensky" aria-pressed="false">Plzeňský kraj</button><button type="button" data-region="karlovarsky" aria-pressed="false">Karlovarský kraj</button><button type="button" data-region="ustecky" aria-pressed="false">Ústecký kraj</button><button type="button" data-region="liberecky" aria-pressed="false">Liberecký kraj</button><button type="button" data-region="kralovehradecky" aria-pressed="false">Královéhradecký kraj</button><button type="button" data-region="pardubicky" aria-pressed="false">Pardubický kraj</button><button type="button" data-region="vysocina" aria-pressed="false">Kraj Vysočina</button><button type="button" data-region="jihomoravsky" aria-pressed="false">Jihomoravský kraj</button><button type="button" data-region="olomoucky" aria-pressed="false">Olomoucký kraj</button><button type="button" data-region="zlinsky" aria-pressed="false">Zlínský kraj</button><button type="button" data-region="moravskoslezsky" aria-pressed="false">Moravskoslezský kraj</button></div></div>
+<div class="cr-detail" aria-live="polite"><span class="tag">Vybraný kraj</span><h3 id="cr-region-name">Celá Česká republika</h3>
+<p id="cr-region-text">Vyber kraj na mapě. Pro závislost použij Mapu pomoci, pro bydlení a sociální služby Registr MPSV, pro dluhy Člověka v tísni a pro pomoc v okolí Charitu nebo Naději.</p>
+<div class="cr-links">
+<a href="https://mapapomoci.drogy-info.cz/" target="_blank" rel="noopener">Mapa pomoci — závislost a léčba</a>
+<a href="https://mpsv.gov.cz/registr-poskytovatelu-sluzeb" target="_blank" rel="noopener">Registr MPSV — bydlení a sociální služby</a>
+<a href="https://www.clovekvtisni.cz/potrebuji-pomoci" target="_blank" rel="noopener">Člověk v tísni — dluhy a tíživá situace</a>
+<a href="https://www.charita.cz/adresar/" target="_blank" rel="noopener">Charita — pomoc ve tvém okolí</a>
+<a href="https://nadeje.cz/integracni_program/" target="_blank" rel="noopener">Naděje — lidé bez domova</a>
+<a href="https://www.streetwork.cz/mapa" target="_blank" rel="noopener">Mapa pomoci streetworku</a>
+</div></div></div>
+<div class="cr-crisis">
+<div><span class="tag">Krize nonstop</span><b><a href="tel:+420116123">116 123</a></b><p>Linka první psychické pomoci, zdarma a anonymně.</p></div>
+<div><span class="tag">Závislost</span><b><a href="tel:+420800350000">800 350 000</a></b><p>Národní linka pro odvykání, všední dny 10–18.</p></div>
+<div><span class="tag">Dluhy</span><b><a href="tel:+420770600800">770 600 800</a></b><p>Help linka Člověka v tísni, všední dny 9–17.</p></div>
+<div><span class="tag">Nebezpečí</span><b><a href="tel:112">112</a> · <a href="tel:155">155</a></b><p>Bezprostřední nebezpečí / záchranka.</p></div>
+</div></section>
 
-  <section id="denik">
+<section id="denik">
     <div class="sec-head"><span class="sec-num">15</span><h2>Deník pokroku</h2></div>
     <p class="intro">Cesta od období bez stabilního bydlení až po vlastní pokoj v Kolíně. Ne všechno šlo hladce — ale je vidět, že se věci hýbou, i když pomalu.</p>
     <ol class="diary">
@@ -1347,7 +1291,7 @@
       <a href="#zarok">Vize</a>
       <a href="#pribehy">Příběhy ostatních</a>
       <a href="#pomoc">Pomoc a kontakty</a>
-      <a href="#mapa-kolin">Mapa pomoci Kolín</a>
+      <a href="#mapa-cr">Mapa pomoci ČR</a>
       <a href="#denik">Deník pokroku</a>
       <a href="#podobna-situace">Podobná situace</a>
       <a href="#komentare">Komentáře</a>
@@ -1359,7 +1303,7 @@
       <a href="#zivotopis">Životopis pro práci</a>
       <a href="#portfolio">Portfolio — co jsem udělal</a>
       <a href="#fotky">Fotky z mého života</a>
-      <a href="#mapa-kolin">Mapa pomoci v Kolíně</a>
+      <a href="#mapa-cr">Mapa pomoci v celé ČR</a>
       <a href="#pomoc">Pomoc a kontakty — 116 123</a>
       <a href="#denik">Deník pokroku</a>
       <a href="#prace">Práce, kterou bych bral hned</a>
@@ -1991,6 +1935,15 @@
       (function(el){setTimeout(function(){el.remove();},1250);})(sp);
     }
   });
+})();
+</script>
+
+
+<script>
+(function(){
+ var regions={praha:['Praha','Praha — hlavní město. Hledej krizová centra, adiktologické služby, azylové domy a nízkoprahová denní centra přes Mapu pomoci a Registr MPSV.'],stredocesky:['Středočeský kraj','Středočeský kraj — Kolín, Kladno, Mladá Boleslav a další města. Pomoc hledej podle města v Mapě pomoci a Registru MPSV.'],jihocesky:['Jihočeský kraj','Jihočeský kraj — České Budějovice, Tábor, Písek a další města. Pro bydlení a sociální služby použij Registr MPSV.'],plzensky:['Plzeňský kraj','Plzeňský kraj — Plzeň a okolí. Dluhové a sociální poradenství nabízí i Člověk v tísni.'],karlovarsky:['Karlovarský kraj','Karlovarský kraj — Karlovy Vary, Cheb a Sokolov. Služby pro závislost najdeš v Mapě pomoci.'],ustecky:['Ústecký kraj','Ústecký kraj — Ústí nad Labem, Děčín, Chomutov a Most. Pomoc s bydlením hledej v Registru MPSV a u Charity.'],liberecky:['Liberecký kraj','Liberecký kraj — Liberec a Jablonec nad Nisou. Naděje pomáhá lidem bez domova i v tomto kraji.'],kralovehradecky:['Královéhradecký kraj','Královéhradecký kraj — Hradec Králové, Trutnov a Náchod. Kontakty na služby najdeš v oficiálních registrech.'],pardubicky:['Pardubický kraj','Pardubický kraj — Pardubice, Chrudim, Svitavy a Ústí nad Orlicí. Pomoc hledej podle města a typu služby.'],vysocina:['Kraj Vysočina','Kraj Vysočina — Jihlava, Třebíč, Pelhřimov a Havlíčkův Brod. Sociální služby najdeš v Registru MPSV.'],jihomoravsky:['Jihomoravský kraj','Jihomoravský kraj — Brno, Znojmo, Břeclav a Hodonín. Charita i další organizace mají služby napříč krajem.'],olomoucky:['Olomoucký kraj','Olomoucký kraj — Olomouc, Prostějov, Přerov a Šumperk. Pro závislost použij Mapu pomoci.'],zlinsky:['Zlínský kraj','Zlínský kraj — Zlín, Kroměříž, Vsetín a Uherské Hradiště. Naděje pomáhá lidem bez domova ve více městech kraje.'],moravskoslezsky:['Moravskoslezský kraj','Moravskoslezský kraj — Ostrava, Opava, Karviná a Frýdek-Místek. Pomoc hledej podle města v registrech.']};
+ var name=document.getElementById('cr-region-name'),text=document.getElementById('cr-region-text'); if(!name||!text)return;
+ document.querySelectorAll('[data-region]').forEach(function(btn){btn.addEventListener('click',function(){var key=btn.getAttribute('data-region');document.querySelectorAll('[data-region]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-region')===key));});if(regions[key]){name.textContent=regions[key][0];text.textContent=regions[key][1];}});});
 })();
 </script>
 
