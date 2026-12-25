@@ -183,6 +183,12 @@
   .tag{display:block;font-size:.82rem;font-weight:800;letter-spacing:.15em;
     text-transform:uppercase;color:var(--pink);margin-bottom:8px}
 
+
+  /* seznam prokliků */
+  .prokliky a{font-weight:800;color:var(--blue2);text-decoration:none}
+  .prokliky a:hover{color:var(--pink);text-decoration:underline}
+  .prokliky .link-note{display:block;font-size:.94rem;line-height:1.45}
+
   /* places: three coloured hills */
   .places{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
   .place{position:relative;border-radius:30px;padding:30px 26px;color:#fff;overflow:hidden;
@@ -507,6 +513,7 @@
     <a href="#denik">Deník pokroku</a>
     <a href="#podobna-situace">Podobná situace</a>
     <a href="#pack">Otázky a odpovědi</a>
+    <a href="#prokliky">Seznam prokliků</a>
   </div>
 </nav>
 
@@ -1217,6 +1224,92 @@
     </details>
   </section>
 
+
+  <section id="prokliky" class="prokliky">
+    <div class="sec-head"><span class="sec-num">18</span><h2>Seznam prokliků</h2></div>
+    <p class="intro">Zpětně jsem prošel odkazy na téhle stránce i svoje veřejné profily a dal je sem pohromadě. <b>Jedno místo, odkud se proklikáš všude.</b></p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Tahle stránka</span>
+        <h3>Prokliky na části webu</h3>
+        <ul>
+          <li><a href="#detstvi"><b>Dětství</b></a></li>
+          <li><a href="#skola"><b>Škola a první práce</b></a></li>
+          <li><a href="#mista"><b>Tři města, tři kapitoly</b></a></li>
+          <li><a href="#zvirata"><b>Zvířata</b></a></li>
+          <li><a href="#bavi"><b>Zájmy</b></a></li>
+          <li><a href="#prace"><b>Práce, kterou bych bral hned</b></a></li>
+          <li><a href="#zivotopis"><b>Životopis pro práci</b></a></li>
+          <li><a href="#portfolio"><b>Portfolio</b></a></li>
+          <li><a href="#fotky"><b>Fotky z mého života</b></a></li>
+          <li><a href="#ted"><b>Současnost, upřímně</b></a></li>
+          <li><a href="#zarok"><b>Kde se vidím za rok</b></a></li>
+          <li><a href="#pribehy"><b>Příběhy ostatních</b></a></li>
+          <li><a href="#pomoc"><b>Pomoc a kontakty</b></a></li>
+          <li><a href="#mapa-kolin"><b>Mapa pomoci v Kolíně</b></a></li>
+          <li><a href="#denik"><b>Deník pokroku</b></a></li>
+          <li><a href="#podobna-situace"><b>Pro lidi v podobné situaci</b></a></li>
+          <li><a href="#pack"><b>Otázky a odpovědi</b></a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="tag">Moje profily</span>
+        <h3>Kde mě najdeš</h3>
+        <ul>
+          <li><a href="https://www.facebook.com/profile.php?id=61579377770954" target="_blank" rel="noopener"><b>Facebook — Zbyněk Lojda</b></a><span class="link-note">můj současný profil</span></li>
+          <li><a href="https://www.instagram.com/zobasecek/" target="_blank" rel="noopener"><b>Instagram — @zobasecek</b></a><span class="link-note">můj současný profil</span></li>
+          <li><a href="https://github.com/Zobasek23" target="_blank" rel="noopener"><b>GitHub — Zobasek23</b></a><span class="link-note">moje projekty a tenhle web</span></li>
+          <li><a href="mailto:zobasek23@gmail.com"><b>zobasek23@gmail.com</b></a><span class="link-note">e-mail</span></li>
+          <li><a href="https://www.facebook.com/zobasek" target="_blank" rel="noopener"><b>Starý Facebook — Zobas Zobasek</b></a><span class="link-note">starší fotky a příspěvky</span></li>
+          <li><a href="https://www.instagram.com/zobasek/" target="_blank" rel="noopener"><b>Starý Instagram — @zobasek</b></a><span class="link-note">starší fotky</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="tag">Pomoc</span>
+        <h3>Když je potřeba pomoct</h3>
+        <ul>
+          <li><a href="tel:+420116123"><b>116 123</b></a><span class="link-note">Linka první psychické pomoci, nonstop a zdarma</span></li>
+          <li><a href="tel:+420800350000"><b>800 350 000</b></a><span class="link-note">Národní linka pro odvykání</span></li>
+          <li><a href="https://mapapomoci.drogy-info.cz/" target="_blank" rel="noopener"><b>Mapa pomoci</b></a><span class="link-note">služby pro závislosti a duševní zdraví</span></li>
+          <li><a href="https://mpsv.gov.cz/registr-poskytovatelu-sluzeb" target="_blank" rel="noopener"><b>Registr sociálních služeb MPSV</b></a><span class="link-note">hledání sociálních služeb</span></li>
+          <li><a href="tel:155"><b>155</b></a><span class="link-note">zdravotnická záchranná služba</span></li>
+          <li><a href="tel:112"><b>112</b></a><span class="link-note">tísňová linka</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="tag">Kolín a okolí</span>
+        <h3>Organizace z mapy pomoci</h3>
+        <ul>
+          <li><b>FOKUS Kolín</b><span class="link-note"><a href="https://www.fokus-mb.cz/kolin/" target="_blank" rel="noopener">Web</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=FOKUS+Heverova+232+Kol%C3%ADn" target="_blank" rel="noopener">Mapa</a> · <a href="tel:+420778749043">778 749 043</a></span></li>
+          <li><b>Prostor plus</b><span class="link-note"><a href="https://www.prostor-plus.cz/" target="_blank" rel="noopener">Web</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Prostor+plus+Zahradn%C3%AD+17+Kol%C3%ADn" target="_blank" rel="noopener">Mapa</a> · <a href="tel:+420735757095">735 757 095</a></span></li>
+          <li><b>Městská ubytovna Kolín</b><span class="link-note"><a href="https://www.mukolin.cz/mestska-ubytovna/d-15706" target="_blank" rel="noopener">Web</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Polepsk%C3%A1+550+Kol%C3%ADn" target="_blank" rel="noopener">Mapa</a> · <a href="tel:+420321748207">321 748 207</a></span></li>
+          <li><b>Odbor sociálních věcí MěÚ Kolín</b><span class="link-note"><a href="https://www.mukolin.cz/odbor-socialnich-veci-a-zdravotnictvi/os-1091" target="_blank" rel="noopener">Web</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Karlovo+n%C3%A1m%C4%9Bst%C3%AD+45+Kol%C3%ADn" target="_blank" rel="noopener">Mapa</a> · <a href="tel:+420321748259">321 748 259</a></span></li>
+          <li><b>Centrum Kohoutek</b><span class="link-note"><a href="https://kolin.charita.cz/centrum-kohoutek/" target="_blank" rel="noopener">Web</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Kutnohorsk%C3%A1+21+Kol%C3%ADn" target="_blank" rel="noopener">Mapa</a> · <a href="tel:+420722311081">722 311 081</a></span></li>
+          <li><b>Úřad práce Kolín</b><span class="link-note"><a href="https://www.uradprace.cz/kolin" target="_blank" rel="noopener">Web</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=%C3%9A%C5%99ad+pr%C3%A1ce+Kutnohorsk%C3%A1+39+Kol%C3%ADn" target="_blank" rel="noopener">Mapa</a> · <a href="tel:+420950129086">950 129 086</a></span></li>
+          <li><b>Člověk v tísni Kolín</b><span class="link-note"><a href="https://www.clovekvtisni.cz/kolin" target="_blank" rel="noopener">Web</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Legerova+183+Kol%C3%ADn" target="_blank" rel="noopener">Mapa</a> · <a href="tel:+420770600800">770 600 800</a></span></li>
+          <li><b>Oblastní nemocnice Kolín</b><span class="link-note"><a href="https://www.nemocnicekolin.cz/" target="_blank" rel="noopener">Web</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Oblastn%C3%AD+nemocnice+Kol%C3%ADn+%C5%BDi%C5%BEkova+146" target="_blank" rel="noopener">Mapa</a> · <a href="tel:+420321756111">321 756 111</a></span></li>
+          <li><b>Linka důvěry Povídej</b><span class="link-note"><a href="https://linkaduverykh.cz/nase-sluzby/linka-duvery/" target="_blank" rel="noopener">Web</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=%C4%8Cesk%C3%A1+235+Kutn%C3%A1+Hora" target="_blank" rel="noopener">Mapa</a> · <a href="tel:+420327511111">327 511 111</a></span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="tag">Zdroje</span>
+        <h3>Příběhy a zapamatovaný příspěvek</h3>
+        <ul>
+          <li><a href="https://socialnibydleni.mpsv.cz/socialni-bydleni/pribehy" target="_blank" rel="noopener"><b>Příběhy sociálního bydlení MPSV</b></a></li>
+          <li><a href="https://preventoverdoseri.org/peer-outreach-stories/" target="_blank" rel="noopener"><b>Prevent Overdose RI — příběhy</b></a></li>
+          <li><a href="https://www.salvosonline.org.au/post/peter-s-journey-homelessness-and-addiction-to-supporting-others" target="_blank" rel="noopener"><b>Salvos — Peterův příběh</b></a></li>
+          <li><a href="https://www.tnp.org.uk/our-residents-stories" target="_blank" rel="noopener"><b>Nehemiah Project — příběhy obyvatel</b></a></li>
+          <li><a href="https://www.twitch.tv/mazarin1k" target="_blank" rel="noopener"><b>Mazarin1k na Twitchi</b></a></li>
+          <li><a href="https://kick.com/mazarin1k" target="_blank" rel="noopener"><b>Mazarin1k na Kicku</b></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <aside class="side" aria-label="Rychlý přehled stránky">
@@ -1239,6 +1332,7 @@
       <a href="#mapa-kolin">Mapa pomoci Kolín</a>
       <a href="#denik">Deník pokroku</a>
       <a href="#podobna-situace">Podobná situace</a>
+      <a href="#prokliky">Seznam prokliků</a>
     </div>
   </div>
   <div>
@@ -1253,6 +1347,7 @@
       <a href="#prace">Práce, kterou bych bral hned</a>
       <a href="#zarok">Kde se vidím za rok</a>
       <a href="#pack">Všechny otázky a odpovědi</a>
+      <a href="#prokliky">Seznam prokliků</a>
     </div>
   </div>
   <div class="side-note">
