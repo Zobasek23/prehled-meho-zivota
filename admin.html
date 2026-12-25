@@ -45,6 +45,9 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 <div class="card"><h2>Další údaje</h2>
 <p><a href="https://zobasek.goatcounter.com" target="_blank" rel="noopener">Otevřít statistiky návštěv v GoatCounter</a></p>
 <p class="small">GoatCounter má vlastní přihlášení, proto se návštěvnost neukládá do Supabase. V Supabase jsou komentáře a srdíčka.</p>
+<p id="gcStatus" class="status"></p>
+<p><button id="gcToggle" class="secondary" type="button"></button></p>
+<p class="small">Po přihlášení do administrace se tento prohlížeč do statistik nepočítá. Na jiném zařízení nebo v jiném prohlížeči (třeba v mobilu) je potřeba to zapnout zvlášť tady v administraci. Ostatních návštěvníků se to netýká, ti se počítají dál.</p>
 <details><summary>Tabulka comments — surová data</summary><div id="rawComments"></div></details>
 <details><summary>Tabulka likes — surová data</summary><div id="rawLikes"></div></details>
 <details><summary>Příběhy — data webu</summary><div id="stories"></div></details>
@@ -124,7 +127,11 @@ function renderRaw(){
  fillTable($('rawLikes'),likes,[['story_id',function(x){return x.story_id}],['count',function(x){return x.count}]]);
  fillTable($('stories'),stories,[['ID',function(x){return x.id}],['Jméno',function(x){return x.name}],['Přidáno',function(x){return x.addedAt}],['Zdroj',function(x){return x.sourceUrl?linkEl(x.sourceUrl,x.sourceName||x.sourceUrl):x.sourceName}]]);
 }
-async function verify(){if(!token)return;try{await ensureFresh();var u=await api('/auth/v1/user');if(!u||String(u.email||'').toLowerCase()!==ADMIN){clearSession();throw new Error('Tento účet nemá oprávnění.')}$('loginCard').classList.add('hidden');$('admin').classList.remove('hidden');$('who').textContent='Přihlášený: '+u.email;scheduleRefresh();await loadAll()}catch(e){$('loginStatus').textContent=e.message;$('loginStatus').className='status error'}}
+function gcExcluded(){try{return localStorage.getItem('skipgc')==='t'}catch(e){return false}}
+function renderGc(){var off=gcExcluded();$('gcStatus').textContent=off?'GoatCounter: tento prohlížeč se do statistik nepočítá.':'GoatCounter: tento prohlížeč se do statistik počítá.';$('gcStatus').className='status '+(off?'ok':'error');$('gcToggle').textContent=off?'Znovu počítat tento prohlížeč':'Nepočítat tento prohlížeč'}
+function excludeOwnVisits(){try{localStorage.setItem('skipgc','t')}catch(e){}renderGc()}
+$('gcToggle').onclick=function(){try{if(gcExcluded())localStorage.removeItem('skipgc');else localStorage.setItem('skipgc','t')}catch(e){}renderGc()};
+async function verify(){if(!token)return;try{await ensureFresh();var u=await api('/auth/v1/user');if(!u||String(u.email||'').toLowerCase()!==ADMIN){clearSession();throw new Error('Tento účet nemá oprávnění.')}$('loginCard').classList.add('hidden');$('admin').classList.remove('hidden');$('who').textContent='Přihlášený: '+u.email;excludeOwnVisits();scheduleRefresh();await loadAll()}catch(e){$('loginStatus').textContent=e.message;$('loginStatus').className='status error'}}
 $('loginForm').addEventListener('submit',async function(ev){ev.preventDefault();var btn=$('loginButton');btn.disabled=true;$('loginStatus').textContent='Přihlašuju…';
  try{var email=$('email').value.trim().toLowerCase();if(email!==ADMIN)throw new Error('Administrace je jen pro '+ADMIN+'.');
  var d=await api('/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,password:$('password').value})});
