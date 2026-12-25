@@ -80,7 +80,7 @@ function fillTable(el,rows,cols){el.textContent='';if(!rows.length){el.innerHTML
 function linkEl(href,text){var a=document.createElement('a');a.href=href;a.textContent=text||href;if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener'}return a}
 async function loadAll(){status('Načítám databázi…');var errors=[];
  try{comments=await api('/rest/v1/comments?select=id,name,message,approved,created_at&order=created_at.desc')}catch(e){comments=[];errors.push('komentáře: '+e.message)}
- try{likes=await api('/rest/v1/likes?select=story_id,count&order=count.desc')}catch(e){likes=[];errors.push('srdíčka: '+e.message)}
+ try{likes=await api('/rest/v1/likes?select=story_id,count&order=count.desc',{headers:{Authorization:'Bearer '+KEY}})}catch(e){likes=[];errors.push('srdíčka: '+e.message)}
  try{var r=await fetch('assets/stories.json',{cache:'no-store'});var j=await r.json();stories=Array.isArray(j)?j:(j.stories||[])}catch(e){stories=[]}
  renderAll();
  status(errors.length?'Něco se nepodařilo načíst: '+errors.join(' | ')+' Zkontroluj SQL pro administraci v Supabase.':'Všechno je načtené.',''+(errors.length?'error':'ok'));
@@ -115,7 +115,10 @@ async function remove(c,btn){if(!confirm('Opravdu smazat komentář od '+c.name+
  if(!rows||!rows.length)throw new Error('databáze smazání nepotvrdila');
  comments=comments.filter(function(x){return x.id!==c.id});renderAll();status('Komentář je smazaný.','ok')}
  catch(e){btn.disabled=false;status('Nepodařilo se smazat: '+e.message,'error')}}
-function renderLikes(){fillTable($('likes'),likes,[['Příběh',function(x){return x.story_id}],['Srdíček',function(x){return x.count}]])}
+function renderLikes(){var rows=likes.filter(function(x){return x.story_id!=='__test__'}).map(function(x){var id=String(x.story_id||'');
+ if(id.indexOf('comment-')===0){var c=comments.filter(function(y){return y.id===id.slice(8)})[0];return{typ:'Komentář',co:c?((c.name||'Bez jména')+' — '+(c.message||'')):id,count:x.count}}
+ var s=stories.filter(function(y){return y.id===id})[0];return{typ:'Příběh',co:s?(s.name||id):id,count:x.count}});
+ fillTable($('likes'),rows,[['Typ',function(x){return x.typ}],['Co',function(x){return x.co}],['Srdíček',function(x){return x.count}]])}
 function renderRaw(){
  fillTable($('rawComments'),comments,[['Jméno',function(x){return x.name}],['Komentář',function(x){return x.message}],['Schválený',function(x){return x.approved?'ano':'ne'}],['Datum',function(x){return new Date(x.created_at).toLocaleString('cs-CZ')}]]);
  fillTable($('rawLikes'),likes,[['story_id',function(x){return x.story_id}],['count',function(x){return x.count}]]);
