@@ -17,7 +17,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 @media(max-width:650px){th:nth-child(3),td:nth-child(3){display:none}}
 </style></head><body><main>
 <a href="./">← Zpět na web</a><h1>Administrace webu</h1>
-<p class="lead">Přehled databáze na jednom místě: komentáře ke schválení, srdíčka, všechny odkazy z webu a další údaje.</p>
+<p class="lead">Přehled databáze na jednom místě: komentáře ke schválení, srdíčka a další údaje.</p>
 
 <section id="loginCard" class="card"><h2>Přihlášení</h2>
 <p class="small">Použij účet vytvořený v Supabase Auth pro administraci. Schvalovat může jen zobasek23@gmail.com; databáze to hlídá přes RLS.</p>
@@ -33,7 +33,6 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 <div class="stat"><b id="statPending">–</b><span>komentářů čeká</span></div>
 <div class="stat"><b id="statApproved">–</b><span>schválených komentářů</span></div>
 <div class="stat"><b id="statHearts">–</b><span>srdíček celkem</span></div>
-<div class="stat"><b id="statLinks">–</b><span>odkazů na webu</span></div>
 <div class="stat"><b id="statStories">–</b><span>příběhů v datech</span></div>
 </div></div>
 
@@ -43,13 +42,8 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 
 <div class="card"><h2>Srdíčka / lajky</h2><div id="likes"></div></div>
 
-<div class="card"><h2>Všechny odkazy na webu</h2>
-<p class="small">Administrace je právě teď načte z hlavní stránky, odstraní duplicity a ukáže přesný cíl. Tohle nahrazuje veřejný Seznam prokliků.</p>
-<label for="linkSearch">Hledat v odkazech</label><input id="linkSearch" type="search" placeholder="např. Facebook, mapa, životopis…">
-<div id="links"></div></div>
-
 <div class="card"><h2>Další údaje</h2>
-<p><a href="https://zobasek.goatcounter.com" target="_blank" rel="noopener">Otevřít statistiky návštěv a prokliků v GoatCounter</a></p>
+<p><a href="https://zobasek.goatcounter.com" target="_blank" rel="noopener">Otevřít statistiky návštěv v GoatCounter</a></p>
 <p class="small">GoatCounter má vlastní přihlášení, proto se návštěvnost neukládá do Supabase. V Supabase jsou komentáře a srdíčka.</p>
 <details><summary>Tabulka comments — surová data</summary><div id="rawComments"></div></details>
 <details><summary>Tabulka likes — surová data</summary><div id="rawLikes"></div></details>
@@ -59,7 +53,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 <script>
 (function(){'use strict';
 var URL='https://giijkvltxhytqowgymsw.supabase.co',KEY='sb_publishable_MODxn7ydzGo1SzZom6egxg_ZDgp0hlk',ADMIN='zobasek23@gmail.com';
-var token=sessionStorage.getItem('prehled-admin-token')||'',comments=[],likes=[],links=[],stories=[],filter='pending';
+var token=sessionStorage.getItem('prehled-admin-token')||'',comments=[],likes=[],stories=[],filter='pending';
 var $=function(id){return document.getElementById(id)};
 function status(t,k){$('status').textContent=t||'';$('status').className='status '+(k||'')}
 function esc(s){return String(s==null?'':s)}
@@ -68,24 +62,19 @@ async function api(path,opt){opt=opt||{};opt.headers=headers(opt.headers);opt.ca
 function table(rows,cols){if(!rows.length)return '<div class="empty">Žádná data.</div>';var h='<table><thead><tr>'+cols.map(function(c){return '<th>'+c[0]+'</th>'}).join('')+'</tr></thead><tbody>';rows.forEach(function(r){h+='<tr>'+cols.map(function(c){var v=c[1](r);return '<td></td>'}).join('')+'</tr>'});return h+'</tbody></table>'}
 function fillTable(el,rows,cols){el.textContent='';if(!rows.length){el.innerHTML='<div class="empty">Žádná data.</div>';return}var t=document.createElement('table'),thead=document.createElement('thead'),tr=document.createElement('tr');cols.forEach(function(c){var th=document.createElement('th');th.textContent=c[0];tr.appendChild(th)});thead.appendChild(tr);t.appendChild(thead);var tb=document.createElement('tbody');rows.forEach(function(r){var row=document.createElement('tr');cols.forEach(function(c){var td=document.createElement('td');var v=c[1](r);if(v&&v.nodeType)td.appendChild(v);else td.textContent=esc(v);row.appendChild(td)});tb.appendChild(row)});t.appendChild(tb);el.appendChild(t)}
 function linkEl(href,text){var a=document.createElement('a');a.href=href;a.textContent=text||href;if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener'}return a}
-async function loadAll(){status('Načítám databázi a web…');var errors=[];
+async function loadAll(){status('Načítám databázi…');var errors=[];
  try{comments=await api('/rest/v1/comments?select=id,name,message,approved,created_at&order=created_at.desc')}catch(e){comments=[];errors.push('komentáře: '+e.message)}
  try{likes=await api('/rest/v1/likes?select=story_id,count&order=count.desc')}catch(e){likes=[];errors.push('srdíčka: '+e.message)}
- try{await loadLinks()}catch(e){links=[];errors.push('odkazy: '+e.message)}
  try{var r=await fetch('assets/stories.json',{cache:'no-store'});var j=await r.json();stories=Array.isArray(j)?j:(j.stories||[])}catch(e){stories=[]}
  renderAll();
  status(errors.length?'Něco se nepodařilo načíst: '+errors.join(' | ')+' Zkontroluj SQL pro administraci v Supabase.':'Všechno je načtené.',''+(errors.length?'error':'ok'));
-}
-async function loadLinks(){var r=await fetch('./',{cache:'no-store'});if(!r.ok)throw new Error('hlavní stránka '+r.status);var html=await r.text();var doc=new DOMParser().parseFromString(html,'text/html');var seen={},out=[];
- doc.querySelectorAll('a[href]').forEach(function(a){var href=a.getAttribute('href');if(!href||href==='#')return;var abs;try{abs=new URL(href,location.href).href}catch(e){abs=href}var text=(a.textContent||'').replace(/\s+/g,' ').trim()||abs;var key=abs+'|'+text;if(seen[key])return;seen[key]=1;var type=abs.indexOf('mailto:')===0?'e-mail':abs.indexOf('tel:')===0?'telefon':abs.indexOf(location.origin)===0?'na tomto webu':'externí';out.push({text:text,href:abs,type:type})});
- links=out.sort(function(a,b){return a.type.localeCompare(b.type)||a.text.localeCompare(b.text,'cs')});
 }
 function renderAll(){
  $('statPending').textContent=comments.filter(function(c){return !c.approved}).length;
  $('statApproved').textContent=comments.filter(function(c){return c.approved}).length;
  $('statHearts').textContent=likes.reduce(function(s,x){return s+(+x.count||0)},0);
- $('statLinks').textContent=links.length;$('statStories').textContent=stories.length;
- renderComments();renderLikes();renderLinks();renderRaw();
+$('statStories').textContent=stories.length;
+ renderComments();renderLikes();renderRaw();
 }
 function renderComments(){document.querySelectorAll('[data-filter]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.filter===filter))});
  var list=comments.filter(function(c){return filter==='all'||(filter==='pending'?!c.approved:c.approved)}),box=$('comments');box.textContent='';
@@ -111,8 +100,6 @@ async function remove(c,btn){if(!confirm('Opravdu smazat komentář od '+c.name+
  comments=comments.filter(function(x){return x.id!==c.id});renderAll();status('Komentář je smazaný.','ok')}
  catch(e){btn.disabled=false;status('Nepodařilo se smazat: '+e.message,'error')}}
 function renderLikes(){fillTable($('likes'),likes,[['Příběh',function(x){return x.story_id}],['Srdíček',function(x){return x.count}]])}
-function renderLinks(){var q=$('linkSearch').value.toLowerCase();var rows=links.filter(function(x){return !q||(x.text+' '+x.href+' '+x.type).toLowerCase().includes(q)});
- fillTable($('links'),rows,[['Text odkazu',function(x){return x.text}],['Kam vede',function(x){return linkEl(x.href,x.href)}],['Typ',function(x){return x.type}]])}
 function renderRaw(){
  fillTable($('rawComments'),comments,[['Jméno',function(x){return x.name}],['Komentář',function(x){return x.message}],['Schválený',function(x){return x.approved?'ano':'ne'}],['Datum',function(x){return new Date(x.created_at).toLocaleString('cs-CZ')}]]);
  fillTable($('rawLikes'),likes,[['story_id',function(x){return x.story_id}],['count',function(x){return x.count}]]);
@@ -125,7 +112,7 @@ $('loginForm').addEventListener('submit',async function(ev){ev.preventDefault();
  if(!d||!d.access_token)throw new Error('Přihlášení nevrátilo relaci.');token=d.access_token;sessionStorage.setItem('prehled-admin-token',token);$('password').value='';await verify()}
  catch(e){$('loginStatus').textContent='Přihlášení se nepodařilo: '+e.message;$('loginStatus').className='status error'}finally{btn.disabled=false}});
 $('logout').onclick=async function(){try{await api('/auth/v1/logout',{method:'POST'})}catch(e){}token='';sessionStorage.removeItem('prehled-admin-token');location.reload()};
-$('refresh').onclick=loadAll;$('linkSearch').addEventListener('input',renderLinks);
+$('refresh').onclick=loadAll;
 document.querySelectorAll('[data-filter]').forEach(function(b){b.onclick=function(){filter=b.dataset.filter;renderComments()}});
 verify();
 })();
