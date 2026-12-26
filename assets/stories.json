@@ -2,6 +2,36 @@
   "note": "Příběhy ostatních. Nové příběhy přidávej na začátek seznamu stories. Na stránce se ukáže nejnovějších 6, starší se samy přesunou do rozbalovacího Archivu příběhů. Z archivu se nikdy nic nemaže. Srdíčka se ukládají do databáze Supabase (tabulka likes) a příběhy se řadí od nejvíc likovaných; pole likes tady je jen záloha, když databáze neodpovídá.",
   "stories": [
     {
+      "addedAt": "2026-12-26",
+      "id": "petr-liberec",
+      "likes": 0,
+      "name": "Petr",
+      "sourceName": "Garantované bydlení Liberec",
+      "sourceUrl": "https://www.garantovanebydleniliberec.cz/l/kdyz-vlastni-domov-znamena-vic-nez-zmenu-adresy/",
+      "summary": "Se závislostí na alkoholu bojoval téměř celý život, až skončil na ulici a potom rok v azylovém domě. S podporou získal nájemní byt, ve kterém žije už rok a čtvrt. Dnes nepije, chodí na terapie, řeší insolvenci a v práci mu prodloužili smlouvu. Doma mu dělá společnost andulka, o kterou se stará.",
+      "tag": "Česko · garantované bydlení"
+    },
+    {
+      "addedAt": "2026-12-26",
+      "id": "barbora-dostalova",
+      "likes": 0,
+      "name": "Barbora Dostálová",
+      "sourceName": "EAPN ČR",
+      "sourceUrl": "https://www.eapncr.org/sites/default/files/obrazky/pribehy_na_uvod_diskusnich_panelu.pdf",
+      "summary": "V roce 2021 se ocitla na ulici a má vlastní zkušenost i se závislostí a sociálním vyloučením. Vlastní domov a podpora kolegyně jí daly prostor znovu se postavit na nohy, vrátit se do práce a stát se soběstačnou. Dnes pracuje v realitách a zároveň jako peer pracovnice v projektu Housing First pomáhá lidem v podobné situaci.",
+      "tag": "Česko · Housing First · peer práce"
+    },
+    {
+      "addedAt": "2026-12-26",
+      "id": "jana-a-michal",
+      "likes": 0,
+      "name": "Jana a Michal",
+      "sourceName": "Zotavení",
+      "sourceUrl": "https://zotaveni.cz/kazdy-ma-nadeji-na-to-aby-ho-mel-nekdo-rad/",
+      "summary": "Michal vyrůstal v dětském domově, žil na ulici, prošel závislostmi, opakovanými pobyty na psychiatrii a má diagnózu schizofrenie. Už asi osm až deset let je čistý. S partnerkou Janou a díky programu Housing First získal stabilnější bydlení a zázemí; společně plánují výlety a uvažují i o pěstounské péči.",
+      "tag": "Česko · Housing First · zotavení"
+    },
+    {
       "addedAt": "2026-12-25",
       "id": "miroslav",
       "likes": 0,
