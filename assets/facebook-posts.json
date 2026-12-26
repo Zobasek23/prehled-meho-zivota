@@ -1,6 +1,21 @@
 {
   "posts": [
     {
+      "date": "2026-12-26",
+      "text": "Dneska jsem dodělal web o mně. Jsem unavený, ale mám z toho radost. Odkaz je v profilu.",
+      "url": "https://www.facebook.com/61579377770954/posts/pfbid0bHxNgqB5Z6kaaUV7jSpvBLpmt1BWUyRYtKonpqGxznUwpTS3Zzf2qvUfVnqMoAukl/"
+    },
+    {
+      "date": "2026-12-26",
+      "text": "Jedna z dubna. Hlava plná věcí, ale pořád jsem tady.",
+      "url": "https://www.facebook.com/61579377770954/posts/pfbid0JGFyAfiFYQNrHYJ8z2YpKfXKcuBSKvAdCdHqBVArckouF9kAv4tUDEVdwSF7VBGWl/"
+    },
+    {
+      "date": "2026-12-26",
+      "text": "Jedna starší. Tenkrát jsem ještě nevěděl, kam to celé povede. Dneska jsem v Kolíně a začínám znovu.",
+      "url": "https://www.facebook.com/61579377770954/posts/pfbid0uDv2ihqrC5C9dU7HsEEu1AGweMRt3ynAsBLN9HtGvNDTLG7z4KedGsmRWvPWd2Al/"
+    },
+    {
       "date": "2026-12-25",
       "text": "13. 2. 2024. Jedna starší. Nejsem autor fotky.",
       "url": "https://www.facebook.com/61579377770954/posts/pfbid02uYCZAE1xBjDrKsUsM7wb7wY7NgZ34X4GSvu3Ghx5tECbrSyKL3TVe48YCMx6oWuAl/"
@@ -82,5 +97,5 @@
     }
   ],
   "source": "facebook",
-  "syncedAt": "2026-12-25T20:30:05+01:00"
+  "syncedAt": "2026-12-26T20:30:38+01:00"
 }
