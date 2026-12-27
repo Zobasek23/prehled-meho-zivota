@@ -639,7 +639,7 @@
     <a href="#mapa-cr">Mapa pomoci</a>
     <a href="#zivotopis">Životopis</a>
     <a href="#fotky">Fotky</a>
-    <a href="#komentare">Příspěvky</a><a href="#komentare">Komentáře</a>
+    <a href="#komentare">Komentáře</a>
     <a href="#hra">Hra</a>
   </div>
 </nav>
@@ -1324,8 +1324,7 @@
     </div>
   </section>
 
-  <section id="prispevky"><div class="wrap"><p class="eyebrow">Facebook</p><h2>Moje příspěvky</h2><div id="fb-posts"><p>Příspěvky se načítají.</p></div></div></section>
-<section id="komentare">
+  <section id="komentare">
     <div class="sec-head"><span class="sec-num">17</span><h2>Komentáře</h2></div>
     <p class="intro">Můžeš mi tu nechat slušný vzkaz. Komentář se uloží do databáze a <b>zobrazí se až po mém schválení</b>, aby tu nebyl spam ani urážky. Nepiš prosím adresu, telefon ani jiné citlivé údaje.</p>
     <div class="comments-layout">
@@ -2198,6 +2197,5 @@
   loadLeaderboard();
 })();
 </script>
-<script>fetch('assets/facebook-posts.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{var box=document.getElementById('fb-posts');box.innerHTML='';(d.posts||[]).slice(0,10).forEach(function(p){var a=document.createElement('article');var t=document.createElement('p');t.textContent=p.text;var m=document.createElement('p');var l=document.createElement('a');l.href=p.url;l.textContent=p.date+' · otevřít na Facebooku';l.target='_blank';l.rel='noopener';m.appendChild(l);a.appendChild(t);a.appendChild(m);box.appendChild(a);});if(!box.children.length)box.textContent='Zatím tu žádné příspěvky nejsou.';}).catch(function(){document.getElementById('fb-posts').textContent='Příspěvky se nepodařilo načíst.';});</script>
 </body>
 </html>
