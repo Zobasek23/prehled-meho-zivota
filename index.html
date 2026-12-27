@@ -586,11 +586,14 @@
   img{max-width:100%}p,li,a,h1,h2,h3{overflow-wrap:break-word}.comment-name,.story-link{overflow-wrap:anywhere}
 
   @media (max-width:700px){.moon-hint{display:none}.hero-moon{top:14px;right:18px;width:72px;height:72px}}
+
+  #contact-btn{position:fixed;right:18px;z-index:70;bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border-radius:999px;background:#241166;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 10px 22px rgba(36,17,102,.35)}
 </style>
 </head>
 <body>
 
 <div id="progress" aria-hidden="true"></div>
+<a id="contact-btn" href="mailto:zobasek23@gmail.com">Kontakt ✉</a>
 <button id="home-btn" type="button" aria-label="Domů — zpět nahoru na začátek stránky">Domů ↑</button>
 
 <header class="hero">
