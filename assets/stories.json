@@ -2,6 +2,66 @@
   "note": "Příběhy ostatních. Nové příběhy přidávej na začátek seznamu stories. Na stránce se ukáže nejnovějších 6, starší se samy přesunou do rozbalovacího Archivu příběhů. Z archivu se nikdy nic nemaže. Srdíčka se ukládají do databáze Supabase (tabulka likes) a příběhy se řadí od nejvíc likovaných; pole likes tady je jen záloha, když databáze neodpovídá.",
   "stories": [
     {
+      "addedAt": "2026-12-29",
+      "id": "ivana-mpsv",
+      "likes": 0,
+      "name": "Ivana",
+      "sourceName": "MPSV",
+      "sourceUrl": "https://socialnibydleni.mpsv.cz/socialni-bydleni/pribehy/socialni-bydleni-jako-pomoc-pri-boji-se-zavislosti",
+      "summary": "Závislost na alkoholu ji připravila o bydlení i o péči o děti a skončila na ubytovně. Po léčbě jí sociální pracovnice pomohla s dluhy a žádostí o sociální byt. V garsonce se zpočátku bála, jestli abstinenci zvládne bez pravidel azylového domu, ale měla komu zavolat a chuť na alkohol postupně slábla. Dnes pečlivě platí nájem i splátky, chodí na ambulantní léčbu a znovu má hezký vztah s dětmi.",
+      "tag": "Česko · sociální bydlení · abstinence"
+    },
+    {
+      "addedAt": "2026-12-29",
+      "id": "tomas-ceske-budejovice",
+      "likes": 0,
+      "name": "Tomáš z Českých Budějovic",
+      "sourceName": "Mezi proudy",
+      "sourceUrl": "https://cdnc.heyzine.com/files/uploaded/133d0be9d0e89efde5a81d699721126cd9184956.pdf",
+      "summary": "Deset let žil střídavě na ulici, v azylových domech a na ubytovnách a potýkal se se závislostí na alkoholu. V programu sociálního bydlení získal vlastní byt a s podporou sociálního pracovníka začal chodit na terapie a abstinovat. Práce pomocného dělníka mu vrátila sebedůvěru; dnes pravidelně platí nájem, má dobré vztahy se sousedy a hledá stálou práci.",
+      "tag": "Česko · České Budějovice · sociální bydlení"
+    },
+    {
+      "addedAt": "2026-12-29",
+      "id": "heather-mcduff",
+      "likes": 0,
+      "name": "Heather McDuff",
+      "sourceName": "DESC",
+      "sourceUrl": "https://www.desc.org/recovery-isnt-black-and-white/",
+      "summary": "Od patnácti žila převážně bez domova a přes dvacet let se potýkala se závislostí, životem venku i vězením. V sedmatřiceti po posledním propuštění zkusila abstinenci a postupně si vybudovala práci i domov. Dnes vede program v podpůrném bydlení v Seattlu a lidem pomáhá právě vlastní zkušenost — říká, že zotavení nemá jednu správnou cestu pro všechny.",
+      "tag": "USA · Seattle · podpůrné bydlení · peer zkušenost"
+    },
+    {
+      "addedAt": "2026-12-28",
+      "id": "jana-hodonin",
+      "likes": 0,
+      "name": "Jana z Hodonína",
+      "sourceName": "Diecézní charita Brno",
+      "sourceUrl": "https://www.linkedin.com/posts/dchb_charita-pomoc-podpora-activity-7536332471215353856-vzw6",
+      "summary": "Vyučila se kuchařkou, partner ji přivedl k drogám a závislost postupně rozložila rodinu; dcera skončila v dětském domově. Po léčbě v terapeutické komunitě a návratu na Moravu přišel pád zpět k drogám a alkoholu. S podporou kontaktního centra pak v malých krocích omezovala užívání, řešila dluhy, brigáda přešla v hlavní pracovní poměr a dnes má dceru znovu ve své péči. Abstinence pro ni dál není samozřejmá, ale drží ji hlavně dcera.",
+      "tag": "Česko · kontaktní centrum · návrat k dceři"
+    },
+    {
+      "addedAt": "2026-12-28",
+      "id": "petr-motl",
+      "likes": 0,
+      "name": "Petr Motl",
+      "sourceName": "Sober.com",
+      "sourceUrl": "https://soberapp.substack.com/p/police-officer-addiction-recovery-story",
+      "summary": "Bývalý policista, který dřív sám vozil opilé lidi, se kvůli alkoholu dostal až na záchytku. Po první léčbě abstinoval deset let, pak si dal víno a během pěti let byl zpátky tam, kde začínal. Dnes je střízlivý přes třináct let a jako peer konzultant sedí vedle lidí, kteří hledají cestu ven — věří mu, protože tam sám byl.",
+      "tag": "Česko · peer konzultant · abstinence"
+    },
+    {
+      "addedAt": "2026-12-28",
+      "id": "brano-liberec",
+      "likes": 0,
+      "name": "Brano z Liberce",
+      "sourceName": "Transitions (z Respektu)",
+      "sourceUrl": "https://tol.org/client/article/a-czech-city-leads-the-way-in-housing-the-neediest.html",
+      "summary": "Po rozpadu manželství přišel o dům i práci a deset let žil na ulici v drogách a alkoholu. Prošel léčbou a azylovým domem, začal pracovat jako pečovatel v Alzheimer centru a přes liberecké kontaktní místo pro bydlení získal městský byt, i když má dluhy a exekuce. Dnes chodí do práce, splácí dluhy a po letech znovu navázal kontakt se synem.",
+      "tag": "Česko · Liberec · městské bydlení"
+    },
+    {
       "addedAt": "2026-12-26",
       "id": "petr-liberec",
       "likes": 0,
