@@ -908,10 +908,10 @@
       <form id="qa-form" class="qa-box">
         <label for="qa-question">Vyber otázku</label>
         <select id="qa-question" required>
-          <option>Co tě na mém příběhu zaujalo?</option>
+          <option>Co tě na mém příběhu zaujalo nejvíc?</option>
           <option>Co bys chtěl vědět dál?</option>
-          <option>Co teď sám řešíš?</option>
-          <option>Co ti pomáhá, když je těžko?</option>
+          <option>Zažil jsi něco podobného? Co ti pomohlo?</option>
+          <option>Co mám na web přidat příště?</option>
         </select>
         <label for="qa-answer">Tvoje odpověď</label>
         <textarea id="qa-answer" rows="4" maxlength="600" required placeholder="Napiš to normálně, jak to cítíš. Jméno sem psát nemusíš."></textarea>
@@ -2609,9 +2609,11 @@ pollBtns.forEach(function(b){b.addEventListener('click',function(){
 });});
 pollLoad();
 /* Quiz */
-var quiz=[{q:'Komu fandím?',o:['Spartě','Slavii','Plzni'],a:0},
+var quiz=[{q:'Kde teď bydlím?',o:['V Písku','V Kolíně','V Praze'],a:1},
 {q:'Od kolika let stavím weby?',o:['Od patnácti','Od dvanácti','Od dvaceti'],a:1},
-{q:'Kdo mě teď drží v hudbě?',o:['Samey','Kabát','Lucie Bílá'],a:0}];
+{q:'Komu fandím?',o:['Spartě Praha','Slavii','Plzni'],a:0},
+{q:'Jaká hudba mě drží?',o:['Rap, Samey a Yzomandias','Kabát','Lucie Bílá'],a:0},
+{q:'Co se teď učím?',o:['Javu','Francouzštinu','Účetnictví'],a:0}];
 var box=document.getElementById('quiz');var score=0,answered=0;
 quiz.forEach(function(item,qi){var p=document.createElement('p');p.className='quiz-q';p.textContent=item.q;box.appendChild(p);
  var opts=document.createElement('div');opts.className='quiz-opts';
