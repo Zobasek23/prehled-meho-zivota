@@ -1122,6 +1122,33 @@
  ]
 }
 </script>
+<style>
+/* Mobilní optimalizace */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%}
+@media (max-width:700px){
+  .wrap{padding-left:16px;padding-right:16px}
+  input,select,textarea{font-size:16px;min-height:48px}
+  button,.btn,.like-btn,.poll-options button,.quiz-opt,.qa-box button,.comment-submit{min-height:48px}
+  .hero-cta .btn{min-height:52px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .gallery figcaption{font-size:.9rem;line-height:1.45}
+  .hero-photo{padding-left:0;padding-right:0}
+  .hero-dots button{min-width:44px;min-height:44px}
+  .hero-arrow,.lightbox-bar button{min-width:48px;min-height:48px}
+  .lightbox img{max-height:72vh;object-fit:contain}
+  table{display:block;max-width:100%;overflow-x:auto}
+  pre{max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+  .guide-card{min-height:0}
+  section{scroll-margin-top:72px}
+}
+@media (max-width:380px){
+  .gallery{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .hero h1{font-size:2.25rem}
+}
+</style>
 </head>
 <body>
 
