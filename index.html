@@ -639,13 +639,6 @@
   .hero-dot.active{background:#b93730;border-color:#ff9a8c}
   @media (prefers-reduced-motion: reduce){.hero-slide.active{animation:none}}
 
-  /* Užitečné nástroje */
-  .web-tools{background:#1c1c1f;border:1px solid #333338;border-radius:18px;padding:14px;margin:22px 0 6px}
-  .web-tools-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-  .tool-btn{min-height:44px;border-radius:999px;border:2px solid #4a4a50;background:rgba(255,255,255,.06);color:#f4f1ea;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
-  .tool-btn:hover{background:#b93730;border-color:#b93730;color:#fff}
-  .tool-msg{color:#ff9a8c;font-weight:700;min-height:1.2em}
-  @media print{body.print-cv *{visibility:hidden}body.print-cv #zivotopis,body.print-cv #zivotopis *{visibility:visible}body.print-cv #zivotopis{position:absolute;inset:0;background:#fff;color:#111}body.print-cv .web-tools{display:none}}
 </style>
 </style>
 
@@ -1174,17 +1167,6 @@
   </div>
 </nav>
 
-<div class="wrap"><div class="web-tools" id="webTools" aria-label="Užitečné nástroje">
-  <div class="web-tools-row">
-    <button type="button" class="tool-btn" id="copyLinkBtn">Kopírovat odkaz</button>
-    <button type="button" class="tool-btn" id="fontMinus" aria-label="Zmenšit písmo">A−</button>
-    <button type="button" class="tool-btn" id="fontReset" aria-label="Normální písmo">A</button>
-    <button type="button" class="tool-btn" id="fontPlus" aria-label="Zvětšit písmo">A+</button>
-    <button type="button" class="tool-btn" id="vcardBtn">Uložit kontakt</button>
-    <button type="button" class="tool-btn" id="printCvBtn">Tisk životopisu</button>
-    <span class="tool-msg" id="toolMsg" role="status"></span>
-  </div>
-</div></div>
 
 <main class="wrap">
 <div class="layout">
@@ -3009,50 +2991,5 @@ quiz.forEach(function(item,qi){var p=document.createElement('p');p.className='qu
 })();
 </script>
 
-<script>
-(function(){
-  var msg=document.getElementById('toolMsg');
-  function say(t){ if(msg){msg.textContent=t; setTimeout(function(){msg.textContent='';},3500);} }
-  /* Kopírovat odkaz */
-  var copyBtn=document.getElementById('copyLinkBtn');
-  if(copyBtn) copyBtn.addEventListener('click',function(){
-    var url='https://zobasek23.github.io/prehled-meho-zivota/';
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(url).then(function(){say('Odkaz zkopírovaný.');},function(){window.prompt('Zkopíruj si odkaz:',url);});
-    } else window.prompt('Zkopíruj si odkaz:',url);
-  });
-  /* Velikost písma */
-  var size=parseInt(localStorage.getItem('webFontSize')||'100',10);
-  function applySize(){ size=Math.max(90,Math.min(125,size));
-    document.documentElement.style.fontSize=size+'%';
-    try{localStorage.setItem('webFontSize',String(size));}catch(e){} }
-  applySize();
-  var fm=document.getElementById('fontMinus'), fr=document.getElementById('fontReset'), fp=document.getElementById('fontPlus');
-  if(fm) fm.addEventListener('click',function(){size-=5;applySize();say('Písmo '+size+' %.');});
-  if(fr) fr.addEventListener('click',function(){size=100;applySize();say('Písmo normální.');});
-  if(fp) fp.addEventListener('click',function(){size+=5;applySize();say('Písmo '+size+' %.');});
-  /* vCard */
-  var vc=document.getElementById('vcardBtn');
-  if(vc) vc.addEventListener('click',function(){
-    var card=['BEGIN:VCARD','VERSION:3.0','FN:Zbyněk Lojda','N:Lojda;Zbyněk;;;',
-      'EMAIL;TYPE=INTERNET:zobasek23@gmail.com',
-      'URL:https://zobasek23.github.io/prehled-meho-zivota/',
-      'ADR;TYPE=HOME:;;;Kolín;;;Česká republika',
-      'NOTE:Přehled mého života – příběh, deník a Q&A.','END:VCARD'].join('\r\n');
-    var blob=new Blob([card],{type:'text/vcard;charset=utf-8'});
-    var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-    a.download='zbynek-lojda.vcf'; document.body.appendChild(a); a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
-    say('Kontakt se stahuje.');
-  });
-  /* Tisk životopisu */
-  var pc=document.getElementById('printCvBtn');
-  if(pc) pc.addEventListener('click',function(){
-    document.body.classList.add('print-cv');
-    setTimeout(function(){window.print();},60);
-  });
-  window.addEventListener('afterprint',function(){document.body.classList.remove('print-cv');});
-})();
-</script>
 </body>
 </html>
