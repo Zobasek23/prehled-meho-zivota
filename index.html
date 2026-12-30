@@ -642,18 +642,9 @@
   /* Užitečné nástroje */
   .web-tools{background:#1c1c1f;border:1px solid #333338;border-radius:18px;padding:14px;margin:22px 0 6px}
   .web-tools-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-  .web-tools label{font-weight:800;color:#ff9a8c}
-  .web-tools input[type=search]{flex:1 1 220px;min-height:44px;border-radius:999px;border:2px solid #4a4a50;background:#121214;color:#f4f1ea;padding:10px 16px;font:inherit}
   .tool-btn{min-height:44px;border-radius:999px;border:2px solid #4a4a50;background:rgba(255,255,255,.06);color:#f4f1ea;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
   .tool-btn:hover{background:#b93730;border-color:#b93730;color:#fff}
-  .search-results{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
-  .search-results:empty{display:none}
-  .search-results button{width:100%;text-align:left;background:#121214;border:1px solid #333338;border-radius:14px;color:#f4f1ea;padding:12px 14px;font:inherit;cursor:pointer}
-  .search-results button:hover{border-color:#b93730}
-  .search-results b{color:#ff9a8c;display:block}
-  .search-results span{color:#ddd8cf;font-size:.94rem}
   .tool-msg{color:#ff9a8c;font-weight:700;min-height:1.2em}
-  section.flash{outline:3px solid #b93730;outline-offset:6px;border-radius:12px}
   @media print{body.print-cv *{visibility:hidden}body.print-cv #zivotopis,body.print-cv #zivotopis *{visibility:visible}body.print-cv #zivotopis{position:absolute;inset:0;background:#fff;color:#111}body.print-cv .web-tools{display:none}}
 </style>
 </style>
@@ -1191,8 +1182,6 @@
 
 <div class="wrap"><div class="web-tools" id="webTools" aria-label="Užitečné nástroje">
   <div class="web-tools-row">
-    <label for="siteSearch">Hledat na webu</label>
-    <input type="search" id="siteSearch" placeholder="Třeba: Java, Kolín, chuť, práce…" autocomplete="off">
     <button type="button" class="tool-btn" id="copyLinkBtn">Kopírovat odkaz</button>
     <button type="button" class="tool-btn" id="fontMinus" aria-label="Zmenšit písmo">A−</button>
     <button type="button" class="tool-btn" id="fontReset" aria-label="Normální písmo">A</button>
@@ -1201,7 +1190,6 @@
     <button type="button" class="tool-btn" id="printCvBtn">Tisk životopisu</button>
     <span class="tool-msg" id="toolMsg" role="status"></span>
   </div>
-  <ul class="search-results" id="searchResults"></ul>
 </div></div>
 
 <main class="wrap">
@@ -3031,30 +3019,6 @@ quiz.forEach(function(item,qi){var p=document.createElement('p');p.className='qu
 (function(){
   var msg=document.getElementById('toolMsg');
   function say(t){ if(msg){msg.textContent=t; setTimeout(function(){msg.textContent='';},3500);} }
-  /* Vyhledávání */
-  var input=document.getElementById('siteSearch'), results=document.getElementById('searchResults');
-  function norm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
-  var index=[];
-  document.querySelectorAll('main section[id]').forEach(function(sec){
-    var h=sec.querySelector('h2,h3'); var title=h?h.textContent.trim():sec.id;
-    var text=sec.textContent.replace(/\s+/g,' ').trim();
-    index.push({id:sec.id,title:title,text:text,norm:norm(title+' '+text),el:sec});
-  });
-  if(input){ input.addEventListener('input',function(){
-    var q=norm(input.value.trim()); results.innerHTML='';
-    if(q.length<2) return;
-    var hits=index.filter(function(it){return it.norm.indexOf(q)>-1;}).slice(0,8);
-    if(!hits.length){ results.innerHTML='<li><button type="button" disabled><b>Nic jsem nenašel</b><span>Zkus jiné slovo.</span></button></li>'; return; }
-    hits.forEach(function(it){
-      var li=document.createElement('li'); var b=document.createElement('button'); b.type='button';
-      var pos=norm(it.text).indexOf(q); var snip=pos>-1?it.text.slice(Math.max(0,pos-60),pos+110):it.text.slice(0,140);
-      b.innerHTML='<b></b><span></span>'; b.querySelector('b').textContent=it.title;
-      b.querySelector('span').textContent='…'+snip+'…';
-      b.addEventListener('click',function(){ it.el.scrollIntoView({behavior:'smooth',block:'start'});
-        it.el.classList.add('flash'); setTimeout(function(){it.el.classList.remove('flash');},2200); });
-      li.appendChild(b); results.appendChild(li);
-    });
-  }); }
   /* Kopírovat odkaz */
   var copyBtn=document.getElementById('copyLinkBtn');
   if(copyBtn) copyBtn.addEventListener('click',function(){
