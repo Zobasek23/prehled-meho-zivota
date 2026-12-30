@@ -89,6 +89,19 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 <div id="seoScore" class="seo-score" aria-live="polite">Kontroluju…</div>
 <div id="seoChecks"></div>
 
+<h3>Aby Google našel „Zbyněk Lojda“</h3>
+<p class="small">Cíl je, aby při hledání jména Zbyněk Lojda vyjel tenhle web. Technicky je pro to web připravený, ale indexaci a pořadí určuje Google, nedá se to slíbit ani koupit. Obvykle to trvá dny až týdny.</p>
+<div id="seoNameChecks">Kontroluju…</div>
+<h4>Co je potřeba udělat v Google Search Console</h4>
+<ol class="seo-links">
+<li>Otevři <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a> a přihlas se svým Google účtem.</li>
+<li>Přidej vlastnost typu <strong>Předpona adresy URL</strong>: <code>https://zobasek23.github.io/prehled-meho-zivota/</code></li>
+<li>Zvol ověření přes <strong>značku HTML</strong>. Google ti ukáže meta tag <code>google-site-verification</code>. Ten tag pošli Ňufíčkovi do chatu, on ho vloží do webu na připravené místo. Pak v Search Console klikni na Ověřit.</li>
+<li>Po ověření jdi na <strong>Mapy webu (Sitemaps)</strong> a odešli: <code>sitemap.xml</code></li>
+<li>Pak nahoře do vyhledávání v Search Console vlož hlavní adresu webu, otevři <strong>Kontrolu adresy URL</strong> a klikni na <strong>Požádat o indexování</strong>.</li>
+<li>Za pár dní zkus v Googlu hledat <strong>Zbyněk Lojda</strong>. Když web ještě nebude vidět, v Search Console zkontroluj sekci Stránky, jestli je hlavní stránka indexovaná.</li>
+</ol>
+<p class="small">Pomáhá i to, když na web odkážeš ze svého Facebooku a Instagramu. Google tak líp pozná, že web patří tobě.</p>
 <h3>Jak to vypadá ve výsledku Googlu</h3>
 <div class="seo-google"><div class="seo-g-url" id="seoGUrl">zobasek23.github.io › prehled-meho-zivota</div><div class="seo-g-title" id="seoGTitle">–</div><div class="seo-g-desc" id="seoGDesc">–</div></div>
 <p class="small" id="seoLengths"></p>
@@ -331,6 +344,16 @@ function run(){
   check(list,doc.documentElement.lang==='cs','Jazyk stránky','Nastaveno: '+(doc.documentElement.lang||'nic')+'.',4);
   check(list,!!meta(doc,'meta[name="viewport"]'),'Mobilní zobrazení','Meta viewport '+(meta(doc,'meta[name="viewport"]')?'je nastavený.':'chybí.'),4);
   renderChecks(list);
+  var nameList=[];
+  check(nameList,title.indexOf('Zbyněk Lojda')>=0,'Jméno v titulku','Titulek: „'+title+'“',1);
+  check(nameList,h1.length&&h1[0].textContent.indexOf('Zbyněk Lojda')>=0,'Jméno v hlavním nadpisu H1',h1.length?'H1: „'+h1[0].textContent.trim()+'“':'H1 chybí.',1);
+  check(nameList,desc.indexOf('Zbyněk Lojda')>=0,'Jméno v meta popisu','Popis začíná jménem, Google ho může ukázat ve výsledku.',1);
+  check(nameList,ldTypes.indexOf('Person')>=0&&ldTypes.indexOf('ProfilePage')>=0,'Strukturovaná data Person + ProfilePage','Nalezeno: '+ldTypes.join(', ')+'.',1);
+  var sameAsOk=/facebook\.com\/zobasecek/.test(res[0].text)&&/instagram\.com\/zobasecek/.test(res[0].text)&&/github\.com\/Zobasek23/.test(res[0].text);
+  check(nameList,sameAsOk,'Propojení s Facebookem, Instagramem a GitHubem','sameAs v JSON-LD odkazuje na veřejné profily Zbyňka.',1);
+  check(nameList,sitemapOk&&robotsOk,'Sitemap a robots.txt','Google má cestu, jak stránku najít a přečíst.',1);
+  $('seoNameChecks').innerHTML=nameList.map(function(c){var cls=c.ok?'seo-ok':'seo-bad';var w=c.ok?'V pořádku':'Chybí';return '<div class="seo-check"><b class="'+cls+'">'+w+'</b><div><strong>'+esc(c.label)+'</strong><br><span class="small">'+esc(c.detail)+'</span></div></div>'}).join('');
+
   $('seoGTitle').textContent=title;$('seoGDesc').textContent=desc;
   $('seoLengths').textContent='Titulek: '+title.length+' znaků. Popis: '+desc.length+' znaků. Google si text může zkrátit nebo přepsat podle hledaného dotazu.';
   $('seoShareTitle').textContent=ogT||title;$('seoShareDesc').textContent=ogD||desc;
