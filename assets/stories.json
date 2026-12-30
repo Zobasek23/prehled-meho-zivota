@@ -2,6 +2,36 @@
   "note": "Příběhy ostatních. Nové příběhy přidávej na začátek seznamu stories. Na stránce se ukáže nejnovějších 6, starší se samy přesunou do rozbalovacího Archivu příběhů. Z archivu se nikdy nic nemaže. Srdíčka se ukládají do databáze Supabase (tabulka likes) a příběhy se řadí od nejvíc likovaných; pole likes tady je jen záloha, když databáze neodpovídá.",
   "stories": [
     {
+      "addedAt": "2026-12-30",
+      "id": "jaroslav-mpsv",
+      "likes": 0,
+      "name": "Jaroslav",
+      "sourceName": "MPSV",
+      "sourceUrl": "https://socialnibydleni.mpsv.cz/socialni-bydleni/pribehy/pan-jaroslav-prisel-o-vse-pomohl-socialni-pracovnik-a-byt",
+      "summary": "Jeden opilý večer mu převrátil život: po těžkém ublížení sousedovi strávil pět let ve vězení a přišel o manželství, domov i kontakt se synem. Po propuštění neměl doklady ani kam jít. Sociální pracovník mu pomohl přes noclehárnu a ubytovnu až k sociálnímu bytu, kde znovu nabral motivaci: udělal si řidičák na nákladní auto, našel práci řidiče a časem se přestěhoval do běžného nájmu. Dnes tráví víkendy se synem.",
+      "tag": "Česko · sociální bydlení · nový začátek"
+    },
+    {
+      "addedAt": "2026-12-30",
+      "id": "vlasta-mpsv",
+      "likes": 0,
+      "name": "Vlasta",
+      "sourceName": "MPSV",
+      "sourceUrl": "https://socialnibydleni.mpsv.cz/socialni-bydleni/pribehy/usadit-se-v-novem-byte-pomohla-peer-pracovnice",
+      "summary": "Po náhlé smrti manžela, který se staral o praktické věci, skončila v psychiatrické léčebně a mezitím jí kvůli neplacenému nájmu hrozila výpověď z bytu. Sociální pracovnice s ní sepsala příjmy a výdaje, domluvila splátky dluhu a pomohla jí získat menší sociální byt. V novém prostředí se cítila osamělá, velkou oporou se jí stala peer pracovnice s vlastní zkušeností s duševním onemocněním. Dnes se v bytě cítí mnohem lépe a hledá si aktivity, které jí pomáhají začít znovu.",
+      "tag": "Česko · sociální bydlení · peer podpora"
+    },
+    {
+      "addedAt": "2026-12-30",
+      "id": "jeremy-palmer",
+      "likes": 0,
+      "name": "Jeremy Palmer",
+      "sourceName": "DHI / Bath and North East Somerset Council",
+      "sourceUrl": "https://democracy.bathnes.gov.uk/documents/s80309/Jeremy%20Palmer%20-%20Statement%20on%20behalf%20of%20the%20residents%20of%20Burlington%20St.pdf",
+      "summary": "Celý život bojoval se závislostí na tvrdých drogách a alkoholu, opakovaně byl ve vězení a po propuštění neměl domov. V roce 2012 prošel detoxem v Bathu a přes podpůrné bydlení se učil samostatnosti, aniž by ztratil kontakt s dětmi. Později se stal peer mentorem, vystudoval bydlení a už přes deset let pracuje v organizaci, která mu pomohla. Dnes bydlí ve vlastním, má děti ve své péči a podporuje lidi se závislostí a bez domova.",
+      "tag": "Anglie · Bath · podpůrné bydlení · peer mentor"
+    },
+    {
       "addedAt": "2026-12-29",
       "id": "ivana-mpsv",
       "likes": 0,
