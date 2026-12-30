@@ -37,6 +37,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 <div class="stat"><b id="statScores">–</b><span>výsledků hry</span></div>
 </div></div>
 
+<div class="card"><h2>Klidník — zpětná vazba</h2><p class="small">Odpovědi z Klidníku. Vidíš je jen ty, veřejně se neukazují.</p><div id="klidnikFeedback"></div></div>
 <div class="card"><h2>Q&amp;A odpovědi</h2><p class="small">Odpovědi na tvoje otázky z webu. Vidíš je jen ty. Zveřejnit je můžeš jen anonymně, bez jména.</p><div id="qaAnswers"></div></div> <div class="card"><h2>Komentáře</h2>
 <div class="tabs"><button data-filter="pending" aria-pressed="true">Čekající</button><button data-filter="approved" aria-pressed="false">Schválené</button><button data-filter="all" aria-pressed="false">Všechny</button></div>
 <div id="comments"></div></div>
@@ -95,14 +96,27 @@ async function loadAll(){status('Načítám databázi…');var errors=[];
  status(errors.length?'Něco se nepodařilo načíst: '+errors.join(' | ')+' Zkontroluj SQL pro administraci v Supabase.':'Všechno je načtené.',''+(errors.length?'error':'ok'));
 }
 function renderAll(){
- $('statPending').textContent=comments.filter(function(c){return !c.approved}).length;
+ $('statPending').textContent=comments.filter(function(c){return !c.approved&&c.name!=='Q&A odpověď'&&c.name!=='Klidník zpětná vazba'}).length;
  $('statApproved').textContent=comments.filter(function(c){return c.approved}).length;
  $('statHearts').textContent=likes.reduce(function(s,x){return s+(+x.count||0)},0);
 $('statStories').textContent=stories.length;
  $('statScores').textContent=gameScores.length;
- renderQa();renderComments();renderLikes();renderGameScores();renderRaw();
+ renderFeedback();renderQa();renderComments();renderLikes();renderGameScores();renderRaw();
 }
 
+function renderFeedback(){var box=$('klidnikFeedback');if(!box)return;box.textContent='';
+ var list=comments.filter(function(c){return c.name==='Klidník zpětná vazba'});
+ if(!list.length){box.innerHTML='<div class="empty">Zatím žádná zpětná vazba.</div>';return}
+ list.forEach(function(c){var card=document.createElement('article');card.className='comment';
+  var badge=document.createElement('span');badge.className='badge';badge.textContent='Jen pro tebe';
+  var meta=document.createElement('div');meta.className='meta';
+  meta.textContent=new Date(c.created_at).toLocaleString('cs-CZ');
+  var msg=document.createElement('p');msg.className='message';
+  msg.textContent=String(c.message||'').replace(/^\[KLIDNIK\] /,'');
+  var row=document.createElement('div');row.className='row';
+  var del=document.createElement('button');del.className='danger';del.textContent='Smazat';
+  del.onclick=function(){remove(c,del)};
+  row.append(del);card.append(badge,meta,msg,row);box.appendChild(card)});}
 function renderQa(){var box=$('qaAnswers');if(!box)return;box.textContent='';
  var list=comments.filter(function(c){return c.name==='Q&A odpověď'});
  if(!list.length){box.innerHTML='<div class="empty">Zatím žádná odpověď.</div>';return}
@@ -121,7 +135,7 @@ function renderQa(){var box=$('qaAnswers');if(!box)return;box.textContent='';
   del.onclick=function(){remove(c,del)};
   row.append(toggle,del);card.append(badge,meta,msg,row);box.appendChild(card)});}
 function renderComments(){document.querySelectorAll('[data-filter]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.filter===filter))});
- var list=comments.filter(function(c){return c.name!=='Q&A odpověď'&&(filter==='all'||(filter==='pending'?!c.approved:c.approved))}),box=$('comments');box.textContent='';
+ var list=comments.filter(function(c){return c.name!=='Q&A odpověď'&&c.name!=='Klidník zpětná vazba'&&(filter==='all'||(filter==='pending'?!c.approved:c.approved))}),box=$('comments');box.textContent='';
  if(!list.length){box.innerHTML='<div class="empty">Tady zatím nic není.</div>';return}
  list.forEach(function(c){var card=document.createElement('article');card.className='comment';
  var badge=document.createElement('span');badge.className='badge'+(c.approved?' approved':'');badge.textContent=c.approved?'Schválený':'Čeká na schválení';

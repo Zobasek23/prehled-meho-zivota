@@ -2565,7 +2565,7 @@ img,svg,video{max-width:100%}
   function renderComments(rows){
     list.textContent = '';
     var comments = (Array.isArray(rows) ? rows : []).filter(function(row){
-      return row && typeof row.name === 'string' && typeof row.message === 'string' && row.name !== 'Q&A odpověď';
+      return row && typeof row.name === 'string' && typeof row.message === 'string' && row.name !== 'Q&A odpověď' && row.name !== 'Klidník zpětná vazba';
     });
     comments.forEach(function(row){
       var article = document.createElement('article');
