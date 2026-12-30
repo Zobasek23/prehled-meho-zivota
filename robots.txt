@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /prehled-meho-zivota/admin.html
+
+Sitemap: https://zobasek23.github.io/prehled-meho-zivota/sitemap.xml

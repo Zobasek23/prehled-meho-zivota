@@ -15,6 +15,30 @@ button{border:0;border-radius:999px;padding:11px 17px;font:inherit;font-weight:8
 .badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#6b5410;color:#ffe58a;font-size:.82rem;font-weight:800}.badge.approved{background:#174d29;color:#9bf0ae}
 table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{color:var(--muted)}details{margin-top:16px}summary{cursor:pointer;font-weight:800}.empty{color:var(--muted);padding:20px 0}
 #likes,details{overflow-x:auto}table{min-width:560px}@media(max-width:650px){main{width:calc(100% - 20px)}.card{padding:16px}h1{font-size:2rem}}
+.seo-card{background:#121214;border:1px solid #3a2326;color:#f5f0ee}
+.seo-card h2,.seo-card h3{color:#ff9a8c}
+.seo-card a{color:#ff9a8c}
+.seo-card button{background:#b93730;color:#fff}
+.seo-card button.secondary{background:#2a2a2e;color:#f5f0ee;border:1px solid #4a4a50}
+.seo-card input,.seo-card textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #4a4a50;background:#1c1c1f;color:#f5f0ee;font:inherit}
+.seo-score{font-size:1.25rem;font-weight:800;margin:18px 0 6px}
+.seo-check{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #2c2c30;line-height:1.45}
+.seo-check b{min-width:86px}
+.seo-ok{color:#9bf0ae}.seo-warn{color:#ffe58a}.seo-bad{color:#ff9a8c}
+.seo-google{background:#fff;color:#202124;border-radius:14px;padding:16px;max-width:640px}
+.seo-g-url{font-size:.85rem;color:#4d5156}
+.seo-g-title{font-size:1.25rem;color:#1a0dab;margin:3px 0}
+.seo-g-desc{font-size:.92rem;color:#4d5156;line-height:1.45}
+.seo-share{background:#242526;color:#e4e6eb;border-radius:14px;overflow:hidden;max-width:520px;border:1px solid #3a3b3c}
+.seo-share img{width:100%;display:block;aspect-ratio:1200/630;object-fit:cover;background:#1c1c1f}
+.seo-share>div{padding:12px 14px}
+.seo-share-site{font-size:.75rem;color:#b0b3b8;letter-spacing:.04em}
+.seo-share-title{font-weight:700;font-size:1.05rem;margin:2px 0}
+.seo-share-desc{color:#b0b3b8;font-size:.9rem;line-height:1.4}
+.seo-chips{display:flex;flex-wrap:wrap;gap:8px}
+.seo-chips span{background:#2a1517;border:1px solid #6e2b28;color:#ffd9d4;border-radius:999px;padding:5px 11px;font-size:.9rem}
+.seo-links{line-height:1.65;padding-left:20px}
+.seo-card details{margin-top:8px}
 </style></head><body><main>
 <a href="./">← Zpět na web</a><h1>Administrace webu</h1>
 <p class="lead">Přehled databáze na jednom místě: komentáře ke schválení, srdíčka, výsledky hry a další údaje.</p>
@@ -58,7 +82,49 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 <details><summary>Tabulka game_scores — surová data</summary><div id="rawGameScores"></div></details>
 <details><summary>Příběhy — data webu</summary><div id="stories"></div></details>
 </div>
-</section></main>
+</section><section id="seo" class="card seo-card">
+<h2>SEO nástroje</h2>
+<p class="small">Kontrola toho, jak web vidí Google a sociální sítě. Nástroje čtou skutečnou aktuální stránku, nic si nevymýšlí. Co nejde zjistit tady, je označené jako neověřené a má odkaz na externí kontrolu.</p>
+<div class="row"><button id="seoRun" type="button">Zkontrolovat web znovu</button><span id="seoWhen" class="small"></span></div>
+<div id="seoScore" class="seo-score" aria-live="polite">Kontroluju…</div>
+<div id="seoChecks"></div>
+
+<h3>Jak to vypadá ve výsledku Googlu</h3>
+<div class="seo-google"><div class="seo-g-url" id="seoGUrl">zobasek23.github.io › prehled-meho-zivota</div><div class="seo-g-title" id="seoGTitle">–</div><div class="seo-g-desc" id="seoGDesc">–</div></div>
+<p class="small" id="seoLengths"></p>
+
+<h3>Náhled sdílení</h3>
+<div class="seo-share"><img id="seoShareImg" alt="Náhledový obrázek pro sdílení"><div><div class="seo-share-site" id="seoShareSite">ZOBASEK23.GITHUB.IO</div><div class="seo-share-title" id="seoShareTitle">–</div><div class="seo-share-desc" id="seoShareDesc">–</div></div></div>
+<p class="small" id="seoShareInfo"></p>
+
+<h3>Nadpisy, obrázky a odkazy</h3>
+<div id="seoStructure" class="small">–</div>
+
+<h3>Klíčová slova z obsahu stránky</h3>
+<p class="small">Nejčastější slova v textu webu. Pomáhá to poznat, o čem stránka pro Google hlavně je.</p>
+<div id="seoKeywords" class="seo-chips">–</div>
+
+<h3>Generátor meta tagů</h3>
+<p class="small">Uprav texty a zkopíruj si hotové tagy. Samo se nic nemění, změnu na webu dělá Ňufíček.</p>
+<label for="seoGenTitle">Titulek</label><input id="seoGenTitle" maxlength="120">
+<label for="seoGenDesc">Popis</label><input id="seoGenDesc" maxlength="220">
+<label for="seoGenUrl">Adresa</label><input id="seoGenUrl">
+<label for="seoGenImg">Náhledový obrázek</label><input id="seoGenImg">
+<label for="seoGenOut">Hotové tagy</label><textarea id="seoGenOut" rows="9" readonly></textarea>
+<p><button id="seoCopy" type="button" class="secondary">Zkopírovat tagy</button> <span id="seoCopyStatus" class="small"></span></p>
+
+<h3>Externí kontroly</h3>
+<ul class="seo-links">
+<li><a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a> – jestli je web v Googlu a na jaká slova lidé chodí. Vyžaduje přihlášení a ověření webu.</li>
+<li><a id="seoPageSpeed" href="https://pagespeed.web.dev/" target="_blank" rel="noopener">PageSpeed Insights</a> – rychlost webu na mobilu a počítači.</li>
+<li><a id="seoRich" href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Test rozšířených výsledků Googlu</a> – kontrola strukturovaných dat.</li>
+<li><a href="https://validator.schema.org/" target="_blank" rel="noopener">Schema.org validátor</a> – druhá kontrola strukturovaných dat.</li>
+<li><a href="https://developers.facebook.com/tools/debug/" target="_blank" rel="noopener">Facebook Sharing Debugger</a> – náhled sdílení na Facebooku a obnovení jeho cache. Vyžaduje přihlášení.</li>
+<li><a href="https://cards-dev.twitter.com/validator" target="_blank" rel="noopener">Twitter Card Validator</a> – náhled karty pro X/Twitter. Vyžaduje přihlášení.</li>
+<li><a href="./robots.txt" target="_blank" rel="noopener">robots.txt</a> a <a href="./sitemap.xml" target="_blank" rel="noopener">sitemap.xml</a> – soubory pro vyhledávače.</li>
+</ul>
+</section>
+</main>
 <script>
 (function(){'use strict';
 var URL='https://giijkvltxhytqowgymsw.supabase.co',KEY='sb_publishable_MODxn7ydzGo1SzZom6egxg_ZDgp0hlk',ADMIN='zobasek23@gmail.com';
@@ -184,4 +250,103 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&tok
 window.addEventListener('online',function(){if(token)ensureFresh().catch(function(){})});
 verify();
 })();
-</script></body></html>
+</script><script>
+(function(){'use strict';
+var $=function(id){return document.getElementById(id)};
+var SITE='https://zobasek23.github.io/prehled-meho-zivota/';
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function meta(doc,sel){var e=doc.querySelector(sel);return e?e.getAttribute('content')||'':''}
+function gen(){
+ var t=$('seoGenTitle').value,d=$('seoGenDesc').value,u=$('seoGenUrl').value,i=$('seoGenImg').value;
+ $('seoGenOut').value='<title>'+t+'</title>\n<meta name="description" content="'+d+'">\n<link rel="canonical" href="'+u+'">\n<meta property="og:type" content="website">\n<meta property="og:title" content="'+t+'">\n<meta property="og:description" content="'+d+'">\n<meta property="og:url" content="'+u+'">\n<meta property="og:image" content="'+i+'">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="'+t+'">\n<meta name="twitter:description" content="'+d+'">\n<meta name="twitter:image" content="'+i+'">';
+}
+['seoGenTitle','seoGenDesc','seoGenUrl','seoGenImg'].forEach(function(id){$(id).addEventListener('input',gen)});
+$('seoCopy').addEventListener('click',function(){
+ var out=$('seoGenOut');out.select();
+ function done(){$('seoCopyStatus').textContent='Zkopírováno.'}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(out.value).then(done,function(){document.execCommand('copy');done()})}
+ else{document.execCommand('copy');done()}
+});
+$('seoPageSpeed').href='https://pagespeed.web.dev/analysis?url='+encodeURIComponent(SITE);
+$('seoRich').href='https://search.google.com/test/rich-results?url='+encodeURIComponent(SITE);
+
+function check(list,ok,label,detail,weight){list.push({ok:ok,label:label,detail:detail,weight:weight})}
+function renderChecks(list){
+ var got=0,total=0,html='';
+ list.forEach(function(c){total+=c.weight;if(c.ok===true)got+=c.weight;else if(c.ok==='warn')got+=c.weight/2;
+  var cls=c.ok===true?'seo-ok':(c.ok==='warn'?'seo-warn':'seo-bad');
+  var word=c.ok===true?'V pořádku':(c.ok==='warn'?'Ke zlepšení':'Chybí');
+  html+='<div class="seo-check"><b class="'+cls+'">'+word+'</b><div><strong>'+esc(c.label)+'</strong><br><span class="small">'+esc(c.detail)+'</span></div></div>'});
+ $('seoChecks').innerHTML=html;
+ var pct=total?Math.round(got/total*100):0;
+ $('seoScore').textContent='SEO skóre této kontroly: '+pct+' % ('+list.filter(function(c){return c.ok===true}).length+' z '+list.length+' bodů úplně v pořádku)';
+}
+var STOP={'a':1,'i':1,'v':1,'ve':1,'na':1,'se':1,'si':1,'je':1,'to':1,'z':1,'ze':1,'s':1,'k':1,'ke':1,'o':1,'u':1,'po':1,'do':1,'za':1,'jak':1,'když':1,'ale':1,'nebo':1,'tak':1,'už':1,'jsem':1,'mě':1,'mi':1,'můj':1,'moje':1,'ten':1,'ta':1,'ty':1,'co':1,'pro':1,'při':1,'by':1,'jsou':1,'byl':1,'byla':1,'ne':1,'ano':1,'tady':1,'tam':1,'ještě':1,'jen':1,'víc':1,'svůj':1,'své':1,'mám':1,'má':1,'mají':1,'může':1,'můžu':1,'chci':1,'teď':1,'dnes':1,'protože':1,'aby':1,'kdo':1,'kde':1,'kdy':1,'které':1,'který':1,'která':1,'tento':1,'tato':1,'vše':1,'všechno':1,'nic':1,'něco':1,'každý':1,'další':1,'jiné':1,'jiný':1,'bez':1,'pod':1,'nad':1,'mezi':1,'před':1,'od':1,'až':1,'ani':1,'když':1};
+function keywords(doc){
+ var clone=doc.body.cloneNode(true);
+ clone.querySelectorAll('script,style,noscript').forEach(function(e){e.remove()});
+ var words=(clone.textContent||'').toLowerCase().match(/[a-záčďéěíňóřšťúůýž]{4,}/g)||[];
+ var freq={};words.forEach(function(w){if(!STOP[w])freq[w]=(freq[w]||0)+1});
+ return Object.keys(freq).map(function(w){return[w,freq[w]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,24);
+}
+function fetchText(url){return fetch(url,{cache:'no-store'}).then(function(r){return r.text().then(function(t){return{status:r.status,text:t}})})}
+function run(){
+ $('seoScore').textContent='Kontroluju…';$('seoRun').disabled=true;
+ Promise.all([fetchText('./'),fetchText('./robots.txt').catch(function(){return{status:0,text:''}}),fetchText('./sitemap.xml').catch(function(){return{status:0,text:''}})])
+ .then(function(res){
+  var doc=new DOMParser().parseFromString(res[0].text,'text/html');
+  var title=doc.title||'',desc=meta(doc,'meta[name="description"]');
+  var canon=(doc.querySelector('link[rel="canonical"]')||{}).href||'';
+  var ogT=meta(doc,'meta[property="og:title"]'),ogD=meta(doc,'meta[property="og:description"]'),ogI=meta(doc,'meta[property="og:image"]'),ogU=meta(doc,'meta[property="og:url"]');
+  var twC=meta(doc,'meta[name="twitter:card"]'),twT=meta(doc,'meta[name="twitter:title"]'),twI=meta(doc,'meta[name="twitter:image"]');
+  var h1=doc.querySelectorAll('h1'),h2=doc.querySelectorAll('h2'),h3=doc.querySelectorAll('h3');
+  var imgs=Array.prototype.slice.call(doc.querySelectorAll('img'));
+  var noAlt=imgs.filter(function(i){return !i.hasAttribute('alt')});
+  var emptyAlt=imgs.filter(function(i){return i.getAttribute('alt')==='' });
+  var links=Array.prototype.slice.call(doc.querySelectorAll('a[href]'));
+  var ext=links.filter(function(a){return /^https?:\/\//.test(a.getAttribute('href'))&&a.getAttribute('href').indexOf('zobasek23.github.io')<0});
+  var extNoRel=ext.filter(function(a){return a.target==='_blank'&&!/noopener/.test(a.rel||'')});
+  var ldTypes=[],ldOk=false,ldErr='';
+  doc.querySelectorAll('script[type="application/ld+json"]').forEach(function(sc){
+   try{var data=JSON.parse(sc.textContent);ldOk=true;
+    (data['@graph']||[data]).forEach(function(x){if(x['@type'])ldTypes.push(x['@type'])});
+   }catch(e){ldErr=e.message}
+  });
+  var robotsOk=res[1].status===200&&/sitemap:/i.test(res[1].text);
+  var sitemapOk=res[2].status===200&&res[2].text.indexOf('<loc>'+SITE+'</loc>')>=0;
+  var list=[];
+  check(list,title.length>=30&&title.length<=60?true:(title?'warn':false),'Titulek stránky','„'+title+'“ – '+title.length+' znaků. Dobrá délka je zhruba 30–60 znaků.',10);
+  check(list,desc.length>=110&&desc.length<=160?true:(desc?'warn':false),'Meta popis','„'+desc+'“ – '+desc.length+' znaků. Dobrá délka je zhruba 110–160 znaků.',10);
+  check(list,canon===SITE?true:(canon?'warn':false),'Kanonická adresa',canon||'Chybí. Google pak může váhat, která adresa je hlavní.',8);
+  check(list,!!(ogT&&ogD&&ogI&&ogU),'Open Graph pro Facebook',ogT?'Titulek, popis, obrázek i adresa pro sdílení jsou vyplněné.':'Něco z OG tagů chybí.',8);
+  check(list,/\.svg($|\?)/.test(ogI)?'warn':!!ogI,'Náhledový obrázek',ogI?ogI+( /\.svg($|\?)/.test(ogI)?' – SVG Facebook často nezobrazí, lepší je JPG/PNG 1200×630.':''):'Chybí.',6);
+  check(list,!!(twC&&twT&&twI),'Twitter/X karta',twC?'Typ karty: '+twC:'Chybí.',5);
+  check(list,h1.length===1,'Jeden hlavní nadpis H1','H1 je na stránce '+h1.length+'×'+(h1.length?': „'+h1[0].textContent.trim()+'“':'')+'.',8);
+  check(list,h2.length>=3,'Nadpisy H2 a H3','H2: '+h2.length+'×, H3: '+h3.length+'×. Pomáhají Googlu i čtenářům najít části stránky.',5);
+  check(list,noAlt.length===0&&emptyAlt.length===0?true:(noAlt.length===0?'warn':false),'Alt texty obrázků','Obrázků v kódu: '+imgs.length+', bez alt: '+noAlt.length+', s prázdným alt: '+emptyAlt.length+'.',8);
+  check(list,extNoRel.length===0,'Odkazy ven','Odkazů celkem: '+links.length+', ven: '+ext.length+', ven bez rel="noopener": '+extNoRel.length+'.',4);
+  check(list,ldOk,'Strukturovaná data JSON-LD',ldOk?'Nalezeno: '+ldTypes.join(', ')+'.':'Chybí nebo nejde přečíst. '+ldErr,8);
+  check(list,robotsOk,'robots.txt',res[1].status===200?'Existuje a odkazuje na sitemapu.':'Neověřeno / chybí (stav '+res[1].status+').',6);
+  check(list,sitemapOk,'sitemap.xml',res[2].status===200?'Existuje a obsahuje hlavní adresu webu.':'Neověřeno / chybí (stav '+res[2].status+').',6);
+  check(list,doc.documentElement.lang==='cs','Jazyk stránky','Nastaveno: '+(doc.documentElement.lang||'nic')+'.',4);
+  check(list,!!meta(doc,'meta[name="viewport"]'),'Mobilní zobrazení','Meta viewport '+(meta(doc,'meta[name="viewport"]')?'je nastavený.':'chybí.'),4);
+  renderChecks(list);
+  $('seoGTitle').textContent=title;$('seoGDesc').textContent=desc;
+  $('seoLengths').textContent='Titulek: '+title.length+' znaků. Popis: '+desc.length+' znaků. Google si text může zkrátit nebo přepsat podle hledaného dotazu.';
+  $('seoShareTitle').textContent=ogT||title;$('seoShareDesc').textContent=ogD||desc;
+  if(ogI)$('seoShareImg').src=ogI;
+  $('seoShareInfo').textContent='Tak nějak bude vypadat sdílení na Facebooku. Skutečný náhled ověří Facebook Sharing Debugger níž, ten si drží vlastní cache.';
+  var h2list=Array.prototype.slice.call(h2).slice(0,12).map(function(h){return h.textContent.trim()}).join(' · ');
+  $('seoStructure').innerHTML='H1: '+h1.length+'×, H2: '+h2.length+'×, H3: '+h3.length+'×. Obrázků: '+imgs.length+' (bez alt '+noAlt.length+', prázdný alt '+emptyAlt.length+'). Odkazů: '+links.length+' (ven '+ext.length+').<br>První nadpisy H2: '+esc(h2list);
+  $('seoKeywords').innerHTML=keywords(doc).map(function(k){return '<span>'+esc(k[0])+' · '+k[1]+'×</span>'}).join('')||'–';
+  $('seoGenTitle').value=title;$('seoGenDesc').value=desc;$('seoGenUrl').value=canon||SITE;$('seoGenImg').value=ogI;gen();
+  $('seoWhen').textContent='Zkontrolováno '+new Date().toLocaleString('cs-CZ')+'.';
+ })
+ .catch(function(e){$('seoScore').textContent='Kontrola se nepovedla: '+e.message+'. Zkus to znovu, případně použij externí kontroly níž.'})
+ .then(function(){$('seoRun').disabled=false});
+}
+$('seoRun').addEventListener('click',run);
+run();
+})();
+</script>
+</body></html>
