@@ -2,6 +2,36 @@
   "note": "Příběhy ostatních. Nové příběhy přidávej na začátek seznamu stories. Na stránce se ukáže nejnovějších 6, starší se samy přesunou do rozbalovacího Archivu příběhů. Z archivu se nikdy nic nemaže. Srdíčka se ukládají do databáze Supabase (tabulka likes) a příběhy se řadí od nejvíc likovaných; pole likes tady je jen záloha, když databáze neodpovídá.",
   "stories": [
     {
+      "addedAt": "2026-12-31",
+      "id": "jiri-plzen",
+      "likes": 0,
+      "name": "Jiří z Plzně",
+      "sourceName": "EuropeCrime",
+      "sourceUrl": "https://europecrime.com/article/plzen-city-police-ex-homeless-abstinent",
+      "summary": "Dřív podnikal ve stavebnictví, po finančních potížích a vězení ale přišel o rodinu i bydlení a několik let žil na ulici. Alkohol ho dovedl až k vážným zdravotním potížím a léčbě v psychiatrické nemocnici v Dobřanech. Od propuštění abstinuje a dnes jako asistent plzeňské městské policie pomáhá lidem bez domova najít cestu ke službám, které sám potřeboval.",
+      "tag": "Česko · abstinence · život na ulici · pomoc ostatním"
+    },
+    {
+      "addedAt": "2026-12-31",
+      "id": "mike-bruer",
+      "likes": 0,
+      "name": "Mike Bruer",
+      "sourceName": "Sober Heroes",
+      "sourceUrl": "https://podcasts.apple.com/ch/podcast/79-nebezpe%C4%8Dn%C3%BD-sex-drogy-a-alkohol-to-byl-m%C5%AFj/id1716616354?i=1000799280068",
+      "summary": "Přes den pracoval v kanceláři, v noci se pohyboval mezi lidmi bez domova a drogami. Závislost ho provázela od dětství, prošel opakovanými recidivami i léčbami v Česku a USA a uklouzl dokonce den před vlastní svatbou. Pomohl mu dvanáctikrokový program a život, o který nechce přijít. Dnes vede doléčovací skupiny a chodí s prevencí do škol a dětských domovů.",
+      "tag": "Česko · abstinence · recidiva · doléčování"
+    },
+    {
+      "addedAt": "2026-12-31",
+      "id": "shaun-response",
+      "likes": 0,
+      "name": "Shaun",
+      "sourceName": "Response",
+      "sourceUrl": "https://www.response.org.uk/shauns-story/",
+      "summary": "V podporovaném bydlení zpočátku sotva zvládal běžný den, byt i péči o sebe a většinu času trávil sám. Pracovníci s ním trpělivě budovali jednoduchý režim, od společného úklidu až po samostatné zvládání léků a termínů. Postupně začal chodit ven s dobrovolníkem, zapojil se mezi ostatní a přestěhoval se do dalšího stupně bydlení s podporou stejného týmu.",
+      "tag": "podporované bydlení · duševní zdraví · samostatnost"
+    },
+    {
       "addedAt": "2026-12-30",
       "id": "jaroslav-mpsv",
       "likes": 0,
