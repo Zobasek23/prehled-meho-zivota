@@ -2472,7 +2472,10 @@ img,svg,video{max-width:100%}
   function loadStories(){
     var storiesRequest = fetch('assets/stories.json?v=' + Date.now(), { cache: 'no-store' })
       .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
-    Promise.all([storiesRequest, loadLikes()])
+    Promise.all([storiesRequest, Promise.race([
+      loadLikes(),
+      new Promise(function(resolve){ setTimeout(function(){ resolve(null); }, 4000); })
+    ])])
       .then(function(results){
         var d = results[0];
         var counts = results[1];
