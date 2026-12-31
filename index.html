@@ -2244,7 +2244,7 @@ img,svg,video{max-width:100%}
   /* proužek nahoře a zvýraznění v menu podle toho, kde právě čteš */
   var bar = document.getElementById('progress');
   var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
-  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var sections = links.map(function(a){ var href = a.getAttribute('href'); return href && href.charAt(0) === '#' ? document.querySelector(href) : null; });
   function onScroll(){
     var h = document.documentElement;
     var max = h.scrollHeight - h.clientHeight;
