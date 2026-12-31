@@ -107,7 +107,7 @@
   #home-btn:hover{transform:translateY(-2px)}
   #home-btn:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
 
-  /* ---------- top nav (plain links over the sky) ---------- */
+  /* horní menu */
   nav.toc{order:-1;position:sticky;top:0;z-index:60;
     background:color-mix(in srgb, var(--sky) 82%, transparent);
     backdrop-filter:blur(10px)}
@@ -119,7 +119,7 @@
   nav.toc a:hover{color:var(--pink);box-shadow:inset 0 -3px 0 var(--pink)}
   nav.toc a.active{color:var(--pink);box-shadow:inset 0 -3px 0 var(--pink)}
 
-  /* ---------- hero: summer sky over Kolín ---------- */
+  /* úvod s fotkou */
   .hero{position:relative;overflow:hidden;color:var(--ink);
     background:linear-gradient(180deg,var(--sky-deep) 0%,var(--sky) 46%,var(--sky-soft) 100%)}
   .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.65;
@@ -180,7 +180,7 @@
   .hero-wave .hill-back{fill:var(--sky-soft)}
   .hero-wave .hill-front{fill:var(--bg)}
 
-  /* ---------- two-column reading layout ---------- */
+  /* text ve dvou sloupcích, kde se to hodí */
   main.wrap{padding-top:6px}
   .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:68px;align-items:start}
   .content-col{min-width:0}
@@ -203,7 +203,7 @@
   .side-note p{margin:0;color:var(--muted)}
   .side-note b{color:var(--ink)}
 
-  /* ---------- sections as articles ---------- */
+  /* jednotlivé části stránky */
   section{padding:58px 0 8px;scroll-margin-top:96px}
   .sec-head{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
   .sec-num{font-weight:800;font-size:.9rem;letter-spacing:.16em;text-transform:uppercase;color:var(--pink)}
@@ -255,7 +255,7 @@
 
   @media (max-width:820px){.comments-layout{grid-template-columns:1fr}}
 
-  /* places: three coloured hills */
+  /* tři města */
   .places{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
   .place{position:relative;border-radius:30px;padding:30px 26px;color:#fff;overflow:hidden;
     min-height:252px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
@@ -271,7 +271,7 @@
     text-transform:uppercase;opacity:.9;margin:0 0 6px;position:relative;z-index:1}
   .place p{margin:0;opacity:.97;position:relative;z-index:1}
 
-  /* the idea */
+  /* nápad */
   .quote{position:relative;border-radius:32px;padding:40px 38px;
     background:linear-gradient(140deg,var(--sky-soft),color-mix(in srgb, var(--pink) 13%, var(--bg)))}
   .quote::before{content:"“";position:absolute;top:2px;left:26px;font-family:"Baloo 2",sans-serif;
@@ -285,7 +285,7 @@
     border-radius:10px;padding:7px 14px}
   @media (prefers-color-scheme: dark){ .chips li{color:var(--ink)} }
 
-  /* vision */
+  /* kam chci dojít */
   .vision{background:var(--sky-soft);color:var(--ink);border-radius:32px;padding:40px 38px}
   .vision h3{font-size:clamp(1.7rem,3.8vw,2.4rem);max-width:22ch}
   .vision h3 .sun{color:var(--pink)}
@@ -298,7 +298,7 @@
   .steps b{display:block;font-family:"Baloo 2",sans-serif;font-size:1.22rem;margin-bottom:6px}
   .steps span{color:var(--muted);font-size:.98rem}
 
-  /* portfolio */
+  /* moje projekty */
   .work{display:grid;gap:18px}
   .work-item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px 22px;
     background:var(--sky-soft);border-radius:28px;padding:28px}
@@ -321,7 +321,7 @@
   .work-link:hover{color:var(--pink);text-decoration:underline}
   @media (max-width:560px){ .work-item{grid-template-columns:1fr;padding:24px 22px} }
 
-  /* photo gallery */
+  /* fotky */
   .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
   .gallery figure{margin:0}
   .gallery button{display:block;width:100%;padding:0;border:none;background:none;cursor:pointer;
@@ -349,7 +349,7 @@
   .lightbox-bar button.ghost{background:var(--sky-soft);color:var(--ink)}
   .lightbox-bar button:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
 
-  /* stories of others */
+  /* příběhy ostatních */
   .story-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;
     font-weight:800;color:var(--blue2);text-decoration:none}
   .story-link::after{content:"↗";color:var(--pink)}
@@ -370,7 +370,7 @@
   #stories-archive{margin-top:34px}
   #stories-archive .grid{margin-bottom:20px}
 
-  /* help & contacts */
+  /* pomoc a kontakty */
   .help-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:18px}
   .help-card{background:var(--sky-soft);border-radius:28px;padding:28px 26px;
     display:flex;flex-direction:column;gap:10px}
@@ -393,7 +393,7 @@
   .help-emergency a{font-weight:800;color:var(--pink);text-decoration:none;white-space:nowrap}
   .help-emergency a:hover{text-decoration:underline}
 
-  /* progress diary */
+  /* deník */
   .diary{list-style:none;margin:0;padding:0;max-width:760px;position:relative}
   .diary::before{content:"";position:absolute;left:9px;top:14px;bottom:14px;width:3px;
     border-radius:3px;background:var(--line)}
@@ -408,7 +408,7 @@
   .diary p{margin:0;color:var(--muted);max-width:60ch}
   .diary p b{color:var(--ink)}
 
-  /* Q&A for people in a similar situation */
+  /* otázky lidí v podobné situaci */
   .faq{display:grid;gap:14px;max-width:820px}
   .faq details p{margin:0 0 20px;color:var(--muted);max-width:64ch}
   .faq details p b{color:var(--ink)}
@@ -437,7 +437,7 @@
 
   .posts-empty{color:var(--muted);max-width:760px}
 
-  /* CV + Kolin help map */
+  /* životopis a mapa pomoci */
   .cv{background:var(--surface);border:2px solid var(--line);border-radius:32px;padding:38px}
   .cv-head{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start;
     border-bottom:2px solid var(--line);padding-bottom:22px;margin-bottom:8px}
@@ -494,7 +494,7 @@
     .route-label{font-size:.76rem;padding:4px 10px}
   }
 
-  /* ---------- mythic purple-blue hero ---------- */
+  /* starší vzhled úvodu, nechávám kvůli pár detailům */
   nav.toc{background:linear-gradient(90deg,rgba(24,10,62,.94),rgba(37,32,112,.94) 55%,rgba(13,55,110,.94));box-shadow:0 10px 30px rgba(20,10,60,.22)}
   nav.toc a{color:#f2efff}
   nav.toc a:hover,nav.toc a.active{color:#d8b4fe;box-shadow:inset 0 -3px 0 #a78bfa}
@@ -575,7 +575,7 @@
   @media(max-width:520px){.cr-map{padding:14px;border-radius:24px}.cr-pin{width:24px;height:24px;border-width:2px}.cr-pin::after{inset:5px}.cr-regions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.cr-regions button{min-height:52px;padding:8px 9px;font-size:.9rem}}
 
 
-  /* ---------- start-here guide for first-time visitors ---------- */
+  /* rozcestník pro toho, kdo je tu poprvé */
   .guide{padding-top:44px}
   .guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
   @media (max-width:640px){ .guide-grid{grid-template-columns:1fr} }
@@ -596,7 +596,7 @@
   .guide .facts .k{color:var(--pink)}
   .guide .facts .v{color:var(--ink)}
 
-  /* ---------- mobile star game ---------- */
+  /* hra Chyť hvězdy */
   .star-game{max-width:760px}
   .game-panel{border:2px solid var(--line);border-radius:28px;padding:18px;background:linear-gradient(160deg,#160a3d,#25136a 55%,#0b3b78);color:#fff;box-shadow:var(--shadow);overflow:hidden}
   .game-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -653,7 +653,7 @@
 </style>
 
 <style>
-  /* ---------- klidna cervena s cernou: citelnost predevsim ---------- */
+  /* klidná červená s černou, hlavně ať se to dobře čte */
   :root{
     --bg:#121214; --surface:#1c1c1f; --ink:#f4f1ea; --muted:#cbc6bc;
     --line:#333338; --blue:#f4f1ea; --blue2:#ff8a7a; --pink:#d6453d;
@@ -1187,7 +1187,7 @@
 }
 </script>
 <style>
-/* Mobilní optimalizace */
+/* na mobilu */
 html,body{overflow-x:clip}
 img,svg,video{max-width:100%}
 @media (max-width:700px){
@@ -1306,7 +1306,7 @@ img,svg,video{max-width:100%}
       <a class="guide-card" href="#pomoc">
         <span class="guide-tag">Pomoc</span>
         <h3>Pomoc a kontakty</h3>
-        <p>Krizová linka <b>116 123</b> nonstop a zdarma, mapa pomoci v celé ČR a další ověřené kontakty.</p>
+        <p>Krizová linka <b>116 123</b> nonstop a zdarma, mapa pomoci v celé ČR a další kontakty, co jsem si ověřil.</p>
         <span class="guide-go">Najít pomoc →</span>
       </a>
       <a class="guide-card" href="#hrozi-ztrata-bydleni">
@@ -1349,7 +1349,7 @@ img,svg,video{max-width:100%}
 
   <section id="qa">
     <div class="sec-head"><span class="sec-num">Q&amp;A</span><h2>Moje otázky pro tebe</h2></div>
-    <p class="intro">Facebook nestačí. Tady se můžeme poznat líp. Vyber si otázku a napiš mi odpověď. Přečtu si ji jen já v administraci. Když ji budu chtít ukázat ostatním, tak jen anonymně a až po mém schválení.</p>
+    <p class="intro">Facebook nestačí. Tady se můžeme poznat líp. Vyber si otázku a napiš mi odpověď. Přečtu si ji jen já v administraci. Když ji budu chtít ukázat ostatním, tak jen bez jména a až když to sám schválím.</p>
     <div class="qa-grid">
       <form id="qa-form" class="qa-box">
         <label for="qa-question">Vyber otázku</label>
@@ -2139,7 +2139,7 @@ img,svg,video{max-width:100%}
 
 <section id="umelec-v-duchodu"><div class="wrap"><p class="eyebrow">Tvorba</p><h2>Umělec v důchodu</h2><p>Já vlastně jsem umělec. Jen to ještě nemá cedulku :D</p><p>Weby stavím od dvanácti. Teď k nim přibyly příběhy a vtipy. Tenhle web je takové moje děťátko.</p><div class="grid"><div class="card"><h3>Weby</h3><p>PHP Fusion, portál ke Counter-Strike 1.6, teď tenhle web.</p></div><div class="card"><h3>Příběhy</h3><p>Píšu, jak to bylo. Bez přetvářky.</p></div><div class="card"><h3>Humor</h3><p>Vtip někdy řekne víc než dlouhá řeč.</p></div></div><p>Říkám si umělec v důchodu. Práci ale hledám dál, tvorba je to, co mě drží.</p></div></section>  <section id="sdilet"><div class="wrap"><h2>Pošli web dál</h2><p>Když ti web pomohl, pošli ho dál.</p><p><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fzobasek23.github.io%2Fprehled-meho-zivota%2F" target="_blank" rel="noopener">Sdílet na Facebook</a> · <a href="https://wa.me/?text=https%3A%2F%2Fzobasek23.github.io%2Fprehled-meho-zivota%2F" target="_blank" rel="noopener">Poslat přes WhatsApp</a> · <a href="mailto:?subject=Web%20o%20cest%C4%9B%20zp%C3%A1tky&body=https%3A%2F%2Fzobasek23.github.io%2Fprehled-meho-zivota%2F">Poslat e-mailem</a></p></div></section>
 <section id="pro-zamestnavatele"><div class="wrap"><p class="eyebrow">Práce</p><h2>Pro zaměstnavatele</h2><p>Hledám klidnou práci v Kolíně, převážně vsedě, na kratší úvazek. Učím se Javu a SQL, databáze a tabulky zvládám.</p><p>Kontakt: <a href="mailto:zobasek23@gmail.com">zobasek23@gmail.com</a></p></div></section>
-<section id="dalsi-krok"><div class="wrap"><p class="eyebrow">Aktuálně</p><h2>Můj další krok</h2><p>Teď hlavně odpočinout a nabrat síly. Pak práce a Java dál.</p></div></section>
+<section id="dalsi-krok"><div class="wrap"><p class="eyebrow">Teď</p><h2>Můj další krok</h2><p>Teď hlavně odpočinout a nabrat síly. Pak práce a Java dál.</p></div></section>
 <section id="komentare">
     <div class="sec-head"><span class="sec-num">Vzkaz</span><h2>Komentáře</h2></div>
     <p class="intro">Nech mi slušný vzkaz. Komentář se <b>zobrazí až po mém schválení</b>, aby tu nebyl spam. Adresu ani telefon sem nepiš.</p>
@@ -2219,7 +2219,7 @@ img,svg,video{max-width:100%}
     <p class="sign">Lojdys</p>
     <p><a href="admin.html" aria-label="Administrace databáze" style="color:inherit;text-decoration:none">Kolín</a> · Java a práce.</p>
     <p class="footer-meta">Naposledy aktualizováno <time datetime="2026-12-30">30. 12. 2026</time>.</p>
-    <p class="footer-meta"><b>Soukromí:</b> GoatCounter mi anonymně počítá návštěvy stránky. Počty srdíček u příběhů, schválené komentáře a nejlepší výsledky hry se ukládají v databázi Supabase. U komentáře se ukládá jen jméno nebo přezdívka, text a čas odeslání. U Q&amp;A odpovědi se ukládá jen vybraná otázka, text odpovědi a čas; jméno se nesbírá a odpověď se veřejně ukáže jen anonymně po mém schválení. U výsledku hry se ukládá jen jméno nebo přezdívka, skóre a čas uložení. Kterým příběhům jsi srdíčko dal, si pamatuje jen tvůj prohlížeč v localStorage, aby nešlo dát dvakrát.</p>
+    <p class="footer-meta"><b>Soukromí:</b> GoatCounter mi počítá návštěvy, bez jmen. Počty srdíček u příběhů, schválené komentáře a nejlepší výsledky hry se ukládají v databázi Supabase. U komentáře se ukládá jen jméno nebo přezdívka, text a čas odeslání. U Q&amp;A odpovědi se ukládá jen vybraná otázka, text odpovědi a čas; jméno se nesbírá a odpověď se veřejně ukáže jen anonymně po mém schválení. U výsledku hry se ukládá jen jméno nebo přezdívka, skóre a čas uložení. Kterým příběhům jsi dal srdíčko, si pamatuje jen tvůj prohlížeč, aby nešlo dát dvakrát.</p>
   </div>
 </footer>
 
@@ -2227,7 +2227,7 @@ img,svg,video{max-width:100%}
 (function(){
   'use strict';
 
-  /* ---------- reading progress + nav ---------- */
+  /* proužek nahoře a zvýraznění v menu podle toho, kde právě čteš */
   var bar = document.getElementById('progress');
   var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
   var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
@@ -2246,7 +2246,7 @@ img,svg,video{max-width:100%}
   document.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------- home button: back to the top ---------- */
+  /* tlačítko zpátky nahoru */
   document.getElementById('home-btn').addEventListener('click', function(){
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
@@ -2291,8 +2291,7 @@ img,svg,video{max-width:100%}
       window.localStorage.setItem(
         LIKED_STORAGE_KEY, JSON.stringify(Object.keys(likedStories)));
     } catch (e) {
-      /* Storage unavailable (e.g. private mode): the heart still
-         works for this visit, it just is not remembered. */
+      /* Když prohlížeč nedovolí ukládat, srdíčko funguje aspoň pro tuhle návštěvu. */
     }
   }
   var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>';
@@ -2322,8 +2321,7 @@ img,svg,video{max-width:100%}
       .catch(function(){ return null; });
   }
   function saveLike(story, delta){
-    /* Re-read the current count first so simultaneous hearts from
-       other visitors are not overwritten, then upsert the new total. */
+    /* Nejdřív načtu čerstvý počet, ať nepřepíšu srdíčka od někoho jiného. */
     return fetch(SUPABASE_URL + '/rest/v1/likes?select=count&story_id=eq.' +
         encodeURIComponent(story.id), {
         headers: supabaseHeaders(), cache: 'no-store'
@@ -2416,8 +2414,7 @@ img,svg,video{max-width:100%}
           renderStories(story.id);
         })
         .catch(function(){
-          /* Saving failed: take the heart back so the page never
-             shows a count the database does not have. */
+          /* Když se uložení nepovede, srdíčko zase odeberu. Stránka nemá ukazovat číslo, které v databázi není. */
           story.likes = Math.max(0, storyLikes(story) - delta);
           if (delta > 0) delete likedStories[story.id];
           else likedStories[story.id] = true;
@@ -2479,14 +2476,12 @@ img,svg,video{max-width:100%}
               sourceName: typeof story.sourceName === 'string' ? story.sourceName : '',
               sourceUrl: typeof story.sourceUrl === 'string' ? story.sourceUrl : '',
               addedAt: typeof story.addedAt === 'string' ? story.addedAt : '',
-              /* Database count wins; the JSON value is only a fallback
-                 for stories nobody has hearted yet (or if the database
-                 cannot be reached). */
+              /* Počet z databáze má přednost. Číslo ze souboru je jen záloha, když databáze neodpoví. */
               likes: counts && typeof counts[id] === 'number' ? counts[id] : fallback,
               _order: i
             };
           });
-        /* Forget remembered hearts for stories that no longer exist. */
+        /* Srdíčka u příběhů, které už na webu nejsou, si prohlížeč nemusí pamatovat. */
         var pruned = false;
         Object.keys(likedStories).forEach(function(id){
           var known = storyData.some(function(story){ return story.id === id; });
@@ -2501,8 +2496,7 @@ img,svg,video{max-width:100%}
       });
   }
 
-  /* A heart clicked in another tab of the same browser counts here
-     too, so the same story cannot be hearted twice from two tabs. */
+  /* Srdíčko z jiné záložky platí i tady, aby nešlo dát dvakrát. */
   window.addEventListener('storage', function(event){
     if (event.key !== LIKED_STORAGE_KEY) return;
     likedStories = readLikedStories();
@@ -2520,7 +2514,7 @@ img,svg,video{max-width:100%}
 
   loadStories();
 
-  /* ---------- photo lightbox ---------- */
+  /* zvětšení fotky po kliknutí */
   var galleryButtons = Array.prototype.slice.call(
     document.querySelectorAll('.gallery button'));
   var lightbox = document.getElementById('lightbox');
@@ -3037,9 +3031,9 @@ img,svg,video{max-width:100%}
 'use strict';
 var URL='https://giijkvltxhytqowgymsw.supabase.co';
 var KEY='sb_publishable_MODxn7ydzGo1SzZom6egxg_ZDgp0hlk';
-function headers(x){var h={apikey:KEY,Authorization:'Bearer '+KEY};if(x)for(var k in x)h[k]=x[k];return h}
+function headers(extra){var h={apikey:KEY,Authorization:'Bearer '+KEY};if(extra)for(var k in extra)h[k]=extra[k];return h}
 var started=Date.now();
-/* Q&A: Zbynek asks, visitors answer. Stored in comments table, approved=false, no name. */
+/* Moje otázky pro návštěvníky. Odpověď se uloží bez jména a vidím ji jen já. */
 var form=document.getElementById('qa-form');
 if(form){form.addEventListener('submit',function(e){e.preventDefault();
  var q=document.getElementById('qa-question').value;
@@ -3076,7 +3070,7 @@ function loadQa(){
  .catch(function(){document.getElementById('qa-empty').textContent='Odpovědi se teď nepodařilo načíst.'});
 }
 loadQa();
-/* Poll via likes table */
+/* anketa: co mám napsat příště */
 var pollBtns=document.querySelectorAll('[data-poll]');
 function pollLoad(){fetch(URL+'/rest/v1/likes?select=story_id,count&story_id=like.poll-next-*',{headers:headers(),cache:'no-store'})
  .then(function(r){return r.ok?r.json():[]}).then(function(rows){var c={};
@@ -3099,7 +3093,7 @@ pollBtns.forEach(function(b){b.addEventListener('click',function(){
  .catch(function(){st.textContent='Hlas se nepodařilo uložit.';b.disabled=false;});
 });});
 pollLoad();
-/* Quiz */
+/* kvíz Poznej mě */
 var quiz=[{q:'Kde teď bydlím?',o:['V Písku','V Kolíně','V Praze'],a:1},
 {q:'Od kolika let stavím weby?',o:['Od patnácti','Od dvanácti','Od dvaceti'],a:1},
 {q:'Komu fandím?',o:['Spartě Praha','Slavii','Plzni'],a:0},
@@ -3124,41 +3118,41 @@ quiz.forEach(function(item,qi){var p=document.createElement('p');p.className='qu
 (function(){
   var slider=document.getElementById('heroSlider'); if(!slider) return;
   var wrap=slider.querySelector('.hero-slides');
-  var wanted=['Na koni — léto, klid a stromy kolem.','Kytara v Peer klubu v léčebně. Hudba mě drží.','Černobílý portrét v kapuci · 1. 4. 2024','Anglie · 16. 9. 2018'];
-  wanted.forEach(function(cap){
-    var btn=document.querySelector('#fotky [data-caption="'+cap.replace(/"/g,'')+'"]');
+  var popisky=['Na koni — léto, klid a stromy kolem.','Kytara v Peer klubu v léčebně. Hudba mě drží.','Černobílý portrét v kapuci · 1. 4. 2024','Anglie · 16. 9. 2018'];
+  popisky.forEach(function(popisek){
+    var btn=document.querySelector('#fotky [data-caption="'+popisek.replace(/"/g,'')+'"]');
     if(!btn) return; var src=btn.querySelector('img'); if(!src) return;
     var slide=document.createElement('div'); slide.className='hero-slide';
     var img=document.createElement('img'); img.src=src.src; img.alt=src.alt; img.loading='lazy'; img.decoding='async';
-    var p=document.createElement('p'); p.className='hero-caption'; p.textContent=cap;
+    var p=document.createElement('p'); p.className='hero-caption'; p.textContent=popisek;
     slide.appendChild(img); slide.appendChild(p); wrap.appendChild(slide);
   });
   var slides=Array.prototype.slice.call(wrap.children);
-  var dotsBox=slider.querySelector('.hero-dots'); var idx=0, timer=null;
+  var dotsBox=slider.querySelector('.hero-dots'); var aktualni=0, timer=null;
   slides.forEach(function(_,i){
     var d=document.createElement('button'); d.type='button'; d.className='hero-dot'+(i===0?' active':'');
     d.setAttribute('aria-label','Fotka '+(i+1)+' z '+slides.length);
     d.addEventListener('click',function(){show(i);restart();}); dotsBox.appendChild(d);
   });
   var dots=Array.prototype.slice.call(dotsBox.children);
-  function show(i){ idx=(i+slides.length)%slides.length;
-    slides.forEach(function(sl,j){sl.classList.toggle('active',j===idx);});
-    dots.forEach(function(d,j){d.classList.toggle('active',j===idx);});
+  function show(i){ aktualni=(i+slides.length)%slides.length;
+    slides.forEach(function(sl,j){sl.classList.toggle('active',j===aktualni);});
+    dots.forEach(function(d,j){d.classList.toggle('active',j===aktualni);});
   }
-  function next(){show(idx+1);}
+  function next(){show(aktualni+1);}
   function start(){ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     timer=setInterval(next,6000); }
   function stop(){ if(timer){clearInterval(timer);timer=null;} }
   function restart(){stop();start();}
-  slider.querySelector('.hero-slider-prev').addEventListener('click',function(){show(idx-1);restart();});
-  slider.querySelector('.hero-slider-next').addEventListener('click',function(){show(idx+1);restart();});
+  slider.querySelector('.hero-slider-prev').addEventListener('click',function(){show(aktualni-1);restart();});
+  slider.querySelector('.hero-slider-next').addEventListener('click',function(){show(aktualni+1);restart();});
   slider.addEventListener('mouseenter',stop); slider.addEventListener('mouseleave',start);
   slider.addEventListener('focusin',stop); slider.addEventListener('focusout',start);
-  var tx=null;
-  slider.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;stop();},{passive:true});
-  slider.addEventListener('touchend',function(e){ if(tx===null)return;
-    var dx=e.changedTouches[0].clientX-tx; tx=null;
-    if(Math.abs(dx)>40) show(idx+(dx<0?1:-1)); start(); },{passive:true});
+  var zacatekDoteku=null;
+  slider.addEventListener('touchstart',function(e){zacatekDoteku=e.touches[0].clientX;stop();},{passive:true});
+  slider.addEventListener('touchend',function(e){ if(zacatekDoteku===null)return;
+    var dx=e.changedTouches[0].clientX-zacatekDoteku; zacatekDoteku=null;
+    if(Math.abs(dx)>40) show(aktualni+(dx<0?1:-1)); start(); },{passive:true});
   start();
 })();
 </script>
