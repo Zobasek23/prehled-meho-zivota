@@ -9,40 +9,6 @@
 <meta name="google-site-verification" content="XuGIOKVWv2Sh7mIuwF0NSa9Lq4dv9uknT6FD3VM1MgY" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="article:modified_time" content="2026-12-31T00:05:00+01:00">
-<meta name="keywords" content="Zbyněk Lojda, Zobasek, Kolín, Písek, abstinence, zotavení, život bez alkoholu, bezdomovectví, chráněné bydlení, duševní zdraví, pomoc, příběhy ostatních, deník, umělec v důchodu, weby od dvanácti, Java, Minecraft pluginy, SQL, hledání práce, vaření, Sparta Praha, rap, Samey, Yzomandias, Q&A, kvíz Poznej mě, hrozí mi ztráta bydlení, dluh na nájmu, bez domova pomoc, azylový dům, noclehárna, mimořádná okamžitá pomoc, superdávka bydlení">
-<meta property="article:tag" content="Zbyněk Lojda">
-<meta property="article:tag" content="Zobasek">
-<meta property="article:tag" content="Kolín">
-<meta property="article:tag" content="Písek">
-<meta property="article:tag" content="abstinence">
-<meta property="article:tag" content="zotavení">
-<meta property="article:tag" content="život bez alkoholu">
-<meta property="article:tag" content="bezdomovectví">
-<meta property="article:tag" content="chráněné bydlení">
-<meta property="article:tag" content="duševní zdraví">
-<meta property="article:tag" content="pomoc">
-<meta property="article:tag" content="příběhy ostatních">
-<meta property="article:tag" content="deník">
-<meta property="article:tag" content="umělec v důchodu">
-<meta property="article:tag" content="weby od dvanácti">
-<meta property="article:tag" content="Java">
-<meta property="article:tag" content="Minecraft pluginy">
-<meta property="article:tag" content="SQL">
-<meta property="article:tag" content="hledání práce">
-<meta property="article:tag" content="vaření">
-<meta property="article:tag" content="Sparta Praha">
-<meta property="article:tag" content="rap">
-<meta property="article:tag" content="Samey">
-<meta property="article:tag" content="Yzomandias">
-<meta property="article:tag" content="Q&A">
-<meta property="article:tag" content="kvíz Poznej mě">
-<meta property="article:tag" content="hrozí mi ztráta bydlení">
-<meta property="article:tag" content="dluh na nájmu">
-<meta property="article:tag" content="bez domova pomoc">
-<meta property="article:tag" content="azylový dům">
-<meta property="article:tag" content="noclehárna">
-<meta property="article:tag" content="mimořádná okamžitá pomoc">
-<meta property="article:tag" content="superdávka bydlení">
 <meta name="author" content="Zbyněk Lojda">
 <link rel="canonical" href="https://zobasek23.github.io/prehled-meho-zivota/">
 <meta property="og:type" content="website">
@@ -490,7 +456,7 @@
     .route-label{font-size:.76rem;padding:4px 10px}
   }
 
-  /* starší vzhled úvodu, nechávám kvůli pár detailům */
+  /* úvod – efekty */
   nav.toc{background:linear-gradient(90deg,rgba(24,10,62,.94),rgba(37,32,112,.94) 55%,rgba(13,55,110,.94));box-shadow:0 10px 30px rgba(20,10,60,.22)}
   nav.toc a{color:#f2efff}
   nav.toc a:hover,nav.toc a.active{color:#d8b4fe;box-shadow:inset 0 -3px 0 #a78bfa}
@@ -628,8 +594,8 @@
   .hero-contact{display:block;width:fit-content;margin:14px auto 0;padding:11px 20px;border-radius:999px;background:#fff;color:#241166;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(23,58,143,.20)}
 
   .guide-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important;gap:18px!important}.guide-card{padding:26px!important;min-height:190px}.guide-card h3{font-size:1.45rem!important;line-height:1.2}.guide-card p{font-size:1.05rem}
-<style>@media print{@page{margin:18mm}body{background:#fff!important;color:#111!important}#krizovy-plan{font-family:Arial,sans-serif}#krizovy-plan h2{font-size:26px;margin-bottom:6px}#krizovy-plan .eyebrow{display:none}#crisis-form label{font-size:14px;margin:16px 0 4px}#crisis-form textarea{border:1px solid #999;border-radius:8px;min-height:54px;background:#fff;color:#111}#cp-print{display:none!important}}
-  /* Slider fotek v úvodu */
+@media print{@page{margin:18mm}body{background:#fff!important;color:#111!important}#krizovy-plan{font-family:Arial,sans-serif}#krizovy-plan h2{font-size:26px;margin-bottom:6px}#krizovy-plan .eyebrow{display:none}#crisis-form label{font-size:14px;margin:16px 0 4px}#crisis-form textarea{border:1px solid #999;border-radius:8px;min-height:54px;background:#fff;color:#111}#cp-print{display:none!important}}
+  /* slider fotek v úvodu */
   .hero-slider{position:relative;z-index:2}
   .hero-slides{position:relative}
   .hero-slide{display:none}
@@ -645,11 +611,7 @@
   .hero-dot.active{background:#b93730;border-color:#ff9a8c}
   @media (prefers-reduced-motion: reduce){.hero-slide.active{animation:none}}
 
-</style>
-</style>
-
-<style>
-  /* klidná červená s černou, hlavně ať se to dobře čte */
+  /* tmavý vzhled */
   :root{
     --bg:#121214; --surface:#1c1c1f; --ink:#f4f1ea; --muted:#cbc6bc;
     --line:#333338; --blue:#f4f1ea; --blue2:#ff8a7a; --pink:#d6453d;
@@ -835,7 +797,52 @@
     #home-btn{right:14px;padding:11px 17px}
   }
 
+/* na mobilu */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%}
+@media (max-width:700px){
+  .wrap{padding-left:16px;padding-right:16px}
+  input,select,textarea{font-size:16px;min-height:48px}
+  button,.btn,.like-btn,.poll-options button,.quiz-opt,.qa-box button,.comment-submit{min-height:48px}
+  .hero-cta .btn{min-height:52px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .gallery figcaption{font-size:.9rem;line-height:1.45}
+  .hero-photo{padding-left:0;padding-right:0}
+  .hero-dots button{min-width:44px;min-height:44px}
+  .lightbox-bar button{min-width:48px;min-height:48px}
+  .lightbox img{max-height:72vh;object-fit:contain}
+  table{display:block;max-width:100%;overflow-x:auto}
+  pre{max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+  .guide-card{min-height:0}
+  section{scroll-margin-top:72px}
+}
+@media (max-width:380px){
+  .gallery{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .hero h1{font-size:2.25rem}
+}
+
+#crisis-form label{display:block;margin:14px 0;font-weight:700}#crisis-form textarea{display:block;width:100%;margin-top:6px;padding:12px;border-radius:14px;border:1px solid #cbd5e1;font:inherit}#cp-print{padding:13px 22px;border:0;border-radius:999px;background:#241166;color:#fff;font-weight:800;cursor:pointer}@media print{body:not(.print-cv) *{visibility:hidden}body:not(.print-cv) #krizovy-plan,body:not(.print-cv) #krizovy-plan *{visibility:visible}#krizovy-plan{position:absolute;inset:0}#cp-print{display:none}}
+
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media(max-width:760px){.qa-grid{grid-template-columns:1fr}}
+.qa-box{background:#1c1c1f;border:1px solid #3a2a2a;border-radius:18px;padding:20px}
+.qa-box label{display:block;font-weight:800;margin:14px 0 7px}
+.qa-box select,.qa-box textarea{width:100%;box-sizing:border-box;padding:13px;border-radius:13px;border:1px solid #57403f;background:#121214;color:#f5f0e8;font:inherit}
+.qa-box button{margin-top:14px}
+.qa-status{color:#d8d2c8;min-height:1.4em}
+.poll-options{display:grid;gap:9px}
+.poll-options button,.quiz-opt{text-align:left;padding:12px 14px;border-radius:13px;border:1px solid #57403f;background:#121214;color:#f5f0e8;font:inherit;cursor:pointer}
+.poll-options button:hover,.quiz-opt:hover{border-color:#ff9a8c}
+.poll-options button[disabled]{opacity:.65;cursor:default}
+.quiz-q{font-weight:800;margin:16px 0 8px}
+.quiz-opts{display:grid;gap:8px}
+.qa-item{background:#1c1c1f;border:1px solid #3a2a2a;border-radius:16px;padding:16px;margin:12px 0}
+.qa-item .q{color:#ff9a8c;font-weight:800}
+.hero .facts{margin-top:22px}
 </style>
+
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1182,33 +1189,6 @@
  ]
 }
 </script>
-<style>
-/* na mobilu */
-html,body{overflow-x:clip}
-img,svg,video{max-width:100%}
-@media (max-width:700px){
-  .wrap{padding-left:16px;padding-right:16px}
-  input,select,textarea{font-size:16px;min-height:48px}
-  button,.btn,.like-btn,.poll-options button,.quiz-opt,.qa-box button,.comment-submit{min-height:48px}
-  .hero-cta .btn{min-height:52px}
-  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .gallery figcaption{font-size:.9rem;line-height:1.45}
-  .hero-photo{padding-left:0;padding-right:0}
-  .hero-dots button{min-width:44px;min-height:44px}
-  .lightbox-bar button{min-width:48px;min-height:48px}
-  .lightbox img{max-height:72vh;object-fit:contain}
-  table{display:block;max-width:100%;overflow-x:auto}
-  pre{max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
-  .guide-card{min-height:0}
-  section{scroll-margin-top:72px}
-}
-@media (max-width:380px){
-  .gallery{grid-template-columns:1fr}
-  .facts{grid-template-columns:1fr}
-  .hero h1{font-size:2.25rem}
-}
-</style>
 </head>
 <body>
 
@@ -2126,7 +2106,6 @@ img,svg,video{max-width:100%}
 <p><button type="button" id="cp-print">Vytisknout / uložit jako PDF</button></p>
 <p>Linka první psychické pomoci: <b>116 123</b> nonstop zdarma. Národní linka pro odvykání: <b>800 350 000</b> ve všední dny 10–18. V bezprostředním nebezpečí volej <b>112</b>.</p>
 </div></div></section>
-<style>#crisis-form label{display:block;margin:14px 0;font-weight:700}#crisis-form textarea{display:block;width:100%;margin-top:6px;padding:12px;border-radius:14px;border:1px solid #cbd5e1;font:inherit}#cp-print{padding:13px 22px;border:0;border-radius:999px;background:#241166;color:#fff;font-weight:800;cursor:pointer}@media print{body:not(.print-cv) *{visibility:hidden}body:not(.print-cv) #krizovy-plan,body:not(.print-cv) #krizovy-plan *{visibility:visible}#krizovy-plan{position:absolute;inset:0}#cp-print{display:none}}</style>
 <script>document.getElementById('cp-print').addEventListener('click',function(){window.print();});</script>
 <section id="myty"><div class="wrap"><p class="eyebrow">Osvěta</p><h2>Mýty a fakta o abstinenci</h2>
 <p><b>Mýtus:</b> Abstinence je jen o vůli.<br><b>Fakt:</b> Vůle pomáhá, ale rozhoduje i prostředí, režim a jestli má člověk kam jít.</p>
@@ -3031,24 +3010,6 @@ img,svg,video{max-width:100%}
 })();
 </script>
 
-<style>
-.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
-@media(max-width:760px){.qa-grid{grid-template-columns:1fr}}
-.qa-box{background:#1c1c1f;border:1px solid #3a2a2a;border-radius:18px;padding:20px}
-.qa-box label{display:block;font-weight:800;margin:14px 0 7px}
-.qa-box select,.qa-box textarea{width:100%;box-sizing:border-box;padding:13px;border-radius:13px;border:1px solid #57403f;background:#121214;color:#f5f0e8;font:inherit}
-.qa-box button{margin-top:14px}
-.qa-status{color:#d8d2c8;min-height:1.4em}
-.poll-options{display:grid;gap:9px}
-.poll-options button,.quiz-opt{text-align:left;padding:12px 14px;border-radius:13px;border:1px solid #57403f;background:#121214;color:#f5f0e8;font:inherit;cursor:pointer}
-.poll-options button:hover,.quiz-opt:hover{border-color:#ff9a8c}
-.poll-options button[disabled]{opacity:.65;cursor:default}
-.quiz-q{font-weight:800;margin:16px 0 8px}
-.quiz-opts{display:grid;gap:8px}
-.qa-item{background:#1c1c1f;border:1px solid #3a2a2a;border-radius:16px;padding:16px;margin:12px 0}
-.qa-item .q{color:#ff9a8c;font-weight:800}
-.hero .facts{margin-top:22px}
-</style>
 
 <script>
 (function(){
