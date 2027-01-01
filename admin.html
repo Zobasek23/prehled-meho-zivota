@@ -40,7 +40,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 <div class="card"><h2>Cíle na měsíc</h2><p class="small">Napiš svoje cíle na měsíc, jeden cíl na řádek. Po uložení se ukážou na webu v sekci <a href="./#leden-2027">Moje cíle na leden 2027</a>. Když pole vyprázdníš a uložíš, na webu zůstane původní text.</p>
 <form id="goalsForm">
 <label for="monthGoals">Cíle</label><textarea id="monthGoals" maxlength="2000" placeholder="Jeden cíl na řádek"></textarea>
-<p><button class="good" id="goalsSubmit">Uložit cíle</button> <a href="./#leden-2027">Otevřít cíle na webu →</a></p></form></div>
+<p><button class="good" id="goalsSubmit" type="submit">Uložit cíle</button> <a href="./#leden-2027">Otevřít cíle na webu →</a></p></form><div id="goalsStatus" class="status" role="status" aria-live="polite"></div></div>
 <div class="card"><h2>Příspěvky</h2><p class="small">Příspěvky do sekce Příspěvky na webu. U AI příspěvku se na webu jasně ukáže „Napsala AI“.</p>
 <form id="postForm">
 <label for="postTitle">Nadpis</label><input id="postTitle" maxlength="120" required>
@@ -190,20 +190,26 @@ function renderTextBlocks(){var box=$('textBlocks');if(!box)return;box.textConte
   var p=document.createElement('p');var btn=document.createElement('button');btn.className='good';btn.textContent='Uložit';
   btn.onclick=function(){saveBlock(b,ta,btn)};
   p.appendChild(btn);box.append(lab,ta,p)});}
-async function saveBlock(b,ta,btn){var text=ta.value.trim(),row=blockRow(b.k);btn.disabled=true;status('Ukládám text…');
+function blockStatus(b,t,k){if(b&&b.k==='cile'){var el=$('goalsStatus');if(el){el.textContent=t||'';el.className='status '+(k||'');if(el.scrollIntoView)el.scrollIntoView({block:'nearest'})}}status(t,k)}
+async function saveBlock(b,ta,btn){var text=ta.value.trim(),row=blockRow(b.k),label=btn.textContent;btn.disabled=true;btn.textContent='Ukládám…';blockStatus(b,b.k==='cile'?'Ukládám cíle…':'Ukládám text…');
  try{
   if(!text){
    if(row){var del=await api('/rest/v1/comments?id=eq.'+encodeURIComponent(row.id),{method:'DELETE',headers:{Prefer:'return=representation'}});
     if(!del||!del.length)throw new Error('databáze smazání nepotvrdila');
     comments=comments.filter(function(x){return x.id!==row.id});}
-   renderAll();status('Text je prázdný, na webu se ukazuje původní.','ok');return;}
+   renderAll();blockStatus(b,b.k==='cile'?'Cíle jsou prázdné, na webu se ukazuje původní text.':'Text je prázdný, na webu se ukazuje původní.','ok');return;}
   var rows;
   if(row){rows=await api('/rest/v1/comments?id=eq.'+encodeURIComponent(row.id),{method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({message:text,approved:true})});
    if(!rows||!rows.length)throw new Error('databáze změnu nepotvrdila');row.message=rows[0].message;row.approved=true;}
-  else{rows=await api('/rest/v1/comments',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({name:'Blok: '+b.k,message:text,approved:true})});
+  else{
+   try{rows=await api('/rest/v1/comments',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({name:'Blok: '+b.k,message:text,approved:true})})}
+   catch(e1){rows=await api('/rest/v1/comments',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({name:'Blok: '+b.k,message:text,approved:false})});
+    if(rows&&rows.length){var up=await api('/rest/v1/comments?id=eq.'+encodeURIComponent(rows[0].id),{method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({approved:true})});
+     if(up&&up.length)rows=up;else throw new Error('uložilo se, ale nepodařilo se zveřejnit')}}
    if(!rows||!rows.length)throw new Error('databáze uložení nepotvrdila');comments.unshift(rows[0]);}
-  renderAll();status('Uloženo. Na webu se nový text ukáže po obnovení stránky.','ok')}
- catch(e){btn.disabled=false;status('Nepodařilo se uložit: '+e.message,'error')}}
+  renderAll();blockStatus(b,b.k==='cile'?'Cíle jsou uložené. Na webu se ukážou po obnovení stránky v sekci Moje cíle na leden 2027.':'Uloženo. Na webu se nový text ukáže po obnovení stránky.','ok')}
+ catch(e){blockStatus(b,'Nepodařilo se uložit: '+e.message,'error')}
+ finally{btn.disabled=false;btn.textContent=label}}
 /* cíle na měsíc, ukládají se stejně jako ostatní bloky */
 function renderMonthGoals(){var ta=$('monthGoals');if(!ta||document.activeElement===ta)return;var row=blockRow('cile');ta.value=row?String(row.message||''):''}
 async function saveMonthGoals(ev){ev.preventDefault();await saveBlock({k:'cile'},$('monthGoals'),$('goalsSubmit'))}
