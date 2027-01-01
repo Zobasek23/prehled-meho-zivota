@@ -6,7 +6,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at top right,#173f63,var(--bg) 55%);color:var(--text);min-height:100vh}
 main{width:min(1080px,calc(100% - 32px));margin:auto;padding:34px 0 70px}a{color:#8fd0ff}h1{font-size:clamp(2rem,6vw,3.5rem);margin:.2em 0}.lead,.small{color:var(--muted);line-height:1.55}
 .card{background:rgba(13,39,66,.94);border:1px solid var(--line);border-radius:22px;padding:22px;margin:20px 0;box-shadow:0 18px 50px rgba(0,0,0,.25)}
-label{display:block;font-weight:700;margin:15px 0 7px}input,textarea{width:100%;padding:14px;border-radius:13px;border:1px solid var(--line);background:#fff;color:#10233a;font:inherit}
+label{display:block;font-weight:700;margin:15px 0 7px}input,textarea,select{width:100%;padding:14px;border-radius:13px;border:1px solid var(--line);background:#fff;color:#10233a;font:inherit}
 textarea{min-height:110px;resize:vertical;line-height:1.5}button{border:0;border-radius:999px;padding:11px 17px;font:inherit;font-weight:800;cursor:pointer;background:var(--pink);color:#fff}button.secondary{background:#244763}button.good{background:var(--green);color:#062b12}button.danger{background:transparent;color:#ffb3ae;border:1px solid #8b3a38}button:disabled{opacity:.55;cursor:wait}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.spacer{flex:1}.hidden{display:none!important}.status{margin-top:15px;color:var(--muted);line-height:1.5}.error{color:#ffb3ae}.ok{color:#9bf0ae}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:13px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:17px;padding:17px}.stat b{display:block;font-size:2rem}.stat span{color:var(--muted)}
@@ -37,6 +37,15 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 <div class="stat"><b id="statScores">–</b><span>výsledků hry</span></div>
 </div></div>
 
+<div class="card"><h2>Příspěvky</h2><p class="small">Příspěvky do sekce Příspěvky na webu. U AI příspěvku se na webu jasně ukáže „Napsala AI“.</p>
+<form id="postForm">
+<label for="postTitle">Nadpis</label><input id="postTitle" maxlength="120" required>
+<label for="postAuthor">Autor</label><input id="postAuthor" maxlength="60" value="Zbyněk" required>
+<label for="postType">Typ autora</label><select id="postType"><option value="zbynek">Zbyněk</option><option value="host">Host</option><option value="ai">AI</option></select>
+<label for="postText">Text</label><textarea id="postText" maxlength="8000" required></textarea>
+<label><input id="postApproved" type="checkbox" checked style="width:auto"> Hned zveřejnit</label>
+<p><button class="good" id="postSubmit">Přidat příspěvek</button></p></form>
+<div id="blogPosts"></div></div>
 <div class="card"><h2>Texty na webu</h2><p class="small">Tady si přepíšeš hlavní texty bez zásahu do kódu. Uložíš a na webu se hned ukážou. Když políčko vyprázdníš a uložíš, vrátí se původní text.</p><div id="textBlocks"></div></div>
 <div class="card"><h2>Příběhy návštěvníků</h2><p class="small">Příběhy poslané přes web. Veřejně se ukážou až po tvém schválení, mezi Příběhy ostatních.</p><div id="visitorStories"></div></div>
 <div class="card"><h2>Klidník — zpětná vazba</h2><p class="small">Odpovědi z Klidníku. Vidíš je jen ty, veřejně se neukazují.</p><div id="klidnikFeedback"></div></div>
@@ -105,15 +114,47 @@ async function loadAll(){status('Načítám databázi…');var errors=[];
 }
 /* vykreslení stránky po načtení */
 function renderAll(){
- $('statPending').textContent=comments.filter(function(c){return !c.approved&&String(c.name||'').indexOf('Blok: ')!==0&&c.name!=='Q&A odpověď'&&c.name!=='Klidník zpětná vazba'&&String(c.name||'').indexOf('Příběh: ')!==0}).length;
- $('statApproved').textContent=comments.filter(function(c){return c.approved&&String(c.name||'').indexOf('Blok: ')!==0}).length;
+ $('statPending').textContent=comments.filter(function(c){return !c.approved&&String(c.name||'').indexOf('Blok: ')!==0&&c.name!=='Q&A odpověď'&&c.name!=='Klidník zpětná vazba'&&String(c.name||'').indexOf('Příběh: ')!==0&&String(c.name||'').indexOf('Blog: ')!==0}).length;
+ $('statApproved').textContent=comments.filter(function(c){return c.approved&&String(c.name||'').indexOf('Blok: ')!==0&&String(c.name||'').indexOf('Blog: ')!==0}).length;
  $('statHearts').textContent=likes.reduce(function(s,x){return s+(+x.count||0)},0);
 $('statStories').textContent=stories.length;
  $('statScores').textContent=gameScores.length;
- renderTextBlocks();renderVisitorStories();renderFeedback();renderQa();renderComments();renderLikes();renderGameScores();renderRaw();
+ renderBlogPosts();renderTextBlocks();renderVisitorStories();renderFeedback();renderQa();renderComments();renderLikes();renderGameScores();renderRaw();
 }
 
 
+
+/* příspěvky do sekce Příspěvky, stejná tabulka jako komentáře */
+function parsePost(c){try{var d=JSON.parse(String(c.message||'').replace(/^\[BLOG\]\n/,''));return{title:String(c.name||'').replace(/^Blog: /,''),author:String(d.author||'Zbyněk'),type:String(d.type||'zbynek'),text:String(d.text||'')}}catch(e){return{title:String(c.name||'').replace(/^Blog: /,''),author:'Zbyněk',type:'zbynek',text:String(c.message||'')}}}
+function postLabel(t){return t==='ai'?'Napsala AI':t==='host'?'Host':'Zbyněk'}
+function renderBlogPosts(){var box=$('blogPosts');if(!box)return;box.textContent='';
+ var list=comments.filter(function(c){return String(c.name||'').indexOf('Blog: ')===0});
+ if(!list.length){box.innerHTML='<div class="empty">Zatím žádný příspěvek.</div>';return}
+ list.forEach(function(c){var post=parsePost(c);var card=document.createElement('article');card.className='comment';
+  var badge=document.createElement('span');badge.className='badge'+(c.approved?' approved':'');
+  badge.textContent=(c.approved?'Zveřejněný':'Skrytý')+' · '+postLabel(post.type);
+  var h=document.createElement('h3');h.textContent=post.title;
+  var meta=document.createElement('div');meta.className='meta';
+  meta.textContent=post.author+' · '+new Date(c.created_at).toLocaleString('cs-CZ');
+  var msg=document.createElement('p');msg.className='message';msg.textContent=post.text;
+  var row=document.createElement('div');row.className='row';
+  var toggle=document.createElement('button');toggle.className=c.approved?'secondary':'good';
+  toggle.textContent=c.approved?'Skrýt z webu':'Schválit a zveřejnit';
+  toggle.onclick=function(){update(c,!c.approved,toggle)};
+  var del=document.createElement('button');del.className='danger';del.textContent='Smazat';
+  del.onclick=function(){remove(c,del)};
+  row.append(toggle,del);card.append(badge,h,meta,msg,row);box.appendChild(card)});}
+async function addPost(ev){ev.preventDefault();var btn=$('postSubmit');
+ var title=$('postTitle').value.trim(),author=$('postAuthor').value.trim(),type=$('postType').value,text=$('postText').value.trim();
+ if(!title||!author||!text){status('Vyplň nadpis, autora i text.','error');return}
+ btn.disabled=true;status('Ukládám příspěvek…');
+ try{var rows=await api('/rest/v1/comments',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},
+  body:JSON.stringify({name:'Blog: '+title,message:'[BLOG]\n'+JSON.stringify({author:author,type:type,text:text}),approved:$('postApproved').checked})});
+  if(!rows||!rows.length)throw new Error('databáze uložení nepotvrdila');
+  comments.unshift(rows[0]);$('postTitle').value='';$('postText').value='';
+  renderAll();status('Příspěvek je uložený.','ok')}
+ catch(e){status('Nepodařilo se uložit příspěvek: '+e.message,'error')}
+ finally{btn.disabled=false}}
 /* texty na webu, ukládají se do stejné tabulky jako komentáře */
 var BLOKY=[
  {k:'uvod',t:'Úvodní odstavec',d:'Weby stavím už od dvanácti. Loni Vánoce ve stanu, letos vlastní pokoj v Kolíně. Učím se Javu, hledám práci a píšu svůj příběh. Facebook nestačí, tak je to tady.'},
@@ -196,7 +237,7 @@ function renderQa(){var box=$('qaAnswers');if(!box)return;box.textContent='';
   row.append(toggle,del);card.append(badge,meta,msg,row);box.appendChild(card)});}
 /* komentáře pod webem */
 function renderComments(){document.querySelectorAll('[data-filter]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.filter===filter))});
- var list=comments.filter(function(c){return String(c.name||'').indexOf('Blok: ')!==0&&c.name!=='Q&A odpověď'&&c.name!=='Klidník zpětná vazba'&&String(c.name||'').indexOf('Příběh: ')!==0&&(filter==='all'||(filter==='pending'?!c.approved:c.approved))}),box=$('comments');box.textContent='';
+ var list=comments.filter(function(c){return String(c.name||'').indexOf('Blok: ')!==0&&c.name!=='Q&A odpověď'&&c.name!=='Klidník zpětná vazba'&&String(c.name||'').indexOf('Příběh: ')!==0&&String(c.name||'').indexOf('Blog: ')!==0&&(filter==='all'||(filter==='pending'?!c.approved:c.approved))}),box=$('comments');box.textContent='';
  if(!list.length){box.innerHTML='<div class="empty">Tady zatím nic není.</div>';return}
  list.forEach(function(c){var card=document.createElement('article');card.className='comment';
  var badge=document.createElement('span');badge.className='badge'+(c.approved?' approved':'');badge.textContent=c.approved?'Schválený':'Čeká na schválení';
@@ -257,6 +298,7 @@ $('loginForm').addEventListener('submit',async function(ev){ev.preventDefault();
  catch(e){$('loginStatus').textContent='Přihlášení se nepodařilo: '+e.message;$('loginStatus').className='status error'}finally{btn.disabled=false}});
 $('logout').onclick=async function(){try{await api('/auth/v1/logout',{method:'POST'})}catch(e){}clearSession();location.reload()};
 $('refresh').onclick=loadAll;
+$('postForm').addEventListener('submit',addPost);
 document.querySelectorAll('[data-filter]').forEach(function(b){b.onclick=function(){filter=b.dataset.filter;renderComments()}});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&token)ensureFresh().catch(function(){})});
 window.addEventListener('online',function(){if(token)ensureFresh().catch(function(){})});

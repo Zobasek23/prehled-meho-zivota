@@ -829,3 +829,12 @@ nav.toc{border-bottom:1px solid rgba(214,69,61,.45);box-shadow:0 8px 26px rgba(0
 .story-consent{display:flex;gap:10px;align-items:flex-start;font-weight:600}
 .story-consent input{width:auto;margin-top:4px}
 .visitor-story p{white-space:pre-wrap}
+
+/* blog */
+.blog-list{display:grid;gap:8px}
+.blog-post{border-top:2px solid var(--line);padding:24px 2px 26px}
+.blog-post h3{font-size:1.55rem;margin:8px 0}
+.blog-meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--muted)}
+.blog-badge{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:.86rem;font-weight:800}
+.blog-badge.ai{border-color:#d6453d;color:#ff9a8c}
+.blog-text{color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
