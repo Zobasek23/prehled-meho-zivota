@@ -2,6 +2,36 @@
   "note": "Příběhy ostatních. Nové příběhy přidávej na začátek seznamu stories. Na stránce se ukáže nejnovějších 6, starší se samy přesunou do rozbalovacího Archivu příběhů. Z archivu se nikdy nic nemaže. Srdíčka se ukládají do databáze Supabase (tabulka likes) a příběhy se řadí od nejvíc likovaných; pole likes tady je jen záloha, když databáze neodpovídá.",
   "stories": [
     {
+      "addedAt": "2027-01-01",
+      "id": "jiri-pluskal",
+      "likes": 0,
+      "name": "Jiří Pluskal",
+      "sourceName": "Sober Heroes",
+      "sourceUrl": "https://podcasts.apple.com/ch/podcast/81-ve-4-letech-p%C5%99i%C5%A1el-o-m%C3%A1mu-dnes-kone%C4%8Dn%C4%9B-%C5%BEije-norm%C3%A1ln%C3%AD/id1716616354?i=1000806038505",
+      "summary": "Ve čtyřech letech přišel o maminku, prošel pěstounskou péčí a dětským domovem a v osmnácti skončil na ulici. Závislost na pervitinu ho dovedla až k toxické psychóze, po které se rozhodl s drogou skončit. Dnes je čtrnáct let bez pervitinu, otevřeně mluví o posttraumatické stresové poruše a svůj příběh zpracovává do knihy i dokumentu, aby ukázal, že normální život je možný i po hodně těžkém startu.",
+      "tag": "Česko · abstinence · život na ulici · duševní zdraví"
+    },
+    {
+      "addedAt": "2027-01-01",
+      "id": "martin-cesta-ze-tmy",
+      "likes": 0,
+      "name": "Martin",
+      "sourceName": "Cesta ze tmy",
+      "sourceUrl": "https://cesta-ze-tmy.cz/",
+      "summary": "Drogy, alkohol a automaty ho provázely asi pětadvacet let. Přišel o zázemí, zažil ulici a prošel devíti léčbami, než se mu podařilo udržet abstinenci. Dnes je pět let čistý, absolvoval kurz peer konzultanta a chce pomáhat lidem, kteří jsou tam, kde byl kdysi on. Neříká, že má všechno vyřešené — jen že už život nechce prožívat v útěku.",
+      "tag": "Česko · abstinence · peer podpora · nový začátek"
+    },
+    {
+      "addedAt": "2027-01-01",
+      "id": "ben-rethink",
+      "likes": 0,
+      "name": "Ben",
+      "sourceName": "Rethink Mental Illness",
+      "sourceUrl": "https://www.rethink.org/news-and-stories/blogs/2025/01/the-staff-here-are-brilliant-ben-s-story/",
+      "summary": "Po opakovaných hospitalizacích a letech, kdy sotva vycházel z domu, se přestěhoval do podporovaného bydlení, kde má vlastní malý byt a pracovníky na dosah. Klíčový pracovník mu pomáhá zvládat úzkost, chodit ven a držet si režim; Ben navíc dobrovolničí v charitativním obchodě. Po dvou letech se cítí natolik samostatný, že se chystá přestěhovat do běžného bydlení — den po dni, bez velkých plánů.",
+      "tag": "podporované bydlení · duševní zdraví · samostatnost"
+    },
+    {
       "addedAt": "2026-12-31",
       "id": "jiri-plzen",
       "likes": 0,
