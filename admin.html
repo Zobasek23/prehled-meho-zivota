@@ -6,8 +6,8 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at top right,#173f63,var(--bg) 55%);color:var(--text);min-height:100vh}
 main{width:min(1080px,calc(100% - 32px));margin:auto;padding:34px 0 70px}a{color:#8fd0ff}h1{font-size:clamp(2rem,6vw,3.5rem);margin:.2em 0}.lead,.small{color:var(--muted);line-height:1.55}
 .card{background:rgba(13,39,66,.94);border:1px solid var(--line);border-radius:22px;padding:22px;margin:20px 0;box-shadow:0 18px 50px rgba(0,0,0,.25)}
-label{display:block;font-weight:700;margin:15px 0 7px}input{width:100%;padding:14px;border-radius:13px;border:1px solid var(--line);background:#fff;color:#10233a;font:inherit}
-button{border:0;border-radius:999px;padding:11px 17px;font:inherit;font-weight:800;cursor:pointer;background:var(--pink);color:#fff}button.secondary{background:#244763}button.good{background:var(--green);color:#062b12}button.danger{background:transparent;color:#ffb3ae;border:1px solid #8b3a38}button:disabled{opacity:.55;cursor:wait}
+label{display:block;font-weight:700;margin:15px 0 7px}input,textarea{width:100%;padding:14px;border-radius:13px;border:1px solid var(--line);background:#fff;color:#10233a;font:inherit}
+textarea{min-height:110px;resize:vertical;line-height:1.5}button{border:0;border-radius:999px;padding:11px 17px;font:inherit;font-weight:800;cursor:pointer;background:var(--pink);color:#fff}button.secondary{background:#244763}button.good{background:var(--green);color:#062b12}button.danger{background:transparent;color:#ffb3ae;border:1px solid #8b3a38}button:disabled{opacity:.55;cursor:wait}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.spacer{flex:1}.hidden{display:none!important}.status{margin-top:15px;color:var(--muted);line-height:1.5}.error{color:#ffb3ae}.ok{color:#9bf0ae}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:13px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:17px;padding:17px}.stat b{display:block;font-size:2rem}.stat span{color:var(--muted)}
 .tabs{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.tabs button{background:#244763}.tabs button[aria-pressed=true]{background:var(--pink)}
@@ -17,7 +17,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 #likes,details{overflow-x:auto}table{min-width:560px}@media(max-width:650px){main{width:calc(100% - 20px)}.card{padding:16px}h1{font-size:2rem}}
 </style></head><body><main>
 <a href="./">← Zpět na web</a><h1>Administrace webu</h1>
-<p class="lead">Tady si čtu odpovědi a komentáře, schvaluju je a mažu testy. Nic z toho nevidí návštěvníci.</p>
+<p class="lead">Tady upravuju texty na webu, čtu odpovědi a komentáře a schvaluju je.</p>
 
 <section id="loginCard" class="card"><h2>Přihlášení</h2>
 <p class="small">Přihlas se svým účtem. Schvalovat můžeš jen ty. Prohlížeč si přihlášení pamatuje, takže heslo stačí zadat jednou. Na cizím počítači se vždy odhlas.</p>
@@ -37,6 +37,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 <div class="stat"><b id="statScores">–</b><span>výsledků hry</span></div>
 </div></div>
 
+<div class="card"><h2>Texty na webu</h2><p class="small">Tady si přepíšeš hlavní texty bez zásahu do kódu. Uložíš a na webu se hned ukážou. Když políčko vyprázdníš a uložíš, vrátí se původní text.</p><div id="textBlocks"></div></div>
 <div class="card"><h2>Příběhy návštěvníků</h2><p class="small">Příběhy poslané přes web. Veřejně se ukážou až po tvém schválení, mezi Příběhy ostatních.</p><div id="visitorStories"></div></div>
 <div class="card"><h2>Klidník — zpětná vazba</h2><p class="small">Odpovědi z Klidníku. Vidíš je jen ty, veřejně se neukazují.</p><div id="klidnikFeedback"></div></div>
 <div class="card"><h2>Q&amp;A odpovědi</h2><p class="small">Odpovědi na tvoje otázky z webu. Vidíš je jen ty. Zveřejnit je můžeš jen anonymně, bez jména.</p><div id="qaAnswers"></div></div> <div class="card"><h2>Komentáře</h2>
@@ -49,7 +50,9 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 <p class="small">Tady můžeš smazat testovací i neplatné výsledky. Mazání funguje jen po přihlášení jako zobasek23@gmail.com.</p>
 <div id="gameScores"></div></div>
 
-<div class="card"><h2>Další údaje</h2>
+<div class="card"><h2>Odkazy a další údaje</h2>
+<p><a href="https://zobasek23.github.io/prehled-meho-zivota/" target="_blank" rel="noopener">Otevřít web</a></p>
+<p><a href="https://github.com/Zobasek23/prehled-meho-zivota" target="_blank" rel="noopener">GitHub repozitář webu</a></p>
 <p><a href="https://zobasek.goatcounter.com" target="_blank" rel="noopener">Otevřít statistiky návštěv v GoatCounter</a></p>
 <p><a href="https://cloud.umami.is" target="_blank" rel="noopener">Otevřít statistiky návštěv v Umami</a></p>
 <p class="small">GoatCounter má vlastní přihlášení, proto se návštěvnost neukládá do Supabase. V Supabase jsou komentáře, srdíčka a výsledky hry.</p>
@@ -101,14 +104,44 @@ async function loadAll(){status('Načítám databázi…');var errors=[];
 }
 /* vykreslení stránky po načtení */
 function renderAll(){
- $('statPending').textContent=comments.filter(function(c){return !c.approved&&c.name!=='Q&A odpověď'&&c.name!=='Klidník zpětná vazba'&&String(c.name||'').indexOf('Příběh: ')!==0}).length;
- $('statApproved').textContent=comments.filter(function(c){return c.approved}).length;
+ $('statPending').textContent=comments.filter(function(c){return !c.approved&&String(c.name||'').indexOf('Blok: ')!==0&&c.name!=='Q&A odpověď'&&c.name!=='Klidník zpětná vazba'&&String(c.name||'').indexOf('Příběh: ')!==0}).length;
+ $('statApproved').textContent=comments.filter(function(c){return c.approved&&String(c.name||'').indexOf('Blok: ')!==0}).length;
  $('statHearts').textContent=likes.reduce(function(s,x){return s+(+x.count||0)},0);
 $('statStories').textContent=stories.length;
  $('statScores').textContent=gameScores.length;
- renderVisitorStories();renderFeedback();renderQa();renderComments();renderLikes();renderGameScores();renderRaw();
+ renderTextBlocks();renderVisitorStories();renderFeedback();renderQa();renderComments();renderLikes();renderGameScores();renderRaw();
 }
 
+
+/* texty na webu, ukládají se do stejné tabulky jako komentáře */
+var BLOKY=[
+ {k:'uvod',t:'Úvodní odstavec',d:'Weby stavím už od dvanácti. Loni Vánoce ve stanu, letos vlastní pokoj v Kolíně. Učím se Javu, hledám práci a píšu svůj příběh. Facebook nestačí, tak je to tady.'},
+ {k:'motto',t:'Motto pod úvodem',d:'Ten web je vlastně cheat code na život v abstinenci. A o to jde. Můj příběh je o klukovi v pražském prostředí, kterého školili lidi i v drogách. Špína, ulice, squaty, vztahy, tráva.'},
+ {k:'cheat',t:'Cheat code – úvod',d:'Žádný zázrak to není. Jsou to věci, co mi fungujou, když je zle i když je klid. Vem si z toho, co ti sedne, zbytek nech být.'}
+];
+function blockRow(k){return comments.filter(function(c){return c.name==='Blok: '+k})[0]}
+function renderTextBlocks(){var box=$('textBlocks');if(!box)return;box.textContent='';
+ BLOKY.forEach(function(b){var row=blockRow(b.k);
+  var lab=document.createElement('label');lab.textContent=b.t;lab.htmlFor='blok-'+b.k;
+  var ta=document.createElement('textarea');ta.id='blok-'+b.k;ta.maxLength=2000;
+  ta.value=row?String(row.message||''):b.d;
+  var p=document.createElement('p');var btn=document.createElement('button');btn.className='good';btn.textContent='Uložit';
+  btn.onclick=function(){saveBlock(b,ta,btn)};
+  p.appendChild(btn);box.append(lab,ta,p)});}
+async function saveBlock(b,ta,btn){var text=ta.value.trim(),row=blockRow(b.k);btn.disabled=true;status('Ukládám text…');
+ try{
+  if(!text){
+   if(row){var del=await api('/rest/v1/comments?id=eq.'+encodeURIComponent(row.id),{method:'DELETE',headers:{Prefer:'return=representation'}});
+    if(!del||!del.length)throw new Error('databáze smazání nepotvrdila');
+    comments=comments.filter(function(x){return x.id!==row.id});}
+   renderAll();status('Text je prázdný, na webu se ukazuje původní.','ok');return;}
+  var rows;
+  if(row){rows=await api('/rest/v1/comments?id=eq.'+encodeURIComponent(row.id),{method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({message:text,approved:true})});
+   if(!rows||!rows.length)throw new Error('databáze změnu nepotvrdila');row.message=rows[0].message;row.approved=true;}
+  else{rows=await api('/rest/v1/comments',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({name:'Blok: '+b.k,message:text,approved:true})});
+   if(!rows||!rows.length)throw new Error('databáze uložení nepotvrdila');comments.unshift(rows[0]);}
+  renderAll();status('Uloženo. Na webu se nový text ukáže po obnovení stránky.','ok')}
+ catch(e){btn.disabled=false;status('Nepodařilo se uložit: '+e.message,'error')}}
 /* příběhy návštěvníků ze stejné tabulky jako komentáře */
 function renderVisitorStories(){var box=$('visitorStories');if(!box)return;box.textContent='';
  var list=comments.filter(function(c){return String(c.name||'').indexOf('Příběh: ')===0});
@@ -162,7 +195,7 @@ function renderQa(){var box=$('qaAnswers');if(!box)return;box.textContent='';
   row.append(toggle,del);card.append(badge,meta,msg,row);box.appendChild(card)});}
 /* komentáře pod webem */
 function renderComments(){document.querySelectorAll('[data-filter]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.filter===filter))});
- var list=comments.filter(function(c){return c.name!=='Q&A odpověď'&&c.name!=='Klidník zpětná vazba'&&String(c.name||'').indexOf('Příběh: ')!==0&&(filter==='all'||(filter==='pending'?!c.approved:c.approved))}),box=$('comments');box.textContent='';
+ var list=comments.filter(function(c){return String(c.name||'').indexOf('Blok: ')!==0&&c.name!=='Q&A odpověď'&&c.name!=='Klidník zpětná vazba'&&String(c.name||'').indexOf('Příběh: ')!==0&&(filter==='all'||(filter==='pending'?!c.approved:c.approved))}),box=$('comments');box.textContent='';
  if(!list.length){box.innerHTML='<div class="empty">Tady zatím nic není.</div>';return}
  list.forEach(function(c){var card=document.createElement('article');card.className='comment';
  var badge=document.createElement('span');badge.className='badge'+(c.approved?' approved':'');badge.textContent=c.approved?'Schválený':'Čeká na schválení';

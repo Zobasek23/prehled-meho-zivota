@@ -117,7 +117,7 @@
   function renderComments(rows){
     list.textContent = '';
     var comments = (Array.isArray(rows) ? rows : []).filter(function(row){
-      return row && typeof row.name === 'string' && typeof row.message === 'string' && row.name !== 'Q&A odpověď' && row.name !== 'Klidník zpětná vazba';
+      return row && typeof row.name === 'string' && typeof row.message === 'string' && row.name !== 'Q&A odpověď' && row.name !== 'Klidník zpětná vazba' && row.name.indexOf('Příběh: ') !== 0 && row.name.indexOf('Blok: ') !== 0;
     });
     comments.forEach(function(row){
       var article = document.createElement('article');
