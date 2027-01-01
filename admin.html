@@ -48,7 +48,8 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 <label for="postType">Typ autora</label><select id="postType"><option value="zbynek">Zbyněk</option><option value="host">Host</option><option value="ai">AI</option></select>
 <label for="postText">Text</label><textarea id="postText" maxlength="8000" required></textarea>
 <label><input id="postApproved" type="checkbox" checked style="width:auto"> Hned zveřejnit</label>
-<p><button class="good" id="postSubmit">Přidat příspěvek</button></p></form>
+<p><button class="good" id="postSubmit" type="submit">Přidat příspěvek</button></p></form>
+<div id="postStatus" class="status" role="status" aria-live="polite"></div>
 <div id="blogPosts"></div></div>
 <div class="card"><h2>Příběhy návštěvníků</h2><p class="small">Příběhy poslané přes web. Veřejně se ukážou až po tvém schválení, mezi Příběhy ostatních.</p><div id="visitorStories"></div></div>
 <div class="card"><h2>Q&amp;A odpovědi</h2><p class="small">Odpovědi na tvoje otázky z webu. Vidíš je jen ty. Zveřejnit je můžeš jen anonymně, bez jména.</p><div id="qaAnswers"></div></div> <div class="card"><h2>Komentáře</h2>
@@ -146,17 +147,34 @@ function renderBlogPosts(){var box=$('blogPosts');if(!box)return;box.textContent
   var del=document.createElement('button');del.className='danger';del.textContent='Smazat';
   del.onclick=function(){remove(c,del)};
   row.append(toggle,del);card.append(badge,h,meta,msg,row);box.appendChild(card)});}
+function postStatus(t,k){var el=$('postStatus');if(el){el.textContent=t||'';el.className='status '+(k||'')}status(t,k)}
+async function refreshComments(){comments=await api('/rest/v1/comments?select=id,name,message,approved,created_at&order=created_at.desc');renderAll()}
 async function addPost(ev){ev.preventDefault();var btn=$('postSubmit');
- var title=$('postTitle').value.trim(),author=$('postAuthor').value.trim(),type=$('postType').value,text=$('postText').value.trim();
- if(!title||!author||!text){status('Vyplň nadpis, autora i text.','error');return}
- btn.disabled=true;status('Ukládám příspěvek…');
- try{var rows=await api('/rest/v1/comments',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},
-  body:JSON.stringify({name:'Blog: '+title,message:'[BLOG]\n'+JSON.stringify({author:author,type:type,text:text}),approved:$('postApproved').checked})});
+ var title=$('postTitle').value.trim(),author=$('postAuthor').value.trim(),type=$('postType').value,text=$('postText').value.trim(),approved=$('postApproved').checked;
+ if(!title||!author||!text){postStatus('Vyplň nadpis, autora i text příspěvku.','error');return}
+ btn.disabled=true;btn.textContent='Ukládám…';postStatus('Ukládám příspěvek…');
+ try{
+  var payload={name:'Blog: '+title,message:'[BLOG]\n'+JSON.stringify({author:author,type:type,text:text}),approved:approved};
+  var rows;
+  try{rows=await api('/rest/v1/comments',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(payload)})}
+  catch(e1){
+   if(!approved)throw e1;
+   /* databáze nemusí dovolit rovnou zveřejněný záznam, ulož skrytý a pak zveřejni */
+   payload.approved=false;
+   rows=await api('/rest/v1/comments',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(payload)});
+   if(rows&&rows.length){
+    try{var up=await api('/rest/v1/comments?id=eq.'+encodeURIComponent(rows[0].id),{method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({approved:true})});
+     if(up&&up.length)rows=up;else approved=false}
+    catch(e2){approved=false}
+   }
+  }
   if(!rows||!rows.length)throw new Error('databáze uložení nepotvrdila');
-  comments.unshift(rows[0]);$('postTitle').value='';$('postText').value='';
-  renderAll();status('Příspěvek je uložený.','ok')}
- catch(e){status('Nepodařilo se uložit příspěvek: '+e.message,'error')}
- finally{btn.disabled=false}}
+  $('postTitle').value='';$('postText').value='';
+  await refreshComments();
+  postStatus(approved?'Příspěvek je uložený a zveřejněný. Na webu se ukáže po obnovení stránky.':'Příspěvek je uložený jako skrytý. Zveřejníš ho tlačítkem v seznamu níže.','ok');
+  var el=$('postStatus');if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'})}
+ catch(e){postStatus('Nepodařilo se uložit příspěvek: '+e.message,'error')}
+ finally{btn.disabled=false;btn.textContent='Přidat příspěvek'}}
 /* texty na webu, ukládají se do stejné tabulky jako komentáře */
 var BLOKY=[
  {k:'uvod',t:'Úvodní odstavec',d:'Weby stavím už od dvanácti. Loni Vánoce ve stanu, letos vlastní pokoj v Kolíně. Učím se Javu, hledám práci a píšu svůj příběh. Facebook nestačí, tak je to tady.'},
@@ -255,17 +273,23 @@ function renderComments(){document.querySelectorAll('[data-filter]').forEach(fun
  row.append(toggle,del);card.append(badge,h,meta,msg,row);box.appendChild(card)});
 }
 /* schválit, nebo zase skrýt */
-async function update(c,approved,btn){btn.disabled=true;status(approved?'Schvaluju…':'Skrývám…');
+async function update(c,approved,btn){btn.disabled=true;var isBlog=String(c.name||'').indexOf('Blog: ')===0;
+ var doing=approved?'Schvaluju…':'Skrývám…';if(isBlog)postStatus(doing);else status(doing);
  try{var rows=await api('/rest/v1/comments?id=eq.'+encodeURIComponent(c.id),{method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({approved:approved})});
  if(!rows||!rows.length)throw new Error('databáze změnu nepotvrdila');
- c.approved=rows[0].approved;renderAll();status(approved?'Komentář je schválený a zobrazí se na webu.':'Komentář je skrytý.','ok')}
- catch(e){btn.disabled=false;status('Nepodařilo se: '+e.message,'error')}}
+ await refreshComments();
+ var done=isBlog?(approved?'Příspěvek je schválený a zobrazí se na webu.':'Příspěvek je skrytý.'):(approved?'Komentář je schválený a zobrazí se na webu.':'Komentář je skrytý.');
+ if(isBlog)postStatus(done,'ok');else status(done,'ok')}
+ catch(e){btn.disabled=false;if(isBlog)postStatus('Nepodařilo se: '+e.message,'error');else status('Nepodařilo se: '+e.message,'error')}}
 /* smazání komentáře nebo odpovědi */
-async function remove(c,btn){if(!confirm('Opravdu smazat komentář od '+c.name+'?'))return;btn.disabled=true;
+async function remove(c,btn){var isBlog=String(c.name||'').indexOf('Blog: ')===0;
+ if(!confirm(isBlog?'Opravdu smazat příspěvek „'+String(c.name||'').replace(/^Blog: /,'')+'“?':'Opravdu smazat komentář od '+c.name+'?'))return;
+ btn.disabled=true;if(isBlog)postStatus('Mažu příspěvek…');
  try{var rows=await api('/rest/v1/comments?id=eq.'+encodeURIComponent(c.id),{method:'DELETE',headers:{Prefer:'return=representation'}});
  if(!rows||!rows.length)throw new Error('databáze smazání nepotvrdila');
- comments=comments.filter(function(x){return x.id!==c.id});renderAll();status('Komentář je smazaný.','ok')}
- catch(e){btn.disabled=false;status('Nepodařilo se smazat: '+e.message,'error')}}
+ await refreshComments();
+ if(isBlog)postStatus('Příspěvek je smazaný.','ok');else status('Komentář je smazaný.','ok')}
+ catch(e){btn.disabled=false;if(isBlog)postStatus('Nepodařilo se smazat: '+e.message,'error');else status('Nepodařilo se smazat: '+e.message,'error')}}
 function renderLikes(){var rows=likes.filter(function(x){return x.story_id!=='__test__'}).map(function(x){var id=String(x.story_id||'');
  if(id.indexOf('comment-')===0){var c=comments.filter(function(y){return y.id===id.slice(8)})[0];return{typ:'Komentář',co:c?((c.name||'Bez jména')+' — '+(c.message||'')):id,count:x.count}}
  var s=stories.filter(function(y){return y.id===id})[0];return{typ:'Příběh',co:s?(s.name||id):id,count:x.count}});
