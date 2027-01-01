@@ -39,348 +39,78 @@
 
 <script type="application/ld+json">
 {
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "ProfilePage",
-   "@id": "https://zobasek23.github.io/prehled-meho-zivota/#profil",
-   "url": "https://zobasek23.github.io/prehled-meho-zivota/",
-   "name": "Zbyněk Lojda — Přehled mého života",
-   "inLanguage": "cs",
-   "mainEntity": {
-    "@id": "https://zobasek23.github.io/prehled-meho-zivota/#zbynek"
-   },
-   "keywords": "Zbyněk Lojda, Zobasek, Kolín, Písek, abstinence, zotavení, život bez alkoholu, bezdomovectví, chráněné bydlení, duševní zdraví, pomoc, příběhy ostatních, deník, umělec v důchodu, weby od dvanácti, Java, Minecraft pluginy, SQL, hledání práce, vaření, Sparta Praha, rap, Samey, Yzomandias, Q&A, kvíz Poznej mě, hrozí mi ztráta bydlení, dluh na nájmu, bez domova pomoc, azylový dům, noclehárna, mimořádná okamžitá pomoc, superdávka bydlení",
-   "about": [
+  "@context": "https://schema.org",
+  "@graph": [
     {
-     "@type": "Thing",
-     "name": "Zbyněk Lojda"
+      "@type": "ProfilePage",
+      "@id": "https://zobasek23.github.io/prehled-meho-zivota/#profil",
+      "url": "https://zobasek23.github.io/prehled-meho-zivota/",
+      "name": "Zbyněk Lojda — Přehled mého života",
+      "inLanguage": "cs",
+      "mainEntity": {
+        "@id": "https://zobasek23.github.io/prehled-meho-zivota/#zbynek"
+      }
     },
     {
-     "@type": "Thing",
-     "name": "Zobasek"
+      "@type": "WebSite",
+      "@id": "https://zobasek23.github.io/prehled-meho-zivota/#web",
+      "url": "https://zobasek23.github.io/prehled-meho-zivota/",
+      "name": "Přehled mého života",
+      "inLanguage": "cs",
+      "author": {
+        "@id": "https://zobasek23.github.io/prehled-meho-zivota/#zbynek"
+      }
     },
     {
-     "@type": "Thing",
-     "name": "Kolín"
+      "@type": "Person",
+      "@id": "https://zobasek23.github.io/prehled-meho-zivota/#zbynek",
+      "name": "Zbyněk Lojda",
+      "url": "https://zobasek23.github.io/prehled-meho-zivota/",
+      "description": "Umělec v důchodu z Kolína. Staví weby od dvanácti let, učí se Javu a píše svůj příběh.",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Kolín"
+      },
+      "sameAs": [
+        "https://www.facebook.com/zobasecek",
+        "https://www.instagram.com/zobasecek",
+        "https://github.com/Zobasek23"
+      ],
+      "alternateName": "Zobasek",
+      "knowsAbout": [
+        "weby od dvanácti",
+        "Java",
+        "Minecraft pluginy",
+        "SQL",
+        "vaření",
+        "Sparta Praha",
+        "rap",
+        "Samey",
+        "Yzomandias",
+        "abstinence",
+        "zotavení"
+      ]
     },
     {
-     "@type": "Thing",
-     "name": "Písek"
-    },
-    {
-     "@type": "Thing",
-     "name": "abstinence"
-    },
-    {
-     "@type": "Thing",
-     "name": "zotavení"
-    },
-    {
-     "@type": "Thing",
-     "name": "život bez alkoholu"
-    },
-    {
-     "@type": "Thing",
-     "name": "bezdomovectví"
-    },
-    {
-     "@type": "Thing",
-     "name": "chráněné bydlení"
-    },
-    {
-     "@type": "Thing",
-     "name": "duševní zdraví"
-    },
-    {
-     "@type": "Thing",
-     "name": "pomoc"
-    },
-    {
-     "@type": "Thing",
-     "name": "příběhy ostatních"
-    },
-    {
-     "@type": "Thing",
-     "name": "deník"
-    },
-    {
-     "@type": "Thing",
-     "name": "umělec v důchodu"
-    },
-    {
-     "@type": "Thing",
-     "name": "weby od dvanácti"
-    },
-    {
-     "@type": "Thing",
-     "name": "Java"
-    },
-    {
-     "@type": "Thing",
-     "name": "Minecraft pluginy"
-    },
-    {
-     "@type": "Thing",
-     "name": "SQL"
-    },
-    {
-     "@type": "Thing",
-     "name": "hledání práce"
-    },
-    {
-     "@type": "Thing",
-     "name": "vaření"
-    },
-    {
-     "@type": "Thing",
-     "name": "Sparta Praha"
-    },
-    {
-     "@type": "Thing",
-     "name": "rap"
-    },
-    {
-     "@type": "Thing",
-     "name": "Samey"
-    },
-    {
-     "@type": "Thing",
-     "name": "Yzomandias"
-    },
-    {
-     "@type": "Thing",
-     "name": "Q&A"
-    },
-    {
-     "@type": "Thing",
-     "name": "kvíz Poznej mě"
-    },
-    {
-     "@type": "Thing",
-     "name": "hrozí mi ztráta bydlení"
-    },
-    {
-     "@type": "Thing",
-     "name": "dluh na nájmu"
-    },
-    {
-     "@type": "Thing",
-     "name": "bez domova pomoc"
-    },
-    {
-     "@type": "Thing",
-     "name": "azylový dům"
-    },
-    {
-     "@type": "Thing",
-     "name": "noclehárna"
-    },
-    {
-     "@type": "Thing",
-     "name": "mimořádná okamžitá pomoc"
-    },
-    {
-     "@type": "Thing",
-     "name": "superdávka bydlení"
+      "@type": "WebApplication",
+      "@id": "https://zobasek23.github.io/tvoje-dluhy/#klidnik",
+      "url": "https://zobasek23.github.io/tvoje-dluhy/",
+      "name": "Klidník",
+      "description": "Přehled dluhů, termínů a dalšího kroku zdarma.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "cs",
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://zobasek23.github.io/prehled-meho-zivota/#zbynek"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CZK"
+      }
     }
-   ]
-  },
-  {
-   "@type": "WebSite",
-   "@id": "https://zobasek23.github.io/prehled-meho-zivota/#web",
-   "url": "https://zobasek23.github.io/prehled-meho-zivota/",
-   "name": "Přehled mého života",
-   "inLanguage": "cs",
-   "author": {
-    "@id": "https://zobasek23.github.io/prehled-meho-zivota/#zbynek"
-   },
-   "keywords": "Zbyněk Lojda, Zobasek, Kolín, Písek, abstinence, zotavení, život bez alkoholu, bezdomovectví, chráněné bydlení, duševní zdraví, pomoc, příběhy ostatních, deník, umělec v důchodu, weby od dvanácti, Java, Minecraft pluginy, SQL, hledání práce, vaření, Sparta Praha, rap, Samey, Yzomandias, Q&A, kvíz Poznej mě, hrozí mi ztráta bydlení, dluh na nájmu, bez domova pomoc, azylový dům, noclehárna, mimořádná okamžitá pomoc, superdávka bydlení",
-   "about": [
-    {
-     "@type": "Thing",
-     "name": "Zbyněk Lojda"
-    },
-    {
-     "@type": "Thing",
-     "name": "Zobasek"
-    },
-    {
-     "@type": "Thing",
-     "name": "Kolín"
-    },
-    {
-     "@type": "Thing",
-     "name": "Písek"
-    },
-    {
-     "@type": "Thing",
-     "name": "abstinence"
-    },
-    {
-     "@type": "Thing",
-     "name": "zotavení"
-    },
-    {
-     "@type": "Thing",
-     "name": "život bez alkoholu"
-    },
-    {
-     "@type": "Thing",
-     "name": "bezdomovectví"
-    },
-    {
-     "@type": "Thing",
-     "name": "chráněné bydlení"
-    },
-    {
-     "@type": "Thing",
-     "name": "duševní zdraví"
-    },
-    {
-     "@type": "Thing",
-     "name": "pomoc"
-    },
-    {
-     "@type": "Thing",
-     "name": "příběhy ostatních"
-    },
-    {
-     "@type": "Thing",
-     "name": "deník"
-    },
-    {
-     "@type": "Thing",
-     "name": "umělec v důchodu"
-    },
-    {
-     "@type": "Thing",
-     "name": "weby od dvanácti"
-    },
-    {
-     "@type": "Thing",
-     "name": "Java"
-    },
-    {
-     "@type": "Thing",
-     "name": "Minecraft pluginy"
-    },
-    {
-     "@type": "Thing",
-     "name": "SQL"
-    },
-    {
-     "@type": "Thing",
-     "name": "hledání práce"
-    },
-    {
-     "@type": "Thing",
-     "name": "vaření"
-    },
-    {
-     "@type": "Thing",
-     "name": "Sparta Praha"
-    },
-    {
-     "@type": "Thing",
-     "name": "rap"
-    },
-    {
-     "@type": "Thing",
-     "name": "Samey"
-    },
-    {
-     "@type": "Thing",
-     "name": "Yzomandias"
-    },
-    {
-     "@type": "Thing",
-     "name": "Q&A"
-    },
-    {
-     "@type": "Thing",
-     "name": "kvíz Poznej mě"
-    },
-    {
-     "@type": "Thing",
-     "name": "hrozí mi ztráta bydlení"
-    },
-    {
-     "@type": "Thing",
-     "name": "dluh na nájmu"
-    },
-    {
-     "@type": "Thing",
-     "name": "bez domova pomoc"
-    },
-    {
-     "@type": "Thing",
-     "name": "azylový dům"
-    },
-    {
-     "@type": "Thing",
-     "name": "noclehárna"
-    },
-    {
-     "@type": "Thing",
-     "name": "mimořádná okamžitá pomoc"
-    },
-    {
-     "@type": "Thing",
-     "name": "superdávka bydlení"
-    }
-   ]
-  },
-  {
-   "@type": "Person",
-   "@id": "https://zobasek23.github.io/prehled-meho-zivota/#zbynek",
-   "name": "Zbyněk Lojda",
-   "url": "https://zobasek23.github.io/prehled-meho-zivota/",
-   "description": "Umělec v důchodu z Kolína. Staví weby od dvanácti let, učí se Javu a píše svůj příběh.",
-   "homeLocation": {
-    "@type": "Place",
-    "name": "Kolín"
-   },
-   "sameAs": [
-    "https://www.facebook.com/zobasecek",
-    "https://www.instagram.com/zobasecek",
-    "https://github.com/Zobasek23"
-   ],
-   "alternateName": "Zobasek",
-   "knowsAbout": [
-    "weby od dvanácti",
-    "Java",
-    "Minecraft pluginy",
-    "SQL",
-    "vaření",
-    "Sparta Praha",
-    "rap",
-    "Samey",
-    "Yzomandias",
-    "abstinence",
-    "zotavení"
-   ]
-  },
-  {
-   "@type": "WebApplication",
-   "@id": "https://zobasek23.github.io/tvoje-dluhy/#klidnik",
-   "url": "https://zobasek23.github.io/tvoje-dluhy/",
-   "name": "Klidník",
-   "description": "Přehled dluhů, termínů a dalšího kroku zdarma.",
-   "applicationCategory": "FinanceApplication",
-   "operatingSystem": "Web",
-   "inLanguage": "cs",
-   "isAccessibleForFree": true,
-   "author": {
-    "@id": "https://zobasek23.github.io/prehled-meho-zivota/#zbynek"
-   },
-   "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "CZK"
-   }
-  }
- ]
+  ]
 }
 </script>
 </head>
