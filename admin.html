@@ -37,6 +37,10 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 <div class="stat"><b id="statScores">–</b><span>výsledků hry</span></div>
 </div></div>
 
+<div class="card"><h2>Cíle na měsíc</h2><p class="small">Napiš svoje cíle na měsíc, jeden cíl na řádek. Po uložení se ukážou na webu v sekci Moje cíle na leden 2027. Když pole vyprázdníš a uložíš, na webu zůstane původní text.</p>
+<form id="goalsForm">
+<label for="monthGoals">Cíle</label><textarea id="monthGoals" maxlength="2000" placeholder="Jeden cíl na řádek"></textarea>
+<p><button class="good" id="goalsSubmit">Uložit cíle</button></p></form></div>
 <div class="card"><h2>Příspěvky</h2><p class="small">Příspěvky do sekce Příspěvky na webu. U AI příspěvku se na webu jasně ukáže „Napsala AI“.</p>
 <form id="postForm">
 <label for="postTitle">Nadpis</label><input id="postTitle" maxlength="120" required>
@@ -117,7 +121,7 @@ function renderAll(){
  $('statHearts').textContent=likes.reduce(function(s,x){return s+(+x.count||0)},0);
 $('statStories').textContent=stories.length;
  $('statScores').textContent=gameScores.length;
- renderBlogPosts();renderTextBlocks();renderVisitorStories();renderQa();renderComments();renderLikes();renderGameScores();renderRaw();
+ renderBlogPosts();renderMonthGoals();renderTextBlocks();renderVisitorStories();renderQa();renderComments();renderLikes();renderGameScores();renderRaw();
 }
 
 
@@ -182,6 +186,9 @@ async function saveBlock(b,ta,btn){var text=ta.value.trim(),row=blockRow(b.k);bt
    if(!rows||!rows.length)throw new Error('databáze uložení nepotvrdila');comments.unshift(rows[0]);}
   renderAll();status('Uloženo. Na webu se nový text ukáže po obnovení stránky.','ok')}
  catch(e){btn.disabled=false;status('Nepodařilo se uložit: '+e.message,'error')}}
+/* cíle na měsíc, ukládají se stejně jako ostatní bloky */
+function renderMonthGoals(){var ta=$('monthGoals');if(!ta||document.activeElement===ta)return;var row=blockRow('cile');ta.value=row?String(row.message||''):''}
+async function saveMonthGoals(ev){ev.preventDefault();await saveBlock({k:'cile'},$('monthGoals'),$('goalsSubmit'))}
 /* příběhy návštěvníků ze stejné tabulky jako komentáře */
 function renderVisitorStories(){var box=$('visitorStories');if(!box)return;box.textContent='';
  var list=comments.filter(function(c){return String(c.name||'').indexOf('Příběh: ')===0});
@@ -297,6 +304,7 @@ $('loginForm').addEventListener('submit',async function(ev){ev.preventDefault();
 $('logout').onclick=async function(){try{await api('/auth/v1/logout',{method:'POST'})}catch(e){}clearSession();location.reload()};
 $('refresh').onclick=loadAll;
 $('postForm').addEventListener('submit',addPost);
+$('goalsForm').addEventListener('submit',saveMonthGoals);
 document.querySelectorAll('[data-filter]').forEach(function(b){b.onclick=function(){filter=b.dataset.filter;renderComments()}});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&token)ensureFresh().catch(function(){})});
 window.addEventListener('online',function(){if(token)ensureFresh().catch(function(){})});
