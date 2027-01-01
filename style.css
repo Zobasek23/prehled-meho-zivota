@@ -821,3 +821,11 @@ h2{text-shadow:0 0 22px rgba(214,69,61,.28)}
 .btn:hover{box-shadow:0 0 0 1px rgba(255,90,74,.65),0 0 24px rgba(214,69,61,.55)}
 a:hover{text-shadow:0 0 14px rgba(255,90,74,.55)}
 nav.toc{border-bottom:1px solid rgba(214,69,61,.45);box-shadow:0 8px 26px rgba(0,0,0,.4),0 1px 18px rgba(214,69,61,.22)}
+
+/* příběhy návštěvníků */
+.visitor-stories-title{margin-top:34px}
+.story-form{margin-top:30px}
+.story-form textarea{min-height:180px}
+.story-consent{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.story-consent input{width:auto;margin-top:4px}
+.visitor-story p{white-space:pre-wrap}

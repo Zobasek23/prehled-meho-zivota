@@ -755,6 +755,22 @@
       <summary id="stories-archive-title">Archiv příběhů</summary>
       <div class="grid" id="stories-archive-list"></div>
     </details>
+    <h3 class="visitor-stories-title">Příběhy od návštěvníků</h3>
+    <div class="grid" id="visitor-stories-list"></div>
+    <p class="posts-empty" id="visitor-stories-empty">Zatím tu žádný příběh od návštěvníka není. Můžeš být první.</p>
+    <form class="comment-form story-form" id="story-form" novalidate>
+      <h3>Napiš svůj příběh</h3>
+      <p class="comment-help">Prošel sis něčím podobným? Napiš to sem. Nejdřív si to přečtu já a teprve po schválení se příběh ukáže na webu. Jméno můžeš vynechat.</p>
+      <label for="story-name">Jméno nebo přezdívka (nepovinné)</label>
+      <input id="story-name" name="name" type="text" maxlength="40" autocomplete="nickname">
+      <label for="story-text">Tvůj příběh</label>
+      <textarea id="story-text" name="message" maxlength="4000" required></textarea>
+      <label class="story-consent"><input id="story-consent" type="checkbox" required> Souhlasím, aby se můj příběh po schválení ukázal na tomhle webu.</label>
+      <input class="comment-honeypot" id="story-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="comment-help">Bez odkazů a e-mailových adres. Neposílej citlivé údaje o sobě ani o jiných lidech.</p>
+      <button class="comment-submit" id="story-submit" type="submit">Odeslat příběh ke schválení</button>
+      <p class="comment-status" id="story-status" role="status" aria-live="polite"></p>
+    </form>
   </section>
 
   <section id="pomoc">
@@ -1158,7 +1174,7 @@
     <p class="sign">Lojdys</p>
     <p><a href="admin.html" aria-label="Administrace databáze" style="color:inherit;text-decoration:none">Kolín</a> · Java a práce.</p>
     <p class="footer-meta">Naposledy aktualizováno <time datetime="2027-01-01">1. 1. 2027</time>.</p>
-    <p class="footer-meta"><b>Soukromí:</b> GoatCounter a Umami mi počítají návštěvy, bez jmen a bez cookies. Počty srdíček u příběhů, schválené komentáře a nejlepší výsledky hry se ukládají v databázi Supabase. U komentáře se ukládá jen jméno nebo přezdívka, text a čas odeslání. U Q&amp;A odpovědi se ukládá jen vybraná otázka, text odpovědi a čas; jméno se nesbírá a odpověď se veřejně ukáže jen anonymně po mém schválení. U výsledku hry se ukládá jen jméno nebo přezdívka, skóre a čas uložení. Kterým příběhům jsi dal srdíčko, si pamatuje jen tvůj prohlížeč, aby nešlo dát dvakrát.</p>
+    <p class="footer-meta"><b>Soukromí:</b> GoatCounter a Umami mi počítají návštěvy, bez jmen a bez cookies. Počty srdíček u příběhů, schválené komentáře a nejlepší výsledky hry se ukládají v databázi Supabase. U komentáře se ukládá jen jméno nebo přezdívka, text a čas odeslání. U Q&amp;A odpovědi se ukládá jen vybraná otázka, text odpovědi a čas; jméno se nesbírá a odpověď se veřejně ukáže jen anonymně po mém schválení. U příběhu návštěvníka se ukládá jméno nebo přezdívka, pokud ji vyplní, text příběhu a čas; veřejně se ukáže až po mém schválení. U výsledku hry se ukládá jen jméno nebo přezdívka, skóre a čas uložení. Kterým příběhům jsi dal srdíčko, si pamatuje jen tvůj prohlížeč, aby nešlo dát dvakrát.</p>
   </div>
 </footer>
 
@@ -1185,6 +1201,7 @@
 <script src="js/qa-anketa-kviz.js?v=20270101"></script>
 
 <script src="js/slider.js?v=20270101"></script>
+<script src="js/pribehy-navstevniku.js?v=20270101"></script>
 
 </body>
 </html>
