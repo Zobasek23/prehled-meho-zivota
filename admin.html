@@ -48,7 +48,6 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;
 <div id="blogPosts"></div></div>
 <div class="card"><h2>Texty na webu</h2><p class="small">Tady si přepíšeš hlavní texty bez zásahu do kódu. Uložíš a na webu se hned ukážou. Když políčko vyprázdníš a uložíš, vrátí se původní text.</p><div id="textBlocks"></div></div>
 <div class="card"><h2>Příběhy návštěvníků</h2><p class="small">Příběhy poslané přes web. Veřejně se ukážou až po tvém schválení, mezi Příběhy ostatních.</p><div id="visitorStories"></div></div>
-<div class="card"><h2>Klidník — zpětná vazba</h2><p class="small">Odpovědi z Klidníku. Vidíš je jen ty, veřejně se neukazují.</p><div id="klidnikFeedback"></div></div>
 <div class="card"><h2>Q&amp;A odpovědi</h2><p class="small">Odpovědi na tvoje otázky z webu. Vidíš je jen ty. Zveřejnit je můžeš jen anonymně, bez jména.</p><div id="qaAnswers"></div></div> <div class="card"><h2>Komentáře</h2>
 <div class="tabs"><button data-filter="pending" aria-pressed="true">Čekající</button><button data-filter="approved" aria-pressed="false">Schválené</button><button data-filter="all" aria-pressed="false">Všechny</button></div>
 <div id="comments"></div></div>
@@ -119,7 +118,7 @@ function renderAll(){
  $('statHearts').textContent=likes.reduce(function(s,x){return s+(+x.count||0)},0);
 $('statStories').textContent=stories.length;
  $('statScores').textContent=gameScores.length;
- renderBlogPosts();renderTextBlocks();renderVisitorStories();renderFeedback();renderQa();renderComments();renderLikes();renderGameScores();renderRaw();
+ renderBlogPosts();renderTextBlocks();renderVisitorStories();renderQa();renderComments();renderLikes();renderGameScores();renderRaw();
 }
 
 
