@@ -1214,5 +1214,30 @@
 <script src="js/blog.js?v=20270101b"></script>
 <script src="js/cile.js?v=20270101"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "eb7a78a665cc4e1b9f89c52ba1684c22"}'></script>
+<script>
+// Odkaz s kotvou (treba z administrace) ma skoncit na dane sekci,
+// i kdyz se velka stranka po nacteni jeste posouva.
+(function(){
+  if(!location.hash)return;
+  var id;
+  try{id=decodeURIComponent(location.hash.slice(1));}catch(e){return;}
+  var el=document.getElementById(id);
+  if(!el)return;
+  var userScrolled=false;
+  ['wheel','touchmove','keydown'].forEach(function(t){
+    addEventListener(t,function(){userScrolled=true;},{passive:true,once:true});
+  });
+  function go(){
+    if(userScrolled)return;
+    var html=document.documentElement;
+    var prev=html.style.scrollBehavior;
+    html.style.scrollBehavior='auto';
+    el.scrollIntoView({block:'start'});
+    html.style.scrollBehavior=prev;
+  }
+  go();
+  addEventListener('load',function(){go();setTimeout(go,400);setTimeout(go,1500);});
+})();
+</script>
 </body>
 </html>
