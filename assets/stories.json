@@ -2,6 +2,36 @@
   "note": "Příběhy ostatních. Nové příběhy přidávej na začátek seznamu stories. Na stránce se ukáže nejnovějších 6, starší se samy přesunou do rozbalovacího Archivu příběhů. Z archivu se nikdy nic nemaže. Srdíčka se ukládají do databáze Supabase (tabulka likes) a příběhy se řadí od nejvíc likovaných; pole likes tady je jen záloha, když databáze neodpovídá.",
   "stories": [
     {
+      "addedAt": "2027-01-02",
+      "id": "monika-plocova",
+      "likes": 0,
+      "name": "Monika Pločová",
+      "sourceName": "LUI",
+      "sourceUrl": "https://www.lui.cz/en/people/21755-the-key-to-addiction-treatment-is-that-the-therapist-must-be-able-to-put-aside-his-or-her-own-ego-says-a-woman-who-has-experienced-addiction-firsthand-and-now-helps-people-through-a-unique-treatment-program",
+      "summary": "Dlouho cítila, že s pitím není něco v pořádku, ale nechtěla si to přiznat. Trpěla úzkostmi a depresemi, až ji jedno ráno manžel přiměl jít k lékaři a nastoupila do léčby. Tam potkala terapeuta, který abstinoval deset let, a to jí dalo naději. Dnes sama vede Branické sanatorium a s týmem lidí s vlastní zkušeností se závislostí pomáhá ostatním najít cestu bez úniku a popírání.",
+      "tag": "Česko · abstinence · pomoc ostatním"
+    },
+    {
+      "addedAt": "2027-01-02",
+      "id": "miroslav-brno",
+      "likes": 0,
+      "name": "Miroslav z Brna",
+      "sourceName": "European Social Fund Plus",
+      "sourceUrl": "https://european-social-fund-plus.ec.europa.eu/en/news/eu-funded-housing-first-initiative-czechia-offers-path-out-homelessness",
+      "summary": "Jedenáct let žil na ulici a sám tu cestu popisuje jako hodně bolestivou. Po setkání se sociálními pracovníky se dostal do brněnského projektu Housing First a konečně získal střechu nad hlavou. Sociální pracovnice z projektu říká, že teprve vlastní byt lidem otevírá cestu k zotavení — ke stabilizaci života, řešení zdraví, práci i obnovení vztahů s rodinou.",
+      "tag": "Česko · Brno · Housing First · život na ulici"
+    },
+    {
+      "addedAt": "2027-01-02",
+      "id": "terry-afg",
+      "likes": 0,
+      "name": "Terry",
+      "sourceName": "Alternative Futures Group",
+      "sourceUrl": "https://afgroup.org.uk/case-study/terrys-story-support-with-schizoaffective-disorder-at-our-enhanced-supported-living-service/",
+      "summary": "Po období bez domova se přestěhoval do podporovaného bydlení, byl závislý na amfetaminech, nebral léky a pracovníkům vůbec nevěřil. Tým s ním zůstal v kontaktu i během trestů ve vězení a po propuštění mu trpělivě pomáhal s léky, jídlem i běžným režimem. Dnes rok abstinuje, léky bere pravidelně, chodí mezi lidi a připravuje se na vlastní bydlení. Sám říká, že konečně někam patří.",
+      "tag": "podporované bydlení · abstinence · duševní zdraví"
+    },
+    {
       "addedAt": "2027-01-01",
       "id": "jiri-pluskal",
       "likes": 0,
